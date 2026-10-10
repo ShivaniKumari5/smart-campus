@@ -1,0 +1,20 @@
+const mongoose = require('mongoose');
+const eventSchema = mongoose.Schema({
+   
+title: {type:String,default:""},
+description: {type:String,default:""},
+eventType:{type:String,default:""},
+venue: {type:String,default:""},
+eventDate: {type:Date,default:Date.now()},
+startTime: {type:Date,default:Date.now()},
+endTime: {type:Date,default:Date.now()},
+createdAt: {type:Date,default:Date.now()},
+upadteAt:{type:Date,default:Date.now()},
+isDeleted:{type:Boolean,default:false},
+registrationRequired: {type:Boolean,default:true},
+status:{type:Boolean,default:true},
+})
+
+const eventModel = 
+mongoose.model.events || mongoose.model("events",eventSchema);
+module.exports= eventModel;
