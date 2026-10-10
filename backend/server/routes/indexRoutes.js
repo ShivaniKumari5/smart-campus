@@ -13,6 +13,12 @@ const upload = multer({storage: storage});
 
 router.post('/registerUser',upload.single('profileImage'),user.registerUser);
 router.post('/login',user.loginUser);
+router.post('/addUser',upload.single('profileImage'),user.addUser);
+router.get('/readAllUser' ,user.readAllUser);
+router.post('/readUserById',user.readById);
+router.post('/readOneUser',user.readOne);
+router.post('/updateUser',user.updateUser);
+router.post('/deleteUser',user.deleteUserSoft)
 
 
 module.exports = router;

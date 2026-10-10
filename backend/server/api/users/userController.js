@@ -32,16 +32,18 @@ const addUser = async (req, res) => {
         }
         const userObj = new userModel();
 
-        if (req.file.buffer) {
+        if (req.file && req.file.buffer)  {
             let url = await cloudinary.uploadFileFun(req.file.buffer, Date.now());
 
             if (url) {
                 userObj.profileImageUrl = url;
             }
         }
+        const hash = bcrypt.hashSync(req.body.password, salt);
+
         userObj.name = req.body.name;
         userObj.email = req.body.email;
-        userObj.password = req.body.password;
+        userObj.password = hash;
         userObj.role = req.body.role;
         userObj.phone = req.body.phone;
 
@@ -151,10 +153,11 @@ const readById = async (req, res) => {
 
 //update
 const updateUser = async (req, res) => {
+    console.log(">>> updateUser hit, body =", req.body);
     try {
         const { _id } = req.body;
         if (!_id) {
-            res.status(400).json({
+            return res.status(400).json({
                 status: 400,
                 success: false,
                 message: "_id is mandatory"
@@ -171,11 +174,22 @@ const updateUser = async (req, res) => {
             if (req.body.name) {
                 userObj.name = req.body.name;
             }
+            if (req.body.email) {
+                userObj.email = req.body.email;
+            }
             if (req.body.role) {
                 userObj.role = req.body.role;
             }
+            // if (req.body.password) {
+
+            //     const hash = bcrypt.hashSync(req.body.password, salt);
+            //     userObj.password = hash;
+            // }
             if (req.body.password) {
-                userObj.password = req.body.password;
+                console.log("Password branch entered, incoming:", req.body.password);
+                const hash = bcrypt.hashSync(req.body.password, salt);
+                console.log("Hash computed:", hash);
+                userObj.password = hash;
             }
             if (req.body.phone) {
                 userObj.phone = req.body.phone;
@@ -186,7 +200,8 @@ const updateUser = async (req, res) => {
             if (req.body.updatedAt) {
                 userObj.updatedAt = req.body.updatedAt;
             }
-            userObj.save();
+
+            await userObj.save();
         }
         res.status(200).json({
             status: 200,
@@ -200,7 +215,7 @@ const updateUser = async (req, res) => {
         res.status(500).json({
             status: 500,
             success: false,
-            message: error.details
+            message: error.message
         })
 
     }
