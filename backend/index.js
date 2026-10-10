@@ -1,0 +1,25 @@
+const express=require('express');
+const app=express();
+app.use(express.json());
+const cloudinary = require("cloudinary").v2;
+
+// if you send www-urlendecoded then my server will read it.
+app.use(express.urlencoded({extend:true}));
+
+app.use("/images", express.static("server/public/images"));
+
+require("dotenv").config();
+
+const PORT = process.env.PORT||4000;
+const indexroute=require('./server/routes/indexRoutes');
+app.use('/index',indexroute);
+
+const mongo= require('./server/config/db');
+
+
+require('./server/config/seed').createFirstUser();
+// const PORT=3000
+
+app.listen(PORT,(req,res)=>{
+    console.log("server is running at ",PORT);
+})
