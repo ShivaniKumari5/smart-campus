@@ -2,6 +2,7 @@ const express=require('express');
 const user = require('../api/users/userController');
 const router =express.Router();
 const multer  =require('multer');
+const event = require('../api/events/eventController');
 
 
 
@@ -18,7 +19,14 @@ router.get('/readAllUser' ,user.readAllUser);
 router.post('/readUserById',user.readById);
 router.post('/readOneUser',user.readOne);
 router.post('/updateUser',user.updateUser);
-router.post('/deleteUser',user.deleteUserSoft)
+router.post('/deleteUser',user.deleteUserSoft);
+
+router.post('/addEvent',event.addEvent);
+router.get('/readAllEvent',event.fecthAllEvent);
+router.post('/readEventById',event.readEventById);
+router.post('/readOneEvent',event.fetchOne);
+router.post('/updateEvent',event.updateEvent);
+router.post('/deleteEvent',event.deleteEvent);
 
 
 module.exports = router;

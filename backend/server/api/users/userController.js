@@ -153,7 +153,6 @@ const readById = async (req, res) => {
 
 //update
 const updateUser = async (req, res) => {
-    console.log(">>> updateUser hit, body =", req.body);
     try {
         const { _id } = req.body;
         if (!_id) {
@@ -207,7 +206,7 @@ const updateUser = async (req, res) => {
             status: 200,
             success: true,
             data: userObj,
-            message: "user fetched successfully"
+            message: "User updated successfully"
         })
 
     } catch (error) {
@@ -378,7 +377,8 @@ const loginUser = async (req, res) => {
         else {
             let data = {
                 name: user.name,
-                email: user.email
+                email: user.email,
+                 uid: user._id,
             }
             // token generate
 
