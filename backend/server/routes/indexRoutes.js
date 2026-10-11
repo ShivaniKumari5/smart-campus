@@ -4,6 +4,7 @@ const router =express.Router();
 const multer  =require('multer');
 const event = require('../api/events/eventController');
 const competition= require('../api/competition/competitionController');
+const registration=require('../api/compRegistration/comRegsController');
 
 
 
@@ -35,6 +36,11 @@ router.post('/readCompById',competition.readCompById);
 router.post('/updateComp',competition.updateComp);
 router.post('/deleteComp',competition.deleteComp);
 
+router.post('/addReg',registration.addCompReg);
+router.get('/readAllReg',registration.readAllRegistration);
+router.post('/readRegById',registration.readRegById);
+router.post('/updateReg',registration.updateRegistration);
+router.post('/deleteReg',registration.deleteRegistration);
 
 
 module.exports = router;
