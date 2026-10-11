@@ -16,5 +16,5 @@ status:{type:Boolean,default:true},
 })
 
 const eventModel = 
-mongoose.model.events || mongoose.model("events",eventSchema);
+mongoose.models.events || mongoose.model("events",eventSchema);
 module.exports= eventModel;

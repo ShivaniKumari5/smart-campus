@@ -60,7 +60,7 @@ const addEvent = async(req,res)=>{
 // read All
 const fecthAllEvent = async(req,res)=>{
     try{
-        const allEvents = await eventModel.find({});
+        const allEvents = await eventModel.find({isDeleted: false});
         return res.status(200).json({
             status:200,
             success:true,

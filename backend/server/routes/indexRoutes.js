@@ -3,6 +3,7 @@ const user = require('../api/users/userController');
 const router =express.Router();
 const multer  =require('multer');
 const event = require('../api/events/eventController');
+const competition= require('../api/competition/competitionController');
 
 
 
@@ -27,6 +28,13 @@ router.post('/readEventById',event.readEventById);
 router.post('/readOneEvent',event.fetchOne);
 router.post('/updateEvent',event.updateEvent);
 router.post('/deleteEvent',event.deleteEvent);
+
+router.post('/addComp',competition.addCompetition);
+router.get('/readAllComp',competition.readAllCompetition);
+router.post('/readCompById',competition.readCompById);
+router.post('/updateComp',competition.updateComp);
+router.post('/deleteComp',competition.deleteComp);
+
 
 
 module.exports = router;
