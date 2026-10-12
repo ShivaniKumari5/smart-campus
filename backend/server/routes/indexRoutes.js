@@ -7,7 +7,6 @@ const competition= require('../api/competition/competitionController');
 const registration=require('../api/compRegistration/comRegsController');
 
 
-
 // Multer Configuration
 // disk strogae =server
 // memory storage = temporaray storage
