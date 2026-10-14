@@ -4,7 +4,12 @@ const router =express.Router();
 const multer  =require('multer');
 const event = require('../api/events/eventController');
 const competition= require('../api/competition/competitionController');
-const registration=require('../api/compRegistration/comRegsController');
+const compReg = require('../api/compRegistration/comRegsController');
+const resource = require('../api/resource/resourceController');
+const resBooking = require('../api/resourceBooking/resBookingController');
+const complaint = require('../api/complaint/complaintController');
+const notice = require('../api/notice/noticeController');
+const certificate = require('../api/certificate/certificateController');
 
 
 // Multer Configuration
@@ -35,11 +40,41 @@ router.post('/readCompById',competition.readCompById);
 router.post('/updateComp',competition.updateComp);
 router.post('/deleteComp',competition.deleteComp);
 
-router.post('/addReg',registration.addCompReg);
-router.get('/readAllReg',registration.readAllRegistration);
-router.post('/readRegById',registration.readRegById);
-router.post('/updateReg',registration.updateRegistration);
-router.post('/deleteReg',registration.deleteRegistration);
+router.post('/addReg',compReg.addCompReg);
+router.get('/readAllReg',compReg.readAllRegistration);
+router.post('/readRegById',compReg.readRegById);
+router.post('/updateReg',compReg.updateRegistration);
+router.post('/deleteReg',compReg.deleteRegistration);
+
+router.post('/addresources',resource.addResource);
+router.get('/readAllRes',resource.readAllRes);
+router.post('/readResById',resource.readResById);
+router.post('/updateRes',resource.updateRes);
+router.post('/deleteRes',resource.deleteRes);
+
+router.post('/addResBooking',resBooking.addResBooking);
+router.get('/readAllResBooking',resBooking.readAllResourcesBooking);
+router.post('/readResBookingById',resBooking.readResBookingById);
+router.post('/updateResBooking',resBooking.updateResBooking);
+router.post('/deleteResBooking',resBooking.deleteResBooking);
+
+router.post('/addComplaint',complaint.addComplaint);
+router.get('/readAllComplaint',complaint.readAllComplaints);
+router.post('/readComplaintById',complaint.readComplaintById);
+router.post('/updateComplaint',complaint.updateComplaint);
+router.post('/deleteComplaint',complaint.deleteComplaint);
+
+router.post('/addNotice',notice.addNotice);
+router.get('/readAllNotice',notice.readAllNotice);
+router.post('/readNoticeById',notice.readNoticeById);
+router.post('/updateNotice',notice.updateNotice);
+router.post('/deleteNotice',notice.deleteNotice);
+
+router.post('/addCertificate',certificate.addCertificate);
+router.get('/readAllCertificate',certificate.readAllCertificate);
+router.post('/readCertificateById',certificate.readCertificateById);
+router.post('/updateCertificate',certificate.updateCertificate);
+router.post('/deleteCertificate',certificate.deleteCertificate);
 
 
 module.exports = router;
