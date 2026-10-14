@@ -24,7 +24,7 @@ const addCompReg = async (req, res) => {
         const compRegObj = new compRegistrationModel();
         compRegObj.eventId = req.body.eventId;
         compRegObj.competitionId = req.body.competitionId;
-        compRegObj.userId = req.bodposition
+        compRegObj.userId = req.body.userId;
         compRegObj.teamName = req.body.teamName;
         compRegObj.registrationDate = req.body.registrationDate;
         compRegObj.result = req.body.result;
@@ -35,7 +35,7 @@ const addCompReg = async (req, res) => {
             status: 200,
             success: true,
             data: compRegObj,
-            message: "Registration  successfully"
+            message: "Registered  successfully"
         })
 
     } catch (error) {
