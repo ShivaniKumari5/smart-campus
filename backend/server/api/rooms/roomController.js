@@ -1,5 +1,5 @@
 const Joi = require("joi");
- const roomModel = require('../rooms/roomModel');
+const roomModel = require('../rooms/roomModel');
 
 //create
 const addRoom = async (req, res) => {
