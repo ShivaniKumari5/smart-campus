@@ -7,7 +7,7 @@ import UserLayout from "./layout/user/UserLayout";
 import Services from "./component/user/Services";
 import Courses from "./component/user/Courses";
 import Team from "./component/user/Team";
-import Register from "./component/user/Register";
+import Contact from "./component/user/Contact";
 
 function App() {
   return (
@@ -20,7 +20,7 @@ function App() {
             <Route path="/service" element={<Services/>}></Route>
             <Route path="/courses" element={<Courses/>}></Route>
             <Route path="/team" element={<Team/>}></Route>
-            <Route path="/register" element={<Register/>}></Route>
+            <Route path="/contact" element={<Contact/>}></Route>
             
           </Route>
 

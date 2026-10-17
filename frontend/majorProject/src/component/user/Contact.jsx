@@ -1,4 +1,4 @@
-function Register(){
+function Contact(){
     return(
         <>
 
@@ -108,4 +108,4 @@ function Register(){
     )
 
 }
-export default Register
+export default Contact

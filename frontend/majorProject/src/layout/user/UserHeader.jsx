@@ -32,24 +32,24 @@ function UserHeader(){
             {/* ***** Menu Start ***** */}
             <ul className="nav">
               <li className="scroll-to-section">
-                <Link to="#top" className="active">
+                <Link to="/" className="active">
                   Home
                 </Link>
               </li>
               <li className="scroll-to-section">
-                <Link to="#services">Services</Link>
+                <Link to="/service">Services</Link>
               </li>
               <li className="scroll-to-section">
-                <Link to="#courses">Courses</Link>
+                <Link to="/courses">Courses</Link>
               </li>
               <li className="scroll-to-section">
-                <Link to="#team">Team</Link>
+                <Link to="/team">Team</Link>
               </li>
               <li className="scroll-to-section">
-                <Link to="#events">Events</Link>
+                <Link to="/event">Events</Link>
               </li>
               <li className="scroll-to-section">
-                <Link to="#contact">Register Now!</Link>
+                <Link to="/contact">Contact</Link>
               </li>
             </ul>
             <Link className="menu-trigger">
