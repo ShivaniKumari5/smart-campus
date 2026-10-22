@@ -1,23 +1,36 @@
 import { useState } from "react"
+import { register } from "../../services/userServices";
+import { toast } from "react-toastify";
 
 function Register() {
-    const [name,setName] = useState("");
-    const [email,setEmail] = useState("");
-    const [password,setPassword] = useState("")
-    const [image,setImage] = useState("");
-    const [role,setRole] = useState("");
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("")
+    const [image, setImage] = useState("");
+    const [role, setRole] = useState("");
 
-    const handleChange= async(e)=>{
+    const handleChange = async (e) => {
         e.preventDefault();
+
         let formData = new FormData();
-        formData.append('name',name);
-        formData.append('email',email);
-        formData.append('password',password);
-        formData.append('role',role);
-            formData.append('profileImage',image)
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('password', password);
+        formData.append('role', role);
+        formData.append('profileImage', image);
 
+        register(formData).then((result) => {
+            console.log(result.data);
+            if (result.data.success) {
+                toast.success(result.data.message);
+            }
+            else {
+                toast.error(result.data.message);
+            }
+        }).catch((error) => {
+            console.log(error);
+        })
     }
-
 
     return (
         <>
@@ -56,9 +69,10 @@ function Register() {
                                                     type="text"
                                                     name="name"
                                                     id="name"
-                                                    pattern="[^ @]*@[^ @]*"
+
                                                     placeholder="Your Name..."
                                                     required=""
+                                                    onChange={(e) => setName(e.target.value)}
                                                 />
                                             </fieldset>
                                         </div>
@@ -71,6 +85,7 @@ function Register() {
                                                     pattern="[^ @]*@[^ @]*"
                                                     placeholder="Your E-mail..."
                                                     required=""
+                                                    onChange={(e) => setEmail(e.target.value)}
                                                 />
                                             </fieldset>
                                         </div>
@@ -83,6 +98,7 @@ function Register() {
                                                     placeholder="Your Password..."
                                                     // autoComplete="on"
                                                     required=""
+                                                    onChange={(eve) => setPassword(eve.target.value)}
                                                 />
                                             </fieldset>
                                         </div>
@@ -92,10 +108,9 @@ function Register() {
                                                     type="text"
                                                     name="role"
                                                     id="role"
-                                                    pattern="[^ @]*@[^ @]*"
                                                     placeholder="Role"
                                                     required=""
-                                                    onChange={(e)=>{
+                                                    onChange={(e) => {
                                                         setRole(e.target.value)
                                                     }}
                                                 />
@@ -108,6 +123,7 @@ function Register() {
                                                     name="name"
                                                     placeholder="Profile"
                                                     required=""
+                                                    onChange={(e) => setImage(e.target.files[0])}
                                                 />
 
                                             </fieldset>

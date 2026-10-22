@@ -1,8 +1,8 @@
 import { useState } from "react"
-import { login } from "../../services/UserServices";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { setData } from "../../services/AuthServices";
+import { login } from "../../services/userServices";
 
 function Login() {
   const nav = useNavigate();
