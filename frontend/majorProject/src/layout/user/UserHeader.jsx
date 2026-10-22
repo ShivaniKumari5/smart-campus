@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 function UserHeader(){
     return(
-        <>
+
         <>
   {/* ***** Header Area Start ***** */}
   <header className="header-area header-sticky">
@@ -63,7 +63,6 @@ function UserHeader(){
   </header>
 </>
 
-        </>
     )
 }
 export default UserHeader;

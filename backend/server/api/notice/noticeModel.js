@@ -17,5 +17,5 @@ const noticeSchema = mongoose.Schema({
 
 })
 const noticeModel =
-mongoose.models.notice || mongoose.model("notice",compRegistrationSchema);
+mongoose.models.notice || mongoose.model("notice",noticeSchema);
 module.exports= noticeModel;

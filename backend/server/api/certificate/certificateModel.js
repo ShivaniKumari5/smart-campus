@@ -21,5 +21,5 @@ const certificateSchema = mongoose.Schema({
 
 })
 const certificateModel =
-mongoose.models.certificate || mongoose.model("certificate",compRegistrationSchema);
+mongoose.models.certificate || mongoose.model("certificate",certificateSchema);
 module.exports= certificateModel;

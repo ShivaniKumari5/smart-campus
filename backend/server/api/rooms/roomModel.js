@@ -16,5 +16,5 @@ const roomSchemma = mongoose.Schema({
     timestamps: true
 })
 const roomModel =
-    mongoose.models.room || mongoose.model("room", compRegistrationSchema);
+    mongoose.models.room || mongoose.model("room", roomSchemma);
 module.exports = roomModel;
