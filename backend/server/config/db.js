@@ -8,6 +8,4 @@ mongo.then(()=>{
 }).catch((err)=>{
     console.log(err);
 })
-
-
 module.exports=mongo;

@@ -1,19 +1,19 @@
 const Joi = require("joi");
  const noticeModel = require('../notice/noticeModel');
+const userModel = require("../users/userModel");
 
 //create
 const addNotice = async (req, res) => {
     try {
         const {  title,content,noticeType,targetAudience,createdBy,publishDate,expiryDate,status } = req.body;
         const schema = Joi.object({
-            title: Joi.string().min(10).max(25).required(),
+            title: Joi.string().required(),
             content:Joi.string().required(),
             noticeType: Joi.string().required(),
             targetAudience:Joi.string().required(),
-            createdBy:Joi.string().required(),
+            createdBy:Joi.string().hex().length(24).required(),
             publishDate:Joi.date().required(),
             expiryDate:Joi.date().required(),
-            status:Joi.boolean().required()
 
         })
         const { error, value } = schema.validate(req.body);
@@ -24,6 +24,14 @@ const addNotice = async (req, res) => {
                 message: error.message
             })
         }
+        const user = await userModel.findById(value.createdBy);
+
+if (!user) {
+    return res.status(404).json({
+        success: false,
+        message: "Creator user not found"
+    });
+}
 
         const noticeObj = new noticeModel();
         noticeObj.title = req.body.title;

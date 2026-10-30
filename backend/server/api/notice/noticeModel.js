@@ -7,10 +7,14 @@ const noticeSchema = mongoose.Schema({
     content: {type:String,default:""},
     noticeType: {type:String,default:""},
     targetAudience:{type:String,default:"all"},
-    createdBy: { type: String, default: "" },
+ 
+    createdBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "users"
+},
     publishDate:{type:Date,default:Date.now()},
     expiryDate:{type:Date,default:""},
-    status:{type:Boolean,default:"active"},
+    status:{type:Boolean,default:true},
     createdAt: { type: Date, default: Date.now() },
     updatedAt: { type: Date, default: Date.now() },
     isDeleted:{type:Boolean,default:"false"},

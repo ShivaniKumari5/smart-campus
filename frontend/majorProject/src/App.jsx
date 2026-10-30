@@ -14,6 +14,12 @@ import { ToastContainer } from "react-toastify";
 import AddEvent from "./component/admin/event/AddEvent";
 import UpdateEvent from "./component/admin/event/UpdateEvent";
 import ManageEvent from "./component/admin/event/ManageEvent";
+import AddNotice from "./component/admin/notice/AddNotice";
+import UpdateNotice from "./component/admin/notice/UpdateNotice";
+import ManageNotice from "./component/admin/notice/ManageNotice";
+import AddComplaint from "./component/admin/complaint/AddComplaint";
+import UpdateComplaint from "./component/admin/complaint/UpdateComplaint";
+import ManageComplaint from "./component/admin/complaint/ManageComplaint";
 
 function App() {
   return (
@@ -37,6 +43,13 @@ function App() {
             <Route path="/admin/addEvent" element={<AddEvent/>}></Route>
             <Route path="/admin/updateEvent/:_id" element={<UpdateEvent/>}></Route>
             <Route path="/admin/manageEvent" element={<ManageEvent/>}></Route>
+            <Route path="/admin/addNotice" element={<AddNotice/>}></Route>
+            <Route path="/admin/updateNotice/:_id" element={<UpdateNotice/>}></Route>
+            <Route path="/admin/manageNotice" element={<ManageNotice/>}></Route>
+            <Route path="/admin/addComplaint" element={<AddComplaint/>}></Route>
+            <Route path="/admin/updateComp/:_id" element={<UpdateComplaint/>}></Route>
+            <Route path="/admin/manageComp" element={<ManageComplaint/>}></Route>
+
 
           </Route>
 
