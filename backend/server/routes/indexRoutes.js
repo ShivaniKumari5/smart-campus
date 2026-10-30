@@ -51,7 +51,7 @@ router.post('/addresources',resource.addResource);
 router.get('/readAllRes',resource.readAllRes);
 router.post('/readResById',resource.readResById);
 router.post('/updateRes',resource.updateRes);
-router.post('/deleteRes',resource.deleteRes);
+router.post('/',resource.deleteRes);
 
 router.post('/addResBooking',resBooking.addResBooking);
 router.get('/readAllResBooking',resBooking.readAllResourcesBooking);

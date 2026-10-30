@@ -176,8 +176,8 @@ const deleteComplaint = async(req,res)=>{
                 message: "_id is mandatory"
             })
         }
-        const complaintObj = await compalintModel.findByIdAndUpdate(_id,{isDeleted:true});
-        if (!resObj) {
+        const complaintObj = await complaintModel.findByIdAndUpdate(_id,{isDeleted:true});
+        if (!complaintObj) {
             res.status(400).json({
                 status: 400,
                 success: false,

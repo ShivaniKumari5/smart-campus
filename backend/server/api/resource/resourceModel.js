@@ -10,7 +10,6 @@ const resourceSchema= mongoose.Schema({
     createdAt:{type:Date,default:Date.now()},
     updatedAt:{type:Date,default:Date.now()},
     isDeleted:{type:Boolean,default:false},
-
 })
 
 const resourceModel =

@@ -20,6 +20,9 @@ import ManageNotice from "./component/admin/notice/ManageNotice";
 import AddComplaint from "./component/admin/complaint/AddComplaint";
 import UpdateComplaint from "./component/admin/complaint/UpdateComplaint";
 import ManageComplaint from "./component/admin/complaint/ManageComplaint";
+import AddResource from "./component/admin/resource/AddResource";
+import UpdateResource from "./component/admin/resource/UpdateResource";
+import ManageResource from "./component/admin/resource/ManageResource";
 
 function App() {
   return (
@@ -49,6 +52,9 @@ function App() {
             <Route path="/admin/addComplaint" element={<AddComplaint/>}></Route>
             <Route path="/admin/updateComp/:_id" element={<UpdateComplaint/>}></Route>
             <Route path="/admin/manageComp" element={<ManageComplaint/>}></Route>
+            <Route path="/admin/addResource" element={<AddResource/>}></Route>
+            <Route path="/admin/updateResource/:_id" element={<UpdateResource/>}></Route>
+            <Route path="/admin/manageResource" element={<ManageResource/>}></Route>
 
 
           </Route>

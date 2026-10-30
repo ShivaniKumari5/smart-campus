@@ -20,3 +20,9 @@ export const READALLCOMPLAINT ="/readAllComplaint";
 export const READCOMPLAINTBYID ="/readAllComplaint";
 export const UPDATECOMPLAINT ="/updateComplaint";
 export const DELETECOMPLAINT ="/deleteComplaint";
+
+export const ADDRESOURCE ="/addresources";
+export const READALLRESOURCE ="/readAllRes";
+export const READRESOURCEBYID ="/readResById";
+export const UPDATERESOURCE ="/updateRes";
+export const DELETERESOURCE ="/deleteRes";

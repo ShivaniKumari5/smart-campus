@@ -35,6 +35,8 @@ function ManageComplaint() {
         }
 
     }
+
+
     return (
         <>
             {/* ADD THIS PAGE HEADING BLOCK */}
@@ -128,7 +130,7 @@ function ManageComplaint() {
                                                             complaintDel(el._id);
                                                         }} className="btn btn-danger">Delete</button></td>
 
-                                                        <td>
+                                                         <td>
                                                             <Link
                                                                 to={`/admin/updateComp/${el._id}`}
                                                                 className="btn btn-primary"

@@ -28,6 +28,7 @@ function UpdateComplaint() {
         console.log(data);
         if(res.data.success){
                 toast.success(res.data.message);
+                navigate("/admin/manageComp");
               }
               else{
                 toast.error(res.data.message);
