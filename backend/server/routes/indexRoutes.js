@@ -77,7 +77,6 @@ router.post('/readCertificateById',certificate.readCertificateById);
 router.post('/updateCertificate',certificate.updateCertificate);
 router.post('/deleteCertificate',certificate.deleteCertificate);
 
-
 router.post('/addRoom',room.addRoom);
 router.get('/readAllRoom',room.readAllRoom);
 router.post('/readRoomById',room.readRoomById);

@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom"; // ✅ correct
+import { BrowserRouter, Route, Routes } from "react-router-dom"; //  correct
 import Dashboard from "./component/admin/Dashboard"
 import Events from "./component/user/Events"
 import Home from "./component/user/Home"
@@ -11,6 +11,9 @@ import Contact from "./component/user/Contact";
 import Login from "./component/user/Login";
 import Register from "./component/user/Register";
 import { ToastContainer } from "react-toastify";
+import AddEvent from "./component/admin/event/AddEvent";
+import UpdateEvent from "./component/admin/event/UpdateEvent";
+import ManageEvent from "./component/admin/event/ManageEvent";
 
 function App() {
   return (
@@ -31,6 +34,10 @@ function App() {
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />}></Route>
+            <Route path="/admin/addEvent" element={<AddEvent/>}></Route>
+            <Route path="/admin/updateEvent/:_id" element={<UpdateEvent/>}></Route>
+            <Route path="/admin/manageEvent" element={<ManageEvent/>}></Route>
+
           </Route>
 
 

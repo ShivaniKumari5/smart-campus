@@ -17,8 +17,6 @@ const certificateSchema = mongoose.Schema({
     updatedAt: { type: Date, default: Date.now() },
     isDeleted:{type:Boolean,default:"false"},
 
-
-
 })
 const certificateModel =
 mongoose.models.certificate || mongoose.model("certificate",certificateSchema);
