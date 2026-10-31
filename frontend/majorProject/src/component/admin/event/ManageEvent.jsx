@@ -118,12 +118,6 @@ function ManageEvent() {
 
 
                             </tbody> */}
-
-
-
-
-
-
                                         <tbody className="text-white">
                                             {Data.length > 0 ? (
                                                 Data.map((el, index) => (
