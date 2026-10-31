@@ -1,0 +1,28 @@
+export const LOGIN = "/login";
+export const REGISTER = "/registerUser";
+export const BASEURL ="http://localhost:3000/index";
+
+export const ADDEVENT ="/addEvent";
+export const READONEEVENT ="/readAllEvent";
+export const READALLEVENT ="/readAllEvent";
+export const READEVENTBYID ="/readEventById";
+export const UPDATEEVENT ="/updateEvent";
+export const DELETEEVENT ="/deleteEvent";
+
+export const ADDNOTICE="/addNotice";
+export const READALLNOTICE="/readAllNotice";
+export const READNOTICEBYID="/readNoticeById";
+export const UPDATENOTICE="/updateNotice";
+export const DELETENOTICE="/deleteNotice";
+
+export const ADDCOMPLAINT ="/addComplaint";
+export const READALLCOMPLAINT ="/readAllComplaint";
+export const READCOMPLAINTBYID ="/readAllComplaint";
+export const UPDATECOMPLAINT ="/updateComplaint";
+export const DELETECOMPLAINT ="/deleteComplaint";
+
+export const ADDRESOURCE ="/addresources";
+export const READALLRESOURCE ="/readAllRes";
+export const READRESOURCEBYID ="/readResById";
+export const UPDATERESOURCE ="/updateRes";
+export const DELETERESOURCE ="/deleteRes";

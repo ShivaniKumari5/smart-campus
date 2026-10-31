@@ -241,7 +241,7 @@ const deleteUserSoft = async (req, res) => {
         } else {
             return res.status(200).json({
                 status: 200,
-                sucecss: true,
+                success: true,
                 data: userObj,
                 message: "user deleted successfully"
             })

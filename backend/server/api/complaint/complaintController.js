@@ -1,20 +1,20 @@
 const Joi = require("joi");
- const compalintModel = require('../complaint/complaintModel');
+ const complaintModel = require('../complaint/complaintModel');
 
 //create
 const addComplaint = async (req, res) => {
     try {
-        const {  userId,title,category,description,complaintStatus,adadminRemarks,resolutionDetails,resolvedAt } = req.body;
+        const {  userId,title,category,description,complaintStatus,adminRemarks,resolutionDetails,resolvedAt } = req.body;
         const schema = Joi.object({
             userId:Joi.string().hex().length(24).required(),
-            title: Joi.string().min(10).max(25).required(),
+            title: Joi.string().required(),
             category:Joi.string().required(),
             description: Joi.string().required(),
-            assignedTo:Joi.string().required(),
-            complaintStatus:Joi.string().required(),
-            adminRemarks:Joi.string().required(),
-            resolutionDetails:Joi.string().required(),
-            resolvedAt:Joi.date().required()
+            assignedTo:Joi.string(),
+            complaintStatus:Joi.string(),
+            adminRemarks:Joi.string(),
+            resolutionDetails:Joi.string(),
+            resolvedAt:Joi.date()
 
         })
         const { error, value } = schema.validate(req.body);
@@ -26,16 +26,14 @@ const addComplaint = async (req, res) => {
             })
         }
 
-        const complaintObj = new compalintModel();
+        const complaintObj = new complaintModel();
         complaintObj.title = req.body.title;
         complaintObj.category = req.body.category;
         complaintObj.userId = req.body.userId;
         complaintObj.description = req.body.description;
         complaintObj.complaintStatus = req.body.complaintStatus;
         complaintObj.assignedTo = req.body.assignedTo;
-        complaintObj.adminRemarks = req.body.adminRemarks;
-        complaintObj.resolutionDetails = req.body.resolutionDetails;
-        complaintObj.resolvedAt = req.body.resolvedAt;
+        
 
         await complaintObj.save();
         return res.status(200).json({
@@ -58,7 +56,7 @@ const addComplaint = async (req, res) => {
 //readAll
 const readAllComplaints = async (req, res) => {
     try {
-        const complaintObj = await compalintModel.find({ isDeleted: false });
+        const complaintObj = await complaintModel.find({ isDeleted: false });
         return res.status(200).json({
             status: 200,
             success: true,
@@ -87,7 +85,7 @@ const readComplaintById = async (req, res) => {
             message: "_id is mandatory"
         })
     }
-    const complaintObj = await compalintModel.findById(_id);
+    const complaintObj = await complaintModel.findById(_id);
     res.status(200).json({
         status: 200,
         succes: true,
@@ -114,7 +112,7 @@ const updateComplaint = async(req,res)=>{
             message: "_id is mandatory"
         })
     }
-    const complaintObj = await compalintModel.findById(_id);
+    const complaintObj = await complaintModel.findById(_id);
     if(!complaintObj){
         return res.status(400).json({
             status:400,
@@ -178,8 +176,8 @@ const deleteComplaint = async(req,res)=>{
                 message: "_id is mandatory"
             })
         }
-        const complaintObj = await compalintModel.findByIdAndUpdate(_id,{isDeleted:true});
-        if (!resObj) {
+        const complaintObj = await complaintModel.findByIdAndUpdate(_id,{isDeleted:true});
+        if (!complaintObj) {
             res.status(400).json({
                 status: 400,
                 success: false,

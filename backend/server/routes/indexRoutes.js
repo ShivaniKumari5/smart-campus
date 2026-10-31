@@ -10,6 +10,7 @@ const resBooking = require('../api/resourceBooking/resBookingController');
 const complaint = require('../api/complaint/complaintController');
 const notice = require('../api/notice/noticeController');
 const certificate = require('../api/certificate/certificateController');
+const room = require('../api/rooms/roomController');
 
 
 // Multer Configuration
@@ -50,7 +51,7 @@ router.post('/addresources',resource.addResource);
 router.get('/readAllRes',resource.readAllRes);
 router.post('/readResById',resource.readResById);
 router.post('/updateRes',resource.updateRes);
-router.post('/deleteRes',resource.deleteRes);
+router.post('/',resource.deleteRes);
 
 router.post('/addResBooking',resBooking.addResBooking);
 router.get('/readAllResBooking',resBooking.readAllResourcesBooking);
@@ -76,5 +77,10 @@ router.post('/readCertificateById',certificate.readCertificateById);
 router.post('/updateCertificate',certificate.updateCertificate);
 router.post('/deleteCertificate',certificate.deleteCertificate);
 
+router.post('/addRoom',room.addRoom);
+router.get('/readAllRoom',room.readAllRoom);
+router.post('/readRoomById',room.readRoomById);
+router.post('/updateRoom',room.updateRoom);
+router.post('/deleteRoom',room.deleteRooom);
 
 module.exports = router;

@@ -1,5 +1,7 @@
-const express=require('express');
+const express= require('express');
+var cors = require('cors');
 const app=express();
+app.use(cors());
 app.use(express.json());
 const cloudinary = require("cloudinary").v2;
 
@@ -15,8 +17,6 @@ const indexroute=require('./server/routes/indexRoutes');
 app.use('/index',indexroute);
 
 const mongo= require('./server/config/db');
-
-
 require('./server/config/seed').createFirstUser();
 // const PORT=3000
 

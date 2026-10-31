@@ -18,5 +18,5 @@ const complaintSchema = mongoose.Schema({
 
 })
 const complaintModel =
-mongoose.models.complaint || mongoose.model("complaint",compRegistrationSchema);
+mongoose.models.complaint || mongoose.model("complaint",complaintSchema);
 module.exports= complaintModel;

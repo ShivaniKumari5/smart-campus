@@ -8,11 +8,10 @@ const addResource = async (req, res) => {
         const schema = Joi.object({
             name: Joi.string().required(),
             type: Joi.string().required(),
-            description: Joi.string().min(10).max(25).required(),
+            description: Joi.string().required(),
             location: Joi.string().required(),
             capacity: Joi.number().required(),
             availabilityStatus: Joi.string().required(),
-            status: Joi.string().required(),
         })
         const { error, value } = schema.validate(req.body);
         if (error) {

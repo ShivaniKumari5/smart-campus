@@ -47,6 +47,7 @@ function Contact(){
           </div>
         </div>
       </div>
+      
       <div className="col-lg-6">
         <div className="contact-us-content">
           <form id="contact-form" action="" method="post">

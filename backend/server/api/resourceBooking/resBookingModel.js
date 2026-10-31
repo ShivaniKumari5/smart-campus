@@ -18,5 +18,5 @@ const resBookingSchema = mongoose.Schema({
 
 })
 const resBookingModel =
-mongoose.models.resourceBooking || mongoose.model("resourceBooking",compRegistrationSchema);
+mongoose.models.resourceBooking || mongoose.model("resourceBooking",resBookingSchema);
 module.exports= resBookingModel;

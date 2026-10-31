@@ -15,7 +15,7 @@ const addEvent = async(req,res)=>{
         const {title,description,venue,eventDate,startTime,endTime} = req.body;
         const schema=Joi.object({
             title:Joi.string().min(3).max(20).required(),
-            description:Joi.string().min(5).max(30).required(),
+            description:Joi.string().required(),
             venue:Joi.string().required(),
             eventDate:Joi.date().required(),
             startTime:Joi.string().pattern(/^([01]\d|2[0-3]):[0-5]\d$/).required(),
@@ -162,10 +162,10 @@ const updateEvent = async(req,res)=>{
                 eventObj.venue = req.body.venue;
             }
             if (req.body.eventDate) {
-                userObj.eventDate = req.body.eventDate;
+                eventObj.eventDate = req.body.eventDate;
             }
             if (req.body.startTime) {
-                userObj.startTime = req.body.startTime;
+                eventObj.startTime = req.body.startTime;
             }
             if (req.body.endTime) {
                 eventObj.endTime = req.body.endTime;
@@ -218,7 +218,7 @@ const deleteEvent = async (req, res) => {
         } else {
             return res.status(200).json({
                 status: 200,
-                sucecss: true,
+                success: true,
                 data: eventObj,
                 message: "Event deleted successfully"
             })

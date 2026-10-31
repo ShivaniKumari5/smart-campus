@@ -1,0 +1,165 @@
+import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
+import { deleteComplaint, readAllComplaint } from "../../../services/ComplaintServices";
+
+function ManageComplaint() {
+    const [Data, setData] = useState([]);
+    useEffect(() => {
+        fetchData();
+    }, [])
+
+    const fetchData = async () => {
+        try {
+            const compData = await readAllComplaint();
+            console.log("Compalint Data:", compData.data.data);
+            setData(compData.data.data);
+        } catch (error) {
+            console.error("Error fetching events:", error);
+        }
+
+    }
+    const complaintDel = async (_id) => {
+
+        console.log("Deleting compalint ID:", _id);
+
+        const res = await deleteComplaint(_id);
+
+        console.log("Delete response:", res);
+
+        if (res.data.success) {
+            toast.success("Complaint deleted successfully");
+            fetchData();
+        } else {
+            toast.error("Complaint not deleted");
+        }
+
+    }
+
+
+    return (
+        <>
+            {/* ADD THIS PAGE HEADING BLOCK */}
+            <div className="page-heading">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-lg-12">
+                            <div className="header-text">
+                                <h2>Our Services</h2>
+                                <p>Explore what we offer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {/* END OF PAGE HEADING */}
+            <div className="contact-us section" id="contact">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-lg-12  align-self-center">
+                            <div className="section-heading">
+                                {/* <h6>Contact Us</h6> */}
+                                <h2>Manage Comaplaint</h2>
+                            </div>
+                        </div>
+
+                        <div className="col-lg-12">
+                            <div className="contact-us-content">
+                                <div className="table-responsive">
+                                    <table className="table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Sr No.</th>
+                                                <th scope="col">Complaint Name</th>
+                                                <th scope="col">Category</th>
+                                                <th scope="col">Description </th>
+                                                <th scope="col">Assigned To</th>
+                                                <th scope="col">Complaint Status</th>
+                                                <th scope="col">Admin Remarks</th>
+                                                <th scope="col">Resolution details</th>                                               
+                                                <th scope="col">Delete</th>
+                                                <th scope="col">Edit</th>
+                                            </tr>
+                                        </thead>
+                                        {/* <tbody>
+                                {
+                                    Data.map((el, index) => {
+                                        
+                                            <tr>
+                                                <th scope="row">{index + 1}</th>
+                                                <td>{el.title}</td>
+                                                <td>{el.description}</td>
+                                                <td>{el.venue}</td>
+                                                <td>{el.eventDate}</td>
+                                                <td>{el.startTime}</td>
+                                                <td>{el.endTime}</td>
+
+                                                <td><button onClick={(id)=>{
+            cateDelete(el.id);
+          }}  className="btn btn-danger">Delete</button></td>
+          
+                                                <td><Link to={"/admin/updateEvent/" + el.id} className="btn btn-primary">Update</Link></td>
+
+                                            </tr>
+                                        
+                                    })
+                                }
+
+
+
+                            </tbody> */}
+
+
+
+
+
+
+                                        <tbody className="text-white">
+                                            {Data.length > 0 ? (
+                                                Data.map((el, index) => (
+                                                    <tr key={el._id}>
+                                                        <td>{index + 1}</td>
+                                                        <td>{el.title}</td>
+                                                        <td>{el.category}</td>
+                                                        <td>{el.description}</td>
+                                                        <td>{el.assignedTo}</td>
+                                                        <td>{el.complaintStatus}</td>
+                                                        <td>{el.adminRemarks}</td>
+                                                        <td>{el.resolutionDetails}</td>
+                                                        <td><button onClick={(id) => {
+                                                            complaintDel(el._id);
+                                                        }} className="btn btn-danger">Delete</button></td>
+
+                                                         <td>
+                                                            <Link
+                                                                to={`/admin/updateComp/${el._id}`}
+                                                                className="btn btn-primary"
+                                                            >
+                                                                Update
+                                                            </Link>
+                                                        </td>
+                                                    </tr>
+                                                ))
+                                            ) : (
+                                                <tr>
+                                                    <td colSpan="8" className="text-center">
+                                                        No complaint found.
+                                                    </td>
+                                                </tr>
+                                            )}
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </>
+    )
+
+
+}
+export default ManageComplaint;

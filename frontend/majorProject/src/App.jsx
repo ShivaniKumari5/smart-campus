@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom"; // ✅ correct
+import { BrowserRouter, Route, Routes } from "react-router-dom"; //  correct
 import Dashboard from "./component/admin/Dashboard"
 import Events from "./component/user/Events"
 import Home from "./component/user/Home"
@@ -8,6 +8,21 @@ import Services from "./component/user/Services";
 import Courses from "./component/user/Courses";
 import Team from "./component/user/Team";
 import Contact from "./component/user/Contact";
+import Login from "./component/user/Login";
+import Register from "./component/user/Register";
+import { ToastContainer } from "react-toastify";
+import AddEvent from "./component/admin/event/AddEvent";
+import UpdateEvent from "./component/admin/event/UpdateEvent";
+import ManageEvent from "./component/admin/event/ManageEvent";
+import AddNotice from "./component/admin/notice/AddNotice";
+import UpdateNotice from "./component/admin/notice/UpdateNotice";
+import ManageNotice from "./component/admin/notice/ManageNotice";
+import AddComplaint from "./component/admin/complaint/AddComplaint";
+import UpdateComplaint from "./component/admin/complaint/UpdateComplaint";
+import ManageComplaint from "./component/admin/complaint/ManageComplaint";
+import AddResource from "./component/admin/resource/AddResource";
+import UpdateResource from "./component/admin/resource/UpdateResource";
+import ManageResource from "./component/admin/resource/ManageResource";
 
 function App() {
   return (
@@ -21,16 +36,32 @@ function App() {
             <Route path="/courses" element={<Courses/>}></Route>
             <Route path="/team" element={<Team/>}></Route>
             <Route path="/contact" element={<Contact/>}></Route>
+            <Route path="/login" element={<Login/>}></Route>
+            <Route path="/register" element={<Register/>}></Route>
             
           </Route>
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />}></Route>
+            <Route path="/admin/addEvent" element={<AddEvent/>}></Route>
+            <Route path="/admin/updateEvent/:_id" element={<UpdateEvent/>}></Route>
+            <Route path="/admin/manageEvent" element={<ManageEvent/>}></Route>
+            <Route path="/admin/addNotice" element={<AddNotice/>}></Route>
+            <Route path="/admin/updateNotice/:_id" element={<UpdateNotice/>}></Route>
+            <Route path="/admin/manageNotice" element={<ManageNotice/>}></Route>
+            <Route path="/admin/addComplaint" element={<AddComplaint/>}></Route>
+            <Route path="/admin/updateComp/:_id" element={<UpdateComplaint/>}></Route>
+            <Route path="/admin/manageComp" element={<ManageComplaint/>}></Route>
+            <Route path="/admin/addResource" element={<AddResource/>}></Route>
+            <Route path="/admin/updateResource/:_id" element={<UpdateResource/>}></Route>
+            <Route path="/admin/manageResource" element={<ManageResource/>}></Route>
+
+
           </Route>
 
 
         </Routes>
-        {/* <ToastContainer /> */}
+         <ToastContainer /> 
       </BrowserRouter>
     </>
   )
