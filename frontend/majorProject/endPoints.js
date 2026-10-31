@@ -2,6 +2,16 @@ export const LOGIN = "/login";
 export const REGISTER = "/registerUser";
 export const BASEURL ="http://localhost:3000/index";
 
+export const getToken=()=>{
+    const token=localStorage.getItem("token");
+
+    const obj={
+            authorization:token
+    }
+
+    return {headers:obj}
+}
+
 export const ADDEVENT ="/addEvent";
 export const READONEEVENT ="/readAllEvent";
 export const READALLEVENT ="/readAllEvent";

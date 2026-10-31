@@ -11,7 +11,7 @@ const complaint = require('../api/complaint/complaintController');
 const notice = require('../api/notice/noticeController');
 const certificate = require('../api/certificate/certificateController');
 const room = require('../api/rooms/roomController');
-
+const tokenChecker = require('../middleware/tokenChecker');
 
 // Multer Configuration
 // disk strogae =server
@@ -19,8 +19,12 @@ const room = require('../api/rooms/roomController');
 const storage = multer.memoryStorage();
 const upload = multer({storage: storage});
 
+
+
 router.post('/registerUser',upload.single('profileImage'),user.registerUser);
 router.post('/login',user.loginUser);
+
+router.use(tokenChecker);
 router.post('/addUser',upload.single('profileImage'),user.addUser);
 router.get('/readAllUser' ,user.readAllUser);
 router.post('/readUserById',user.readById);

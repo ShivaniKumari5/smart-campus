@@ -1,5 +1,5 @@
 import axios from "axios";
-import { ADDRESOURCE, BASEURL, DELETERESOURCE, READALLRESOURCE, UPDATERESOURCE } from "../../endPoints";
+import { ADDRESOURCE, BASEURL, DELETERESOURCE, getToken, READALLRESOURCE, UPDATERESOURCE } from "../../endPoints";
 
 export function addResource(data){
     return axios.post(BASEURL+ADDRESOURCE,data)
@@ -9,8 +9,8 @@ export function updateResource(data){
 }
 
 export function readAllResource(){
-    return axios.get(BASEURL+READALLRESOURCE);
+    return axios.get(BASEURL+READALLRESOURCE, null, getToken());
 }
 export function deleteResource(_id){
-    return axios.post(BASEURL+DELETERESOURCE,{_id:_id})
+    return axios.post(BASEURL+DELETERESOURCE,{_id:_id}, getToken())
 }
