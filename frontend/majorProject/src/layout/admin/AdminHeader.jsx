@@ -123,35 +123,49 @@ function AdminHeader() {
                   <li className="scroll-to-section dropdown">
                     <Link to="/complaints">Complaint</Link>
 
-                    <ul className="dropdown-menu">
-                      <li>
-                        <Link to="/admin/addComplaint">Add Complaint</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/manageComplaint">Manage Complaint</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/updateComplaint">Update Complaint</Link>
-                      </li>
-                    </ul>
-                  </li>
+    <ul className="dropdown-menu">
+      
+      <li>
+        <Link to="/admin/manageComp">Manage Complaint</Link>
+      </li>
+      
+    </ul>
+  </li>
 
-                  {/* Event Dropdown */}
-                  <li className="scroll-to-section dropdown">
-                    <Link to="/events">Event</Link>
 
-                    <ul className="dropdown-menu">
-                      <li>
-                        <Link to="/admin/addEvent">Add Event</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/manageEvent">Manage Event</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/updateEvent">Update Event</Link>
-                      </li>
-                    </ul>
-                  </li>
+<li className="scroll-to-section dropdown">
+  <Link to="/event">Event</Link>
+
+  <ul className="dropdown-menu">
+    <li>
+      <Link to="/admin/addEvent">Add Event</Link>
+    </li>
+    <li>
+      <Link to="/admin/manageEvent">Manage Event</Link>
+    </li>
+    <li>
+      <Link to="/admin/manageEvent">Update Event</Link>
+    </li>
+  </ul>
+</li>
+
+
+ {/* Event Dropdown */}
+  {/* <li className="scroll-to-section dropdown">
+    <Link to="/events">Event</Link>
+
+    <ul className="dropdown-menu">
+      <li>
+        <Link to="/admin/addEvent">Add Event</Link>
+      </li>
+      <li>
+        <Link to="/admin/manageEvent">Manage Event</Link>
+      </li>
+      <li>
+        <Link  to="/admin/manageEvent">Update Event</Link>
+      </li>
+    </ul>
+  </li> */}
 
                   {/* Notice Dropdown */}
                   <li className="scroll-to-section dropdown">
