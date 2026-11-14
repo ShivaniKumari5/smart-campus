@@ -31,7 +31,7 @@ router.post('/readUserById',user.readById);
 router.post('/readOneUser',user.readOne);
 router.post('/updateUser',user.updateUser);
 router.post('/deleteUser',user.deleteUserSoft);
-router.use(tokenChecker);
+// router.use(tokenChecker);
 router.post('/addEvent',event.addEvent);
 router.get('/readAllEvent',event.fecthAllEvent);
 router.post('/readEventById',event.readEventById);

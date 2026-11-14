@@ -120,7 +120,7 @@ function Register() {
                                             <fieldset>
                                                 <input
                                                     type="file"
-                                                    name="name"
+                                                    name="profileImage"
                                                     placeholder="Profile"
                                                     required=""
                                                     onChange={(e) => setImage(e.target.files[0])}
