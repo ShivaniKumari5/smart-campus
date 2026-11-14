@@ -25,21 +25,20 @@ function Contact(){
           <h6>Contact Us</h6>
           <h2>Feel free to contact us anytime</h2>
           <p>
-            Thank you for choosing our templates. We provide you best CSS
-            templates at absolutely 100% free of charge. You may support us by
-            sharing our website to your friends.
+             Thank you for choosing EduSphere! We are here to make your campus experience smarter, easier and more connected.
+              If you have any questions, suggestions or need assistance regarding academic resources,
+              college notices, events or other campus services, feel free to contact us.
           </p>
           <div className="special-offer">
             <span className="offer">
-              off
               <br />
-              <em>50%</em>
+              <em>24/7</em>
             </span>
             <h6>
-              Valide: <em>24 April 2036</em>
+              Valide: <em>ALWAYS HERE FOR YOU</em>
             </h6>
             <h4>
-              Special Offer <em>50%</em> OFF!
+              SMART CAMPUS SUPPORT 
             </h4>
             <a href="#">
               <i className="fa fa-angle-right" />
