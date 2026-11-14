@@ -9,16 +9,31 @@ function ManageEvent() {
         fetchData();
     }, [])
 
-    const fetchData = async () => {
-        try {
-            const eventData = await readAllEvent();
-            console.log("Event Data:", eventData.data.data);
-            setData(eventData.data.data);
-        } catch (error) {
-            console.error("Error fetching events:", error);
-        }
+    // const fetchData = async () => {
+    //     try {
+    //         const eventData = await readAllEvent();
+    //         console.log("Event Data:", eventData.data.data);
+    //         setData(eventData.data.data);
+    //     } catch (error) {
+    //         console.error("Error fetching events:", error);
+    //     }
 
+    // }
+
+    const fetchData = async () => {
+    try {
+        const eventData = await readAllEvent();
+
+        console.log("Complete API Response:", eventData);
+        console.log("Response Data:", eventData.data);
+
+        setData(eventData.data.data || []);
+
+    } catch (error) {
+        console.error("Error fetching events:", error);
+        toast.error("Unable to fetch events");
     }
+};
     const eventDel = async (_id) => {
 
         console.log("Deleting event ID:", _id);

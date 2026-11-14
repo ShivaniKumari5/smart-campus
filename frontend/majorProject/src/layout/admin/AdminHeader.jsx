@@ -124,20 +124,34 @@ function AdminHeader() {
     <Link to="/complaints">Complaint</Link>
 
     <ul className="dropdown-menu">
+      
       <li>
-        <Link to="/admin/addComplaint">Add Complaint</Link>
+        <Link to="/admin/manageComp">Manage Complaint</Link>
       </li>
-      <li>
-        <Link to="/admin/manageComplaint">Manage Complaint</Link>
-      </li>
-      <li>
-        <Link to="/admin/updateComplaint">Update Complaint</Link>
-      </li>
+      
     </ul>
   </li>
 
+
+<li className="scroll-to-section dropdown">
+  <Link to="/event">Event</Link>
+
+  <ul className="dropdown-menu">
+    <li>
+      <Link to="/admin/addEvent">Add Event</Link>
+    </li>
+    <li>
+      <Link to="/admin/manageEvent">Manage Event</Link>
+    </li>
+    <li>
+      <Link to="/admin/manageEvent">Update Event</Link>
+    </li>
+  </ul>
+</li>
+
+
  {/* Event Dropdown */}
-  <li className="scroll-to-section dropdown">
+  {/* <li className="scroll-to-section dropdown">
     <Link to="/events">Event</Link>
 
     <ul className="dropdown-menu">
@@ -148,10 +162,10 @@ function AdminHeader() {
         <Link to="/admin/manageEvent">Manage Event</Link>
       </li>
       <li>
-        <Link to="/admin/updateEvent">Update Event</Link>
+        <Link  to="/admin/manageEvent">Update Event</Link>
       </li>
     </ul>
-  </li>
+  </li> */}
 
   {/* Notice Dropdown */}
   <li className="scroll-to-section dropdown">
@@ -165,7 +179,7 @@ function AdminHeader() {
         <Link to="/admin/manageNotice">Manage Notice</Link>
       </li>
       <li>
-        <Link to="/admin/updateNotice">Update Notice</Link>
+        <Link to="/admin/manageNotice">Update Notice</Link>
       </li>
     </ul>
   </li>
