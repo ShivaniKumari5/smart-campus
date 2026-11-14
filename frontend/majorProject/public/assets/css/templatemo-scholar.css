@@ -327,7 +327,7 @@ Header Style
 
 .header-area .main-nav .logo h1 {
   font-size: 36px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #fff;
   font-weight: 600;
   margin-right: 20px;

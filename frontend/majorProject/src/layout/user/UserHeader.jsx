@@ -12,22 +12,11 @@ function UserHeader(){
           <nav className="main-nav">
             {/* ***** Logo Start ***** */}
             <Link to="index.html" className="logo">
-              <h1>Scholar</h1>
+              <h1>EduSphere</h1>
             </Link>
             {/* ***** Logo End ***** */}
             {/* ***** Serach Start ***** */}
-            <div className="search-input">
-              <form id="search" action="#">
-                <input
-                  type="text"
-                  placeholder="Type Something"
-                  id="searchText"
-                  name="searchKeyword"
-                //   onkeypress="handle"
-                />
-                <i className="fa fa-search" />
-              </form>
-            </div>
+           
             {/* ***** Serach Start ***** */}
             {/* ***** Menu Start ***** */}
             <ul className="nav">

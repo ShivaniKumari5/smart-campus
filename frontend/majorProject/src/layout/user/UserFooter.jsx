@@ -7,15 +7,9 @@ function UserFooter(){
   <div className="container">
     <div className="col-lg-12">
       <p>
-        Copyright © 2036 Scholar Organization. All rights reserved.
-        &nbsp;&nbsp;&nbsp; Design:{" "}
-        <Link to="https://templatemo.com" rel="nofollow" target="_blank">
-          TemplateMo
-        </Link>{" "}
-        Distribution:{" "}
-        <Link to="https://themewagon.com" rel="nofollow" target="_blank">
-          ThemeWagon
-        </Link>
+        Copyright © 2026 Scholar Organization. All rights reserved.
+        &nbsp;&nbsp;&nbsp; Design By:{" Shivani Kumari, Simran, Sneha"}
+       
       </p>
     </div>
   </div>

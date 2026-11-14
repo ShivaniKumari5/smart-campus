@@ -121,12 +121,12 @@ function Home() {
               <div className="owl-carousel owl-banner">
                 <div className="item item-1">
                   <div className="header-text">
-                    <span className="category">Our Courses</span>
-                    <h2>With Scholar Teachers, Everything Is Easier</h2>
+                    <span className="category">Our Resources</span>
+                    <h2>Our Resources- Everything You Need in One Place</h2>
                     <p>
-                      Scholar is free CSS template designed by TemplateMo for online
-                      educational related websites. This layout is based on the famous
-                      Bootstrap v5.3.0 framework.
+                     This Section provides students and faculty 
+                     with easy access to important academic and 
+                     campus-related resources through a single digital platform.
                     </p>
                     <div className="buttons">
                       <div className="main-button">
@@ -142,12 +142,12 @@ function Home() {
                 </div>
                 <div className="item item-2">
                   <div className="header-text">
-                    <span className="category">Best Result</span>
-                    <h2>Get the best result out of your effort</h2>
+                    <span className="category">Our Notice</span>
+                    <h2>Our Notices- Stay Updated, Stay Connected</h2>
                     <p>
-                      You are allowed to use this template for any educational or
-                      commercial purpose. You are not allowed to re-distribute the
-                      template ZIP file on any other website.
+                      The Notice section keeps students, faculty and staff informed about
+                      important campus announcements and upcoming activities. It provides a 
+                      centralised platform for sharing timely information.
                     </p>
                     <div className="buttons">
                       <div className="main-button">
@@ -163,12 +163,12 @@ function Home() {
                 </div>
                 <div className="item item-3">
                   <div className="header-text">
-                    <span className="category">Online Learning</span>
-                    <h2>Online Learning helps you save the time</h2>
+                    <span className="category">Our Events</span>
+                    <h2>Our Events- Explore, Participate & Celebrate it</h2>
                     <p>
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                      eiusmod temporious incididunt ut labore et dolore magna aliqua
-                      suspendisse.
+                      The Events section allows students to discover upcoming college activities,
+                      participate in competitions and stay connected with campus celebrations.It 
+                      makes event management and student participation easier and more organised.
                     </p>
                     <div className="buttons">
                       <div className="main-button">
