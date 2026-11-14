@@ -1,29 +1,28 @@
 import { useState } from "react"
 import { toast } from "react-toastify";
-import { addResource } from "../../../services/ResourceServices";
+import { addBookingRes } from "../../../services/BookingResources";
 
 
 function AddResBooking() {
-    const [resourceId, setName] = useState();
-    const [bookingDate, setLocation] = useState();
-    const [purpose, setCapacity] = useState();
-    const [description, setDescription] = useState();
-    const [availabilityStatus, setAvailabilityStatus] = useState();
+    const [resourceId, setResId] = useState();
+    const [bookingDate, setBookingDate] = useState();
+    const [purpose, setPurpose] = useState();
+    const [startTime, setStartTime] = useState();
+    const [endTime, setEndTime] = useState();
 
 
     const handleChange = async (e) => {
         e.preventDefault();
         let data = {
-            name: name,
-            type: type,
-            location: location,
-            capacity: capacity,
-            description: description,
-            availabilityStatus: availabilityStatus,
+            resourceId: resourceId,
+            bookingDate: bookingDate,
+            purpose: purpose,
+            startTime: startTime,
+            endTime: endTime,
 
         }
 
-        await addResource(data).then((res) => {
+        await addBookingRes(data).then((res) => {
             console.log(data);
             if (res.data.success) {
                 toast.success(res.data.message);
@@ -63,7 +62,7 @@ function AddResBooking() {
                         <div className="col-lg-12  align-self-center">
                             <div className="section-heading">
                                 {/* <h6>Contact Us</h6> */}
-                                <h2>Add Resource</h2>
+                                <h2>Add Resource Booking</h2>
                             </div>
                         </div>
 
@@ -75,12 +74,26 @@ function AddResBooking() {
                                             <fieldset>
                                                 <input
                                                     type="text"
-                                                    name="name"
-                                                    value={name}
-                                                    id="name"
-                                                    placeholder="Write resource name..."
+                                                    name="resourceId"
+                                                    value={resourceId}
+                                                    id="resourceId"
+                                                    placeholder="Write resource id..."
                                                     required=""
-                                                    onChange={(e) => setName(e.target.value)}
+                                                    onChange={(e) => setResId(e.target.value)}
+
+                                                />
+                                            </fieldset>
+                                        </div>
+                                        <div className="col-lg-12">
+                                            <fieldset>
+                                                <input
+                                                    type="Date"
+                                                    name="bookingDate"
+                                                    value={bookingDate}
+                                                    id="bookingDate"
+                                                    placeholder="Enter resource Booking date..."
+                                                    required=""
+                                                    onChange={(e) => setBookingDate(e.target.value)}
 
                                                 />
                                             </fieldset>
@@ -89,26 +102,12 @@ function AddResBooking() {
                                             <fieldset>
                                                 <input
                                                     type="text"
-                                                    name="type"
-                                                    value={type}
-                                                    id="type"
-                                                    placeholder="Write resource type..."
+                                                    name="purpose"
+                                                    value={purpose}
+                                                    id="purpose"
+                                                    placeholder="Write purpose of booking resource..."
                                                     required=""
-                                                    onChange={(e) => setType(e.target.value)}
-
-                                                />
-                                            </fieldset>
-                                        </div>
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <input
-                                                    type="text"
-                                                    name="location"
-                                                    value={location}
-                                                    id="location"
-                                                    placeholder="Enter Location..."
-                                                    required=""
-                                                    onChange={(e)=>setLocation(e.target.value)}
+                                                    onChange={(e)=>setPurpose(e.target.value)}
 
                                                 />
                                             </fieldset>
@@ -119,13 +118,13 @@ function AddResBooking() {
                                             <fieldset>
 
                                                 <input
-                                                    type="text"
-                                                    name="capacity"
-                                                    value={capacity}
-                                                    id="capacity"
-                                                    placeholder="Enter capacity ..."
+                                                    type="time"
+                                                    name="startTime"
+                                                    value={startTime}
+                                                    id="startTime"
+                                                    placeholder="Enter start time of booking resource ..."
                                                     required=""
-                                                    onChange={(e) => setCapacity(e.target.value)}
+                                                    onChange={(e) => setStartTime(e.target.value)}
 
                                                 />
                                             </fieldset>
@@ -133,33 +132,20 @@ function AddResBooking() {
                                         <div className="col-lg-12">
                                             <fieldset>
                                                 <input
-                                                    type="text"
-                                                    name="description"
-                                                    value={description}
-                                                    id="description"
-                                                    placeholder="Enter description..."
+                                                    type="time"
+                                                    name="endTime"
+                                                    value={endTime}
+                                                    id="endTime"
+                                                    placeholder="Enter end time of booking resource..."
                                                     required=""
-                                                    onChange={(e) => setDescription(e.target.value)}
+                                                    onChange={(e) => setEndTime(e.target.value)}
 
                                                 />
                                                
 
                                             </fieldset>
                                         </div>
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <input
-                                                    type="text"
-                                                    name="availabilityStatus"
-                                                    value={availabilityStatus}
-                                                    id="availabilityStatus"
-                                                    placeholder="Enter available status..."
-                                                    required=""
-                                                    onChange={(e) => setAvailabilityStatus(e.target.value)}
-
-                                                />
-                                            </fieldset>
-                                        </div>
+                                        
                                         <div className="col-lg-12">
                                             <fieldset>
                                                 <button

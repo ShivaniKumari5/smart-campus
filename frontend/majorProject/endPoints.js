@@ -36,3 +36,9 @@ export const READALLRESOURCE ="/readAllRes";
 export const READRESOURCEBYID ="/readResById";
 export const UPDATERESOURCE ="/updateRes";
 export const DELETERESOURCE ="/deleteRes";
+
+export const ADDBOOKINGRES ="/addResBooking";
+export const READALLBOOKINGRES ="/readAllResBooking";
+export const READBOOKINGRESBYID ="/readResBookingById";
+export const UPDATEBOOKINGRES ="/updateResBooking";
+export const DELETEBOOKINGRES ="/deleteResBooking";

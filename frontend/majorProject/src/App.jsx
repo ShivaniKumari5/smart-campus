@@ -17,12 +17,11 @@ import ManageEvent from "./component/admin/event/ManageEvent";
 import AddNotice from "./component/admin/notice/AddNotice";
 import UpdateNotice from "./component/admin/notice/UpdateNotice";
 import ManageNotice from "./component/admin/notice/ManageNotice";
-import AddComplaint from "./component/admin/complaint/AddComplaint";
-import UpdateComplaint from "./component/admin/complaint/UpdateComplaint";
 import ManageComplaint from "./component/admin/complaint/ManageComplaint";
 import AddResource from "./component/admin/resource/AddResource";
 import UpdateResource from "./component/admin/resource/UpdateResource";
 import ManageResource from "./component/admin/resource/ManageResource";
+import AddResBooking from "./component/admin/resourcebooking/AddResBooking";
 
 function App() {
   return (
@@ -49,12 +48,11 @@ function App() {
             <Route path="/admin/addNotice" element={<AddNotice/>}></Route>
             <Route path="/admin/updateNotice/:_id" element={<UpdateNotice/>}></Route>
             <Route path="/admin/manageNotice" element={<ManageNotice/>}></Route>
-            <Route path="/admin/addComplaint" element={<AddComplaint/>}></Route>
-            <Route path="/admin/updateComp/:_id" element={<UpdateComplaint/>}></Route>
             <Route path="/admin/manageComp" element={<ManageComplaint/>}></Route>
             <Route path="/admin/addResource" element={<AddResource/>}></Route>
             <Route path="/admin/updateResource/:_id" element={<UpdateResource/>}></Route>
             <Route path="/admin/manageResource" element={<ManageResource/>}></Route>
+            <Route path="/admin/addBookingRes" element={<AddResBooking/>}></Route>
 
 
           </Route>
