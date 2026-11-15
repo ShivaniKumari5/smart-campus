@@ -43,23 +43,40 @@ function Team(){
   <div className="team section" id="team">
     <div className="container">
       <div className="row">
-        <div className="col-lg-3 col-md-6">
+        <div className="col-lg-4 col-md-6">
           <div className="team-member">
             <div className="main-content">
-              <img src="assets/images/member-01.jpg" alt="" />
-              <span className="category">UX Teacher</span>
-              <h4>Sophia Rose</h4>
+              <img src="assets/images/profile imges.jpg" alt="" />
+              <span className="category">Frontened Developer</span>
+              <h4>Member 1</h4>
               <ul className="social-icons">
                 <li>
                   <Link to="#">
                     <i className="fab fa-facebook" />
                   </Link>
                 </li>
-                <li>
+                     <li>
                   <Link to="#">
-                    <i className="fab fa-twitter" />
+                    <i className="fab fa-linkedin" />
                   </Link>
                 </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="col-lg-4 col-md-6">
+          <div className="team-member">
+            <div className="main-content">
+              <img src="assets/images/profile imges.jpg" alt="" />
+              <span className="category">Backened Developer</span>
+              <h4>Member 2</h4>
+              <ul className="social-icons">
+                <li>
+                  <Link to="#">
+                    <i className="fab fa-facebook" />
+                  </Link>
+                </li>
+              
                 <li>
                   <Link to="#">
                     <i className="fab fa-linkedin" />
@@ -69,23 +86,19 @@ function Team(){
             </div>
           </div>
         </div>
-        <div className="col-lg-3 col-md-6">
+        <div className="col-lg-4 col-md-6">
           <div className="team-member">
             <div className="main-content">
-              <img src="assets/images/member-02.jpg" alt="" />
-              <span className="category">Graphic Teacher</span>
-              <h4>Cindy Walker</h4>
+              <img src="assets/images/profile imges.jpg" alt="" />
+              <span className="category"> Database Developer</span>
+              <h4> Member 3</h4>
               <ul className="social-icons">
                 <li>
                   <Link to="#">
                     <i className="fab fa-facebook" />
                   </Link>
                 </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-twitter" />
-                  </Link>
-                </li>
+               
                 <li>
                   <Link to="#">
                     <i className="fab fa-linkedin" />
@@ -95,58 +108,7 @@ function Team(){
             </div>
           </div>
         </div>
-        <div className="col-lg-3 col-md-6">
-          <div className="team-member">
-            <div className="main-content">
-              <img src="assets/images/member-03.jpg" alt="" />
-              <span className="category">Full Stack Master</span>
-              <h4>David Hutson</h4>
-              <ul className="social-icons">
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-facebook" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-twitter" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-linkedin" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="col-lg-3 col-md-6">
-          <div className="team-member">
-            <div className="main-content">
-              <img src="assets/images/member-04.jpg" alt="" />
-              <span className="category">Digital Animator</span>
-              <h4>Stella Blair</h4>
-              <ul className="social-icons">
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-facebook" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-twitter" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-linkedin" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      
       </div>
     </div>
   </div>
