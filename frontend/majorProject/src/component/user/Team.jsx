@@ -43,23 +43,40 @@ function Team(){
   <div className="team section" id="team">
     <div className="container">
       <div className="row">
-        <div className="col-lg-3 col-md-6">
+        <div className="col-lg-4 col-md-6">
           <div className="team-member">
             <div className="main-content">
-              <img src="assets/images/member-01.jpg" alt="" />
-              <span className="category">UX Teacher</span>
-              <h4>Sophia Rose</h4>
+              <img src="assets/images/profile imges.jpg" alt="" />
+              <span className="category">Frontened Developer</span>
+              <h4>Member 1</h4>
               <ul className="social-icons">
                 <li>
                   <Link to="#">
                     <i className="fab fa-facebook" />
                   </Link>
                 </li>
-                <li>
+                     <li>
                   <Link to="#">
-                    <i className="fab fa-twitter" />
+                    <i className="fab fa-linkedin" />
                   </Link>
                 </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="col-lg-4 col-md-6">
+          <div className="team-member">
+            <div className="main-content">
+              <img src="assets/images/profile imges.jpg" alt="" />
+              <span className="category">Backened & Database Developer</span>
+              <h4>Member 2</h4>
+              <ul className="social-icons">
+                <li>
+                  <Link to="#">
+                    <i className="fab fa-facebook" />
+                  </Link>
+                </li>
+              
                 <li>
                   <Link to="#">
                     <i className="fab fa-linkedin" />
@@ -69,23 +86,19 @@ function Team(){
             </div>
           </div>
         </div>
-        <div className="col-lg-3 col-md-6">
+        <div className="col-lg-4 col-md-6">
           <div className="team-member">
             <div className="main-content">
-              <img src="assets/images/member-02.jpg" alt="" />
-              <span className="category">Graphic Teacher</span>
-              <h4>Cindy Walker</h4>
+              <img src="assets/images/profile imges.jpg" alt="" />
+              <span className="category"> Full Stack Developer</span>
+              <h4> Member 3</h4>
               <ul className="social-icons">
                 <li>
                   <Link to="#">
                     <i className="fab fa-facebook" />
                   </Link>
                 </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-twitter" />
-                  </Link>
-                </li>
+               
                 <li>
                   <Link to="#">
                     <i className="fab fa-linkedin" />
@@ -95,58 +108,7 @@ function Team(){
             </div>
           </div>
         </div>
-        <div className="col-lg-3 col-md-6">
-          <div className="team-member">
-            <div className="main-content">
-              <img src="assets/images/member-03.jpg" alt="" />
-              <span className="category">Full Stack Master</span>
-              <h4>David Hutson</h4>
-              <ul className="social-icons">
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-facebook" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-twitter" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-linkedin" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="col-lg-3 col-md-6">
-          <div className="team-member">
-            <div className="main-content">
-              <img src="assets/images/member-04.jpg" alt="" />
-              <span className="category">Digital Animator</span>
-              <h4>Stella Blair</h4>
-              <ul className="social-icons">
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-facebook" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-twitter" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#">
-                    <i className="fab fa-linkedin" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      
       </div>
     </div>
   </div>
@@ -157,38 +119,35 @@ function Team(){
           <div className="owl-carousel owl-testimonials">
             <div className="item">
               <p>
-                “Please tell your friends or collegues about TemplateMo website.
-                Anyone can access the website to download free templates. Thank
-                you for visiting.”
+                Developed the user interface using React.js, HTML, CSS, and JavaScript,
+               ensuring a responsive, interactive, and user-friendly experience.
               </p>
               <div className="author">
-                <img src="/assets/images/testimonial-author.jpg" alt="" />
-                <span className="category">Full Stack Master</span>
-                <h4>Claude David</h4>
+                <img src="/assets/images/profile imges.jpg" alt="" />
+                <span className="category">Frontened Developer</span>
+                <h4>Member 1</h4>
               </div>
             </div>
             <div className="item">
               <p>
-                “Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-                ipsum suspendisse ultrices gravid.”
+           Manages server-side functionality, API integration, authentication and 
+           database operations using Node.js, Express.js and MongoDB.
               </p>
               <div className="author">
-                <img src="/assets/images/testimonial-author.jpg" alt="" />
-                <span className="category">UI Expert</span>
-                <h4>Thomas Jefferson</h4>
+                <img src="/assets/images/profile imges.jpg" alt="" />
+                <span className="category">Backened & DB Developer</span>
+                <h4>Member 2</h4>
               </div>
             </div>
             <div className="item">
               <p>
-                “Scholar is free website template provided by TemplateMo for
-                educational related websites. This CSS layout is based on
-                Bootstrap v5.3.0 framework.”
+              Responsible for project planning, overall development, team coordination 
+              and integrating different modules of the application.
               </p>
               <div className="author">
-                <img src="/assets/images/testimonial-author.jpg" alt="" />
-                <span className="category">Digital Animator</span>
-                <h4>Stella Blair</h4>
+                <img src="/assets/images/profile imges.jpg" alt="" />
+                <span className="category">Full Stack Developer</span>
+                <h4>Member 3</h4>
               </div>
             </div>
           </div>
@@ -196,15 +155,16 @@ function Team(){
         <div className="col-lg-5 align-self-center">
           <div className="section-heading">
             <h6>TESTIMONIALS</h6>
-            <h2>What they say about us?</h2>
+            <h2>What Our Campus Community Says</h2>
             <p>
-              You can search free CSS templates on Google using different
-              keywords such as templatemo portfolio, templatemo gallery,
-              templatemo blue color, etc.
+            "EduSphere makes it easy to access resources, check college notices and stay updated about upcoming events.
+             Everything is available in one place!"
             </p>
           </div>
         </div>
+
       </div>
+
     </div>
   </div>
 </>

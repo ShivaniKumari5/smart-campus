@@ -31,10 +31,10 @@ function Services(){
               <img src="assets/images/service-01.png" alt="online degrees" />
             </div>
             <div className="main-content">
-              <h4>Online Degrees</h4>
+              <h4>Our Resources</h4>
               <p>
-                Whenever you need free templates in HTML CSS, you just remember
-                TemplateMo website.
+                Access study materials, lecture notes, assignments and digital learning 
+                resources in one place.
               </p>
               <div className="main-button">
                 <Link to="#">Read More</Link>
@@ -48,10 +48,10 @@ function Services(){
               <img src="assets/images/service-02.png" alt="short courses" />
             </div>
             <div className="main-content">
-              <h4>Short Courses</h4>
+              <h4>Our Notices</h4>
               <p>
-                You can browse free templates based on different tags such as
-                digital marketing, etc.
+                 Get the lastest college announcements, examination schedules and important 
+                 updates.
               </p>
               <div className="main-button">
                 <Link to="#">Read More</Link>
@@ -65,10 +65,9 @@ function Services(){
               <img src="assets/images/service-03.png" alt="web experts" />
             </div>
             <div className="main-content">
-              <h4>Web Experts</h4>
+              <h4>Our Events</h4>
               <p>
-                You can start learning HTML CSS by modifying free templates from
-                our website too.
+                Explore college events, workshops and competitions and register online.
               </p>
               <div className="main-button">
                 <Link to="#">Read More</Link>
