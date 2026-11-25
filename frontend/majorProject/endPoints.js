@@ -12,6 +12,11 @@ export const getToken=()=>{
     return {headers:obj}
 }
 
+export const READALLUSER = "/readAllUser";
+export const UPDATEUSER ="/updateUser";
+export const DELETEUSER ="/deleteUser";
+export const ADDUSER ="/addUser";
+
 export const ADDEVENT ="/addEvent";
 export const READONEEVENT ="/readAllEvent";
 export const READALLEVENT ="/readAllEvent";
@@ -42,3 +47,13 @@ export const READALLBOOKINGRES ="/readAllResBooking";
 export const READBOOKINGRESBYID ="/readResBookingById";
 export const UPDATEBOOKINGRES ="/updateResBooking";
 export const DELETEBOOKINGRES ="/deleteResBooking";
+
+export const ADDCOMPETITION ="/addComp";
+export const READALLCOMPETITION ="/readAllComp";
+export const UPDATECOMPETITION ="/updateComp";
+export const DELETECOMPETITION ="/deleteComp";
+
+export const ADDCOMPREGISTRATION ="/addReg";
+export const READALLCOMPREGISTRATION="/readAllReg";
+export const UPDATEREGISTRATION="/updateReg";
+export const DELETEREGISTRATION="/deleteReg";

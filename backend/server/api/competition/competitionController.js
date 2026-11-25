@@ -53,7 +53,8 @@ const addCompetition = async (req, res) => {
 //read All
 const readAllCompetition = async (req, res) => {
     try {
-        const compObj = await competitionModel.find({ isDeleted: false });
+        const compObj = await competitionModel.find({ isDeleted: false })
+         .populate("eventId","title");
         return res.status(200).json({
             status: 200,
             success: true,

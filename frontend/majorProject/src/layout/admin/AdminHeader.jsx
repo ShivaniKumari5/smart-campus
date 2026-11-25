@@ -200,7 +200,56 @@ function AdminHeader() {
                       </li>
                     </ul>
                   </li>
+
+
+
+                  {/* Resource Booking Dropdown */}
+                  <li className="scroll-to-section dropdown">
+                    <Link to="/resources">Resource Booking</Link>
+
+                    <ul className="dropdown-menu">
+                     
+                      <li>
+                        <Link to="/admin/manageResBooking">Manage Resources</Link>
+                      </li>
+                      
+                    </ul>
+                  </li>
+
+
+                  {/* user Dropdown */}
+                  <li className="scroll-to-section dropdown">
+                    <Link to="/resources">User</Link>
+
+                    <ul className="dropdown-menu">
+                     
+                      <li>
+                        <Link to="/admin/manageUser">Manage User</Link>
+                      </li>
+                      <li>
+                        <Link to="/admin/addFaculty">Add Faculty</Link>
+                      </li>
+                      
+                    </ul>
+                  </li>
+
+
+                   {/* competition Dropdown */}
+                  <li className="scroll-to-section dropdown">
+                    <Link to="/competition">Competition</Link>
+
+                    <ul className="dropdown-menu">
+                     
+                      <li>
+                        <Link to="/admin/manageCompetition">Manage Competition</Link>
+                      </li>
+                     
+                      
+                    </ul>
+                  </li>
                 </ul>
+
+                
                 <Link className="menu-trigger">
                   <span>Menu</span>
                 </Link>

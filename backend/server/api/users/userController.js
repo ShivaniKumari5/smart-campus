@@ -12,13 +12,14 @@ const KEY = process.env.JWT_KEY
 //create
 const addUser = async (req, res) => {
     try {
-        const { name, email, password, role, phone } = req.body;
+        const { name, email, password, role, phone,address } = req.body;
         const schema = Joi.object({
             name: Joi.string().min(2).max(20).required(),
             email: Joi.string().email().required(),
             password: Joi.string().min(8).required(),
             role: Joi.string().required(),
-            phone: Joi.number().required()
+            phone: Joi.number().required(),
+            address:Joi.string()
 
         })
         const { error, value } = schema.validate(req.body);
@@ -263,13 +264,12 @@ const deleteUserSoft = async (req, res) => {
 // register
 const registerUser = async (req, res) => {
     try {
-        const { name, email, password, role } = req.body;
+        const { name, email, password } = req.body;
 
         const schema = Joi.object({
             name: Joi.string().min(2).max(20).required(),
             email: Joi.string().email().required(),
             password: Joi.string().min(8).required(),
-            role: Joi.string().required(),
 
         })
         const { error, value } = schema.validate(req.body);
@@ -308,7 +308,7 @@ const registerUser = async (req, res) => {
             newUser.email = email;
             newUser.password = hash;
             newUser.name = name;
-            newUser.role = role;
+            newUser.role = "student";
 
             await newUser.save();
 
@@ -379,6 +379,7 @@ const loginUser = async (req, res) => {
                 name: user.name,
                 email: user.email,
                  uid: user._id,
+                 role: user.role
             }
             // token generate
 

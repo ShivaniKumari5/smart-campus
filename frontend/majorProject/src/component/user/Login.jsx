@@ -21,7 +21,25 @@ function Login() {
       if (res.data.success) {
         setData(res.data);
         toast.success(res.data.message);
-        nav("/admin")
+        // Get logged-in user's role
+            const role = res.data.data?.role?.trim().toLowerCase();
+
+console.log("Logged-in user:", res.data.data);
+console.log("User role:", role);
+
+            // Redirect according to role
+            if (role === "admin") {
+                nav("/admin");
+            }
+            // else if (role === "student") {
+            //     nav("/student");
+            // }
+            else if (role === "faculty") {
+                nav("/faculty");
+            }
+            else {
+                toast.error("Invalid user role");
+            }
       } else {
         toast.error(res.data.message);
       }

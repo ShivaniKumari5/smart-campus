@@ -3,12 +3,12 @@ const objectId = mongoose.Schema.Types.ObjectId
 
 const resBookingSchema = mongoose.Schema({
 
-    resourceId: { type: objectId, ref: "resource", default: null },
+    resourceId: { type: objectId, ref: "resources", default: null },
     userId:{type: objectId, ref: "users", default: null},
     bookingDate:{type: Date, default: ""},
     purpose:{type: String, default: ""},
-    startTime: {type:String,default:Date.now()},
-    endTime: {type:String,default:Date.now()},
+    startTime: {type:String,default:""},
+    endTime: {type:String,default:""},
     bookingStatus:{type:String,default:"pending"},
     approvedBy: { type: String, default: "" },
     createdAt: { type: Date, default: Date.now() },

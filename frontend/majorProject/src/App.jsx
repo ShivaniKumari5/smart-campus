@@ -22,6 +22,12 @@ import AddResource from "./component/admin/resource/AddResource";
 import UpdateResource from "./component/admin/resource/UpdateResource";
 import ManageResource from "./component/admin/resource/ManageResource";
 import AddResBooking from "./component/admin/resourcebooking/AddResBooking";
+import ManageResBooking from "./component/admin/resourcebooking/ManageResBooking";
+import ManageUser from "./component/admin/user/ManageUser";
+import FacultyLayout from "./layout/faculty/FacultyLayout";
+import FacultyDashboard from "./component/faculty/FacultyDashboard";
+import AddFaculty from "./component/admin/user/AddFaculty";
+import ManageCompetition from "./component/admin/competition/ManageCompetition";
 
 function App() {
   return (
@@ -52,8 +58,17 @@ function App() {
             <Route path="/admin/addResource" element={<AddResource/>}></Route>
             <Route path="/admin/updateResource/:_id" element={<UpdateResource/>}></Route>
             <Route path="/admin/manageResource" element={<ManageResource/>}></Route>
-            <Route path="/admin/addBookingRes" element={<AddResBooking/>}></Route>
+            <Route path="/admin/addResBooking" element={<AddResBooking/>}></Route>
+            <Route path="/admin/manageResBooking" element={<ManageResBooking/>}></Route>
+            <Route path="/admin/manageUser" element={<ManageUser/>}></Route>
+            <Route path="/admin/addFaculty" element={<AddFaculty/>}></Route>
+            <Route path="/admin/manageCompetition" element={<ManageCompetition/>}></Route>
 
+
+          </Route>
+
+          <Route path="/faculty" element={<FacultyLayout/>}>
+          <Route index element={<FacultyDashboard/>}></Route>
 
           </Route>
 

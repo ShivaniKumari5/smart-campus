@@ -7,7 +7,6 @@ function Register() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("")
     const [image, setImage] = useState("");
-    const [role, setRole] = useState("");
 
     const handleChange = async (e) => {
         e.preventDefault();
@@ -16,7 +15,6 @@ function Register() {
         formData.append('name', name);
         formData.append('email', email);
         formData.append('password', password);
-        formData.append('role', role);
         formData.append('profileImage', image);
 
         register(formData).then((result) => {
@@ -102,20 +100,7 @@ function Register() {
                                                 />
                                             </fieldset>
                                         </div>
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <input
-                                                    type="text"
-                                                    name="role"
-                                                    id="role"
-                                                    placeholder="Role"
-                                                    required=""
-                                                    onChange={(e) => {
-                                                        setRole(e.target.value)
-                                                    }}
-                                                />
-                                            </fieldset>
-                                        </div>
+                                        
                                         <div className="col-lg-12">
                                             <fieldset>
                                                 <input

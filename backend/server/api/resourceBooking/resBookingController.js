@@ -8,10 +8,10 @@ const addResBooking = async (req, res) => {
         const schema = Joi.object({
             resourceId: Joi.string().hex().length(24).required(),
             userId:Joi.string().hex().length(24).required(),
-            purpose: Joi.string().min(10).max(25).required(),
+            purpose: Joi.string().required(),
             bookingDate: Joi.date().required(),
-            bookingStatus:Joi.string().required(),
-            approvedBy:Joi.string.required(),
+            bookingStatus:Joi.string(),
+            approvedBy:Joi.string(),
             startTime:Joi.string().pattern(/^([01]\d|2[0-3]):[0-5]\d$/).required(),
             endTime:Joi.string().pattern(/^([01]\d|2[0-3]):[0-5]\d$/).required(),
 
@@ -56,7 +56,8 @@ const addResBooking = async (req, res) => {
 //readAll
 const readAllResourcesBooking = async (req, res) => {
     try {
-        const resObj = await resBookingModel.find({ isDeleted: false });
+        const resObj = await resBookingModel.find({ isDeleted: false }).populate("userId", "name")
+        .populate("resourceId","name");
         return res.status(200).json({
             status: 200,
             success: true,
