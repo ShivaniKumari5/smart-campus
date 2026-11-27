@@ -1,6 +1,15 @@
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
+import { clearData } from "../../services/AuthServices";
+import { toast } from "react-toastify";
 
 function AdminHeader() {
+  let nav = useNavigate()
+  const logout = () => {
+
+    clearData();
+    toast.success("Logout Successfully");
+    nav("/login")
+  }
   return (
     <>
 
@@ -123,35 +132,35 @@ function AdminHeader() {
                   <li className="scroll-to-section dropdown">
                     <Link to="/complaints">Complaint</Link>
 
-    <ul className="dropdown-menu">
-      
-      <li>
-        <Link to="/admin/manageComp">Manage Complaint</Link>
-      </li>
-      
-    </ul>
-  </li>
+                    <ul className="dropdown-menu">
+
+                      <li>
+                        <Link to="/admin/manageComp">Manage Complaint</Link>
+                      </li>
+
+                    </ul>
+                  </li>
 
 
-<li className="scroll-to-section dropdown">
-  <Link to="/event">Event</Link>
+                  <li className="scroll-to-section dropdown">
+                    <Link to="/event">Event</Link>
 
-  <ul className="dropdown-menu">
-    <li>
-      <Link to="/admin/addEvent">Add Event</Link>
-    </li>
-    <li>
-      <Link to="/admin/manageEvent">Manage Event</Link>
-    </li>
-    <li>
-      <Link to="/admin/manageEvent">Update Event</Link>
-    </li>
-  </ul>
-</li>
+                    <ul className="dropdown-menu">
+                      <li>
+                        <Link to="/admin/addEvent">Add Event</Link>
+                      </li>
+                      <li>
+                        <Link to="/admin/manageEvent">Manage Event</Link>
+                      </li>
+                      <li>
+                        <Link to="/admin/manageEvent">Update Event</Link>
+                      </li>
+                    </ul>
+                  </li>
 
 
- {/* Event Dropdown */}
-  {/* <li className="scroll-to-section dropdown">
+                  {/* Event Dropdown */}
+                  {/* <li className="scroll-to-section dropdown">
     <Link to="/events">Event</Link>
 
     <ul className="dropdown-menu">
@@ -208,11 +217,11 @@ function AdminHeader() {
                     <Link to="/resources">Resource Booking</Link>
 
                     <ul className="dropdown-menu">
-                     
+
                       <li>
                         <Link to="/admin/manageResBooking">Manage Resources</Link>
                       </li>
-                      
+
                     </ul>
                   </li>
 
@@ -222,34 +231,37 @@ function AdminHeader() {
                     <Link to="/resources">User</Link>
 
                     <ul className="dropdown-menu">
-                     
+
                       <li>
                         <Link to="/admin/manageUser">Manage User</Link>
                       </li>
                       <li>
                         <Link to="/admin/addFaculty">Add Faculty</Link>
                       </li>
-                      
+
                     </ul>
                   </li>
 
 
-                   {/* competition Dropdown */}
+                  {/* competition Dropdown */}
                   <li className="scroll-to-section dropdown">
                     <Link to="/competition">Competition</Link>
 
                     <ul className="dropdown-menu">
-                     
+
                       <li>
                         <Link to="/admin/manageCompetition">Manage Competition</Link>
                       </li>
-                     
-                      
+
+
                     </ul>
+                  </li>
+                  <li>
+                    <button onClick={logout} className="btn btn-getstarted">Logout</button>
                   </li>
                 </ul>
 
-                
+
                 <Link className="menu-trigger">
                   <span>Menu</span>
                 </Link>

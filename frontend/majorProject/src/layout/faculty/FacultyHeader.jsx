@@ -1,6 +1,18 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { clearData } from "../../services/AuthServices";
+import { toast } from "react-toastify";
+
 
 function FacultyHeader() {
+
+  let nav = useNavigate()
+  const logout = () => {
+
+    clearData();
+    toast.success("Logout Successfully");
+    nav("/login")
+  }
+  // let isLogin = getIsLogin();
   return (
     <>
 
@@ -78,80 +90,36 @@ function FacultyHeader() {
 
                 {/* ***** Serach Start ***** */}
                 {/* ***** Menu Start ***** */}
-                {/* <ul className="nav">
-                  <li className="scroll-to-section">
-                    <Link to="/complaints" className="active">
-                      complaint
-                    </Link>
-                  </li>
-                  <li className="scroll-to-section">
-                    <Link to="/events">event</Link>
-                  </li>
-                  <li className="scroll-to-section">
-                    <Link to="/notices">notice</Link>
 
-                    <ul className="dropdown-menu">
-                      <li>
-                        <Link to="/admin/addNotice">Add Notice</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/manageNotice">Manage Notice</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/updateNotice">Update Notice</Link>
-                      </li>
-                    </ul>
-                  </li>
-                  <li className="scroll-to-section">
-                    <Link to="/resources">resource</Link>
-
-                    <ul className="dropdown-menu">
-                      <li>
-                        <Link to="/admin/addResource">Add Resources</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/manageResource">Manage Resources</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/updateResource">Update Resources</Link>
-                      </li>
-                    </ul>
-                  </li>
-                </ul> */}
                 <ul className="nav">
                   {/* Complaint Dropdown */}
                   <li className="scroll-to-section dropdown">
                     <Link to="/complaints">Complaint</Link>
 
-    <ul className="dropdown-menu">
-      
-      <li>
-        <Link to="/admin/manageComp">Manage Complaint</Link>
-      </li>
-      
-    </ul>
-  </li>
+                    <ul className="dropdown-menu">
+
+                      <li>
+                        <Link to="/admin/manageComp">Manage Complaint</Link>
+                      </li>
+
+                    </ul>
+                  </li>
 
 
-<li className="scroll-to-section dropdown">
-  <Link to="/event">Event</Link>
+                  <li className="scroll-to-section dropdown">
+                    <Link to="/event">Event</Link>
 
-  <ul className="dropdown-menu">
-    <li>
-      <Link to="/admin/addEvent">Add Event</Link>
-    </li>
-    <li>
-      <Link to="/admin/manageEvent">Manage Event</Link>
-    </li>
-    <li>
-      <Link to="/admin/manageEvent">Update Event</Link>
-    </li>
-  </ul>
-</li>
+                    <ul className="dropdown-menu">
+                      <li>
+                        <Link to="/faculty/viewevent">View Event</Link>
+                      </li>
+
+                    </ul>
+                  </li>
 
 
- {/* Event Dropdown */}
-  {/* <li className="scroll-to-section dropdown">
+                  {/* Event Dropdown */}
+                  {/* <li className="scroll-to-section dropdown">
     <Link to="/events">Event</Link>
 
     <ul className="dropdown-menu">
@@ -208,11 +176,11 @@ function FacultyHeader() {
                     <Link to="/resources">Resource Booking</Link>
 
                     <ul className="dropdown-menu">
-                     
+
                       <li>
                         <Link to="/admin/manageResBooking">Manage Resources</Link>
                       </li>
-                      
+
                     </ul>
                   </li>
 
@@ -222,16 +190,21 @@ function FacultyHeader() {
                     <Link to="/resources">User</Link>
 
                     <ul className="dropdown-menu">
-                     
+
                       <li>
                         <Link to="/admin/manageUser">Manage Resources</Link>
                       </li>
-                      
+
                     </ul>
+
+
+                    <li><button onClick={logout} className="btn btn-getstarted">Logout</button></li>
+
+
                   </li>
                 </ul>
 
-                
+
                 <Link className="menu-trigger">
                   <span>Menu</span>
                 </Link>

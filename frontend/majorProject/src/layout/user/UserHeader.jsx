@@ -1,6 +1,16 @@
 import { Link } from "react-router-dom";
+import { getIsLogin,clearData } from "../../services/AuthServices"; 
+import { toast } from "react-toastify";
+
 
 function UserHeader(){
+  const logout=()=>{
+  
+      clearData();
+      toast.success("Logout Successfully");
+     nav("/login")
+  }
+  let isLogin = getIsLogin();
     return(
 
         <>
@@ -13,7 +23,7 @@ function UserHeader(){
             {/* ***** Logo Start ***** */}
             <Link to="index.html" className="logo">
               <h1>EduSphere</h1>
-            </Link>
+            </Link> 
             {/* ***** Logo End ***** */}
             {/* ***** Serach Start ***** */}
            
@@ -40,6 +50,20 @@ function UserHeader(){
               <li className="scroll-to-section">
                 <Link to="/contact">Contact</Link>
               </li>
+              {/* {!isLogin && (
+                <li><Link to="/register" className="btn btn-getstarted">Register</Link></li>     
+              )} */}
+
+              
+              {isLogin ? (
+                <li><button onClick={logout} className="btn btn-getstarted">Logout</button></li>
+              ) : (
+                <>
+                <li><Link to="/login" className="btn btn-getstarted">Login</Link></li>
+                <li><Link to="/register" className="btn btn-getstarted">Register</Link></li>     
+</>
+              )}
+
             </ul>
             <Link className="menu-trigger">
               <span>Menu</span>

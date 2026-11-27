@@ -11,13 +11,13 @@ export function setData(data){
 // }
 
 
-// export function getIsLogin() {
-//     return localStorage.getItem("isLogin") === "true";
-// }
-// export function clearData() {
-//     localStorage.removeItem("name");
-//     localStorage.removeItem("email");
-//     localStorage.removeItem("uid");
-//     localStorage.removeItem("token");
-//     localStorage.removeItem("isLogin");
-// }
+export function getIsLogin() {
+    return localStorage.getItem("isLogin") === "true";
+}
+export function clearData() {
+    localStorage.removeItem("name");
+    localStorage.removeItem("email");
+    localStorage.removeItem("uid");
+    localStorage.removeItem("token");
+    localStorage.removeItem("isLogin");
+}

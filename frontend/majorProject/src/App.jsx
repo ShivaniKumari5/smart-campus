@@ -28,6 +28,7 @@ import FacultyLayout from "./layout/faculty/FacultyLayout";
 import FacultyDashboard from "./component/faculty/FacultyDashboard";
 import AddFaculty from "./component/admin/user/AddFaculty";
 import ManageCompetition from "./component/admin/competition/ManageCompetition";
+import ViewEvents from "./component/faculty/events/ViewEvents";
 
 function App() {
   return (
@@ -37,44 +38,45 @@ function App() {
           <Route path="/" element={<UserLayout />}>
             <Route index element={<Home />}></Route>
             <Route path="/event" element={<Events />}></Route>
-            <Route path="/service" element={<Services/>}></Route>
-            <Route path="/courses" element={<Courses/>}></Route>
-            <Route path="/team" element={<Team/>}></Route>
-            <Route path="/contact" element={<Contact/>}></Route>
-            <Route path="/login" element={<Login/>}></Route>
-            <Route path="/register" element={<Register/>}></Route>
-            
+            <Route path="/service" element={<Services />}></Route>
+            <Route path="/courses" element={<Courses />}></Route>
+            <Route path="/team" element={<Team />}></Route>
+            <Route path="/contact" element={<Contact />}></Route>
+            <Route path="/login" element={<Login />}></Route>
+            <Route path="/register" element={<Register />}></Route>
+
           </Route>
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />}></Route>
-            <Route path="/admin/addEvent" element={<AddEvent/>}></Route>
-            <Route path="/admin/updateEvent/:_id" element={<UpdateEvent/>}></Route>
-            <Route path="/admin/manageEvent" element={<ManageEvent/>}></Route>
-            <Route path="/admin/addNotice" element={<AddNotice/>}></Route>
-            <Route path="/admin/updateNotice/:_id" element={<UpdateNotice/>}></Route>
-            <Route path="/admin/manageNotice" element={<ManageNotice/>}></Route>
-            <Route path="/admin/manageComp" element={<ManageComplaint/>}></Route>
-            <Route path="/admin/addResource" element={<AddResource/>}></Route>
-            <Route path="/admin/updateResource/:_id" element={<UpdateResource/>}></Route>
-            <Route path="/admin/manageResource" element={<ManageResource/>}></Route>
-            <Route path="/admin/addResBooking" element={<AddResBooking/>}></Route>
-            <Route path="/admin/manageResBooking" element={<ManageResBooking/>}></Route>
-            <Route path="/admin/manageUser" element={<ManageUser/>}></Route>
-            <Route path="/admin/addFaculty" element={<AddFaculty/>}></Route>
-            <Route path="/admin/manageCompetition" element={<ManageCompetition/>}></Route>
+            <Route path="/admin/addEvent" element={<AddEvent />}></Route>
+            <Route path="/admin/updateEvent/:_id" element={<UpdateEvent />}></Route>
+            <Route path="/admin/manageEvent" element={<ManageEvent />}></Route>
+            <Route path="/admin/addNotice" element={<AddNotice />}></Route>
+            <Route path="/admin/updateNotice/:_id" element={<UpdateNotice />}></Route>
+            <Route path="/admin/manageNotice" element={<ManageNotice />}></Route>
+            <Route path="/admin/manageComp" element={<ManageComplaint />}></Route>
+            <Route path="/admin/addResource" element={<AddResource />}></Route>
+            <Route path="/admin/updateResource/:_id" element={<UpdateResource />}></Route>
+            <Route path="/admin/manageResource" element={<ManageResource />}></Route>
+            <Route path="/admin/addResBooking" element={<AddResBooking />}></Route>
+            <Route path="/admin/manageResBooking" element={<ManageResBooking />}></Route>
+            <Route path="/admin/manageUser" element={<ManageUser />}></Route>
+            <Route path="/admin/addFaculty" element={<AddFaculty />}></Route>
+            <Route path="/admin/manageCompetition" element={<ManageCompetition />}></Route>
 
 
           </Route>
 
-          <Route path="/faculty" element={<FacultyLayout/>}>
-          <Route index element={<FacultyDashboard/>}></Route>
+          <Route path="/faculty" element={<FacultyLayout />}>
+            <Route index element={<FacultyDashboard />}></Route>
+            <Route path="/faculty/viewevent" element={<ViewEvents />}></Route>
 
           </Route>
 
 
         </Routes>
-         <ToastContainer /> 
+        <ToastContainer />
       </BrowserRouter>
     </>
   )
