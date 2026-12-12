@@ -153,7 +153,7 @@ function FacultyHeader() {
                   </li>
 
                   {/* Resource Dropdown */}
-                  <li className="scroll-to-section dropdown">
+                  {/* <li className="scroll-to-section dropdown">
                     <Link to="/resources">Resource</Link>
 
                     <ul className="dropdown-menu">
@@ -167,12 +167,12 @@ function FacultyHeader() {
                         <Link to="/admin/updateResource">Update Resources</Link>
                       </li>
                     </ul>
-                  </li>
+                  </li> */}
 
 
 
                   {/* Resource Booking Dropdown */}
-                  <li className="scroll-to-section dropdown">
+                  {/* <li className="scroll-to-section dropdown">
                     <Link to="/resources">Resource Booking</Link>
 
                     <ul className="dropdown-menu">
@@ -182,11 +182,11 @@ function FacultyHeader() {
                       </li>
 
                     </ul>
-                  </li>
+                  </li> */}
 
 
                   {/* user Dropdown */}
-                  <li className="scroll-to-section dropdown">
+                  {/* <li className="scroll-to-section dropdown">
                     <Link to="/resources">User</Link>
 
                     <ul className="dropdown-menu">
@@ -198,10 +198,11 @@ function FacultyHeader() {
                     </ul>
 
 
-                    <li><button onClick={logout} className="btn btn-getstarted">Logout</button></li>
 
 
-                  </li>
+                  </li> */}
+                  <li><button onClick={logout} className="main-button ">Logout</button></li>
+
                 </ul>
 
 

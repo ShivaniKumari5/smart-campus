@@ -1,8 +1,10 @@
 import { useState } from "react"
 import { register } from "../../services/userServices";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
+    const nav = useNavigate();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("")
@@ -21,6 +23,7 @@ function Register() {
             console.log(result.data);
             if (result.data.success) {
                 toast.success(result.data.message);
+                nav("/login");
             }
             else {
                 toast.error(result.data.message);
@@ -100,7 +103,7 @@ function Register() {
                                                 />
                                             </fieldset>
                                         </div>
-                                        
+
                                         <div className="col-lg-12">
                                             <fieldset>
                                                 <input
