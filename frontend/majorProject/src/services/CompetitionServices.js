@@ -5,7 +5,7 @@ export function addCompetition(data){
     return axios.post(BASEURL+ADDCOMPETITION,data,getToken());
 }
 export function readAllCompetition(){
-    return axios.get(BASEURL+READALLCOMPETITION,null,getToken());
+    return axios.get(BASEURL+READALLCOMPETITION,getToken());
 }
 export function updateCompetition(data){
     return axios.post(BASEURL+UPDATECOMPETITION,data,getToken());

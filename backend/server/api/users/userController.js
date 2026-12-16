@@ -12,14 +12,14 @@ const KEY = process.env.JWT_KEY
 //create
 const addUser = async (req, res) => {
     try {
-        const { name, email, password, role, phone,address } = req.body;
+        const { name, email, password, role, phone, address } = req.body;
         const schema = Joi.object({
             name: Joi.string().min(2).max(20).required(),
             email: Joi.string().email().required(),
             password: Joi.string().min(8).required(),
             role: Joi.string().required(),
             phone: Joi.number().required(),
-            address:Joi.string()
+            address: Joi.string()
 
         })
         const { error, value } = schema.validate(req.body);
@@ -33,7 +33,7 @@ const addUser = async (req, res) => {
         }
         const userObj = new userModel();
 
-        if (req.file && req.file.buffer)  {
+        if (req.file && req.file.buffer) {
             let url = await cloudinary.uploadFileFun(req.file.buffer, Date.now());
 
             if (url) {
@@ -374,12 +374,20 @@ const loginUser = async (req, res) => {
                 message: "Invalid password"
             });
         }
+        // Validate role
+        if (!["admin", "faculty", "student"].includes(user.role)) {
+            return res.status(400).json({
+                status: 400,
+                success: false,
+                message: "Invalid user role"
+            });
+        }
         else {
             let data = {
                 name: user.name,
                 email: user.email,
-                 uid: user._id,
-                 role: user.role
+                uid: user._id,
+                role: user.role
             }
             // token generate
 

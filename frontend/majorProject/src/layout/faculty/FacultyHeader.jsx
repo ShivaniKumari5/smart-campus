@@ -94,17 +94,27 @@ function FacultyHeader() {
                 <ul className="nav">
                   {/* Complaint Dropdown */}
                   <li className="scroll-to-section dropdown">
+                    <Link to="/complaints">Competition</Link>
+
+                    <ul className="dropdown-menu">
+
+                      <li>
+                        <Link to="/faculty/viewCompetition">View Competition</Link>
+                      </li>
+
+                    </ul>
+                  </li>
+                  <li className="scroll-to-section dropdown">
                     <Link to="/complaints">Complaint</Link>
 
                     <ul className="dropdown-menu">
 
                       <li>
-                        <Link to="/admin/manageComp">Manage Complaint</Link>
+                        <Link to="/faculty/addComplaint">Add Complaint</Link>
                       </li>
 
                     </ul>
                   </li>
-
 
                   <li className="scroll-to-section dropdown">
                     <Link to="/event">Event</Link>
@@ -141,48 +151,15 @@ function FacultyHeader() {
 
                     <ul className="dropdown-menu">
                       <li>
-                        <Link to="/admin/addNotice">Add Notice</Link>
+                        <Link to="/faculty/addNotice">Add Notice</Link>
                       </li>
-                      <li>
-                        <Link to="/admin/manageNotice">Manage Notice</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/updateNotice">Update Notice</Link>
-                      </li>
+
                     </ul>
                   </li>
 
-                  {/* Resource Dropdown */}
-                  {/* <li className="scroll-to-section dropdown">
-                    <Link to="/resources">Resource</Link>
-
-                    <ul className="dropdown-menu">
-                      <li>
-                        <Link to="/admin/addResource">Add Resources</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/manageResource">Manage Resources</Link>
-                      </li>
-                      <li>
-                        <Link to="/admin/updateResource">Update Resources</Link>
-                      </li>
-                    </ul>
-                  </li> */}
 
 
 
-                  {/* Resource Booking Dropdown */}
-                  {/* <li className="scroll-to-section dropdown">
-                    <Link to="/resources">Resource Booking</Link>
-
-                    <ul className="dropdown-menu">
-
-                      <li>
-                        <Link to="/admin/manageResBooking">Manage Resources</Link>
-                      </li>
-
-                    </ul>
-                  </li> */}
 
 
                   {/* user Dropdown */}

@@ -11,7 +11,7 @@ export function addUser(data){
     return axios.post(BASEURL+ADDUSER,data,getToken());
 }
 export function readAllUser(){
-    return axios.get(BASEURL+ READALLUSER,null,getToken());
+    return axios.get(BASEURL+ READALLUSER,getToken());
 }
 export function deleteUser(_id){
     return axios.post(BASEURL+DELETEUSER,{_id:_id},getToken());

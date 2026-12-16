@@ -57,7 +57,7 @@ function ViewEvents() {
                         <div className="col-lg-12  align-self-center">
                             <div className="section-heading">
                                 {/* <h6>Contact Us</h6> */}
-                                <h2>Manage Event</h2>
+                                <h2>View Event</h2>
                             </div>
                         </div>
 

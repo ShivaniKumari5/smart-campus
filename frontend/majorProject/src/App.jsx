@@ -29,6 +29,8 @@ import FacultyDashboard from "./component/faculty/FacultyDashboard";
 import AddFaculty from "./component/admin/user/AddFaculty";
 import ManageCompetition from "./component/admin/competition/ManageCompetition";
 import ViewEvents from "./component/faculty/events/ViewEvents";
+import ViewCompetition from "./component/faculty/competition/ViewCompetition";
+import AddComplaint from "./component/faculty/complaint/AddComplaint";
 
 function App() {
   return (
@@ -71,6 +73,9 @@ function App() {
           <Route path="/faculty" element={<FacultyLayout />}>
             <Route index element={<FacultyDashboard />}></Route>
             <Route path="/faculty/viewevent" element={<ViewEvents />}></Route>
+            <Route path="/faculty/viewCompetition" element={<ViewCompetition />}></Route>
+            <Route path="/faculty/addComplaint" element={<AddComplaint />}></Route>
+            <Route path="/faculty/addNotice" element={<AddNotice />}></Route>
 
           </Route>
 

@@ -9,7 +9,7 @@ export function updateResource(data){
 }
 
 export function readAllResource(){
-    return axios.get(BASEURL+READALLRESOURCE, null, getToken());
+    return axios.get(BASEURL+READALLRESOURCE, getToken());
 }
 export function deleteResource(_id){
     return axios.post(BASEURL+DELETERESOURCE,{_id:_id}, getToken())
