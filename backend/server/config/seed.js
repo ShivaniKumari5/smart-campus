@@ -9,20 +9,27 @@ const data={
     email:'admin@gmail.com',
     password:'Admin@321',
     name:"Admin",
-    
+    role:"admin"
 }
 const createFirstUser=async()=>{
     try{
         //checking admin is present or not
         const user= await  userModel.findOne({email:data.email});
         if(user){
-            console.log("Admin already exist");
+            if(user.role !== data.role){
+                user.role = data.role;
+                await user.save();
+                console.log("Admin role updated successfully");
+            } else {
+                console.log("Admin already exist");
+            }
             
         }else{
             //add new admim
             const userObj= new userModel();
-            userObj.email=data.email,
-            userObj.name=data.name
+            userObj.email=data.email;
+            userObj.name=data.name;
+            userObj.role=data.role;
             
 
             const hash=bcrypt.hashSync(data.password,saltRounds);

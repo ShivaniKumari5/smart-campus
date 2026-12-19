@@ -1,15 +1,24 @@
 import axios from "axios";
-import { ADDCOMPLAINT, BASEURL, DELETECOMPLAINT, READALLCOMPLAINT, UPDATECOMPLAINT } from "../../endPoints";
+import { ADDCOMPLAINT, BASEURL, DELETECOMPLAINT, READALLCOMPLAINT, UPDATECOMPLAINT, getToken, READCOMPLAINTBYUSER, READCOMPLAINTBYID, READCOMPLAINTBYFACULTY } from "../../endPoints";
 
 export function addComplaint(data){
-    return axios.post(BASEURL+ADDCOMPLAINT,data);
+    return axios.post(BASEURL+ADDCOMPLAINT,data,getToken());
 }
 export function readAllComplaint(){
-    return axios.get(BASEURL+READALLCOMPLAINT);
+    return axios.get(BASEURL+READALLCOMPLAINT,getToken());
 }
 export function updateComp(data){
-    return axios.post(BASEURL+UPDATECOMPLAINT,data);
+    return axios.post(BASEURL+UPDATECOMPLAINT,data,getToken());
 }
 export function deleteComplaint(_id){
-    return axios.post(BASEURL+DELETECOMPLAINT,{_id:_id});
+    return axios.post(BASEURL+DELETECOMPLAINT,{_id:_id},getToken());
+}
+export function readComplaintByUser(userId){
+    return axios.post(BASEURL+READCOMPLAINTBYUSER,{userId:userId},getToken());
+}
+export function readComplaintById(_id){
+    return axios.post(BASEURL+READCOMPLAINTBYID,{_id:_id},getToken());
+}
+export function readComplaintByFaculty(facultyId){
+    return axios.post(BASEURL+READCOMPLAINTBYFACULTY,{facultyId:facultyId},getToken());
 }

@@ -24,45 +24,56 @@ const upload = multer({storage: storage});
 router.post('/registerUser',upload.single('profileImage'),user.registerUser);
 router.post('/login',user.loginUser);
 
-// router.use(tokenChecker);
+// events and competitions can be seen without login (home / events page)
+router.get('/readAllEvent',event.fecthAllEvent);
+router.get('/readAllComp',competition.readAllCompetition);
+
+// everything below needs a valid token
+router.use(tokenChecker);
 router.post('/addUser',upload.single('profileImage'),user.addUser);
 router.get('/readAllUser' ,user.readAllUser);
 router.post('/readUserById',user.readById);
 router.post('/readOneUser',user.readOne);
-router.post('/updateUser',user.updateUser);
+router.post('/updateUser',upload.single('profileImage'),user.updateUser);
 router.post('/deleteUser',user.deleteUserSoft);
-// router.use(tokenChecker);
 router.post('/addEvent',event.addEvent);
-router.get('/readAllEvent',event.fecthAllEvent);
 router.post('/readEventById',event.readEventById);
 router.post('/readOneEvent',event.fetchOne);
 router.post('/updateEvent',event.updateEvent);
 router.post('/deleteEvent',event.deleteEvent);
 
 router.post('/addComp',competition.addCompetition);
-router.get('/readAllComp',competition.readAllCompetition);
 router.post('/readCompById',competition.readCompById);
 router.post('/updateComp',competition.updateComp);
 router.post('/deleteComp',competition.deleteComp);
+router.post('/readCompByFaculty',competition.readCompByFaculty);
 
 router.post('/addReg',compReg.addCompReg);
 router.get('/readAllReg',compReg.readAllRegistration);
 router.post('/readRegById',compReg.readRegById);
 router.post('/updateReg',compReg.updateRegistration);
 router.post('/deleteReg',compReg.deleteRegistration);
+router.post('/readRegByComp',compReg.readRegByComp);
+router.post('/readRegByUser',compReg.readRegByUser);
+router.post('/changeRegStatus',compReg.changeRegStatus);
+router.post('/declareResult',compReg.declareResult);
 
 router.post('/addresources',resource.addResource);
 router.get('/readAllRes',resource.readAllRes);
 router.post('/readResById',resource.readResById);
 router.post('/updateRes',resource.updateRes);
-router.post('/',resource.deleteRes);
+router.post('/deleteRes',resource.deleteRes);
 
 router.post('/addResBooking',resBooking.addResBooking);
 router.get('/readAllResBooking',resBooking.readAllResourcesBooking);
 router.post('/readResBookingById',resBooking.readResBookingById);
 router.post('/updateResBooking',resBooking.updateResBooking);
 router.post('/deleteResBooking',resBooking.deleteResBooking);
+router.post('/changeBookingStatus',resBooking.changeBookingStatus);
+router.post('/readBookingByUser',resBooking.readBookingByUser);
 
+router.post('/readComplaintByUser',complaint.readComplaintByUser);
+router.post('/readComplaintByFaculty',complaint.readComplaintByFaculty);
 router.post('/addComplaint',complaint.addComplaint);
 router.get('/readAllComplaint',complaint.readAllComplaints);
 router.post('/readComplaintById',complaint.readComplaintById);

@@ -56,7 +56,9 @@ const addComplaint = async (req, res) => {
 //readAll
 const readAllComplaints = async (req, res) => {
     try {
-        const complaintObj = await complaintModel.find({ isDeleted: false });
+        const complaintObj = await complaintModel.find({ isDeleted: false })
+            .populate("userId", "name")
+            .populate("assignedTo", "name");
         return res.status(200).json({
             status: 200,
             success: true,
@@ -88,7 +90,7 @@ const readComplaintById = async (req, res) => {
     const complaintObj = await complaintModel.findById(_id);
     res.status(200).json({
         status: 200,
-        succes: true,
+        success: true,
         data: complaintObj,
         message: "Complaint fetched successfully"
     })
@@ -117,7 +119,7 @@ const updateComplaint = async(req,res)=>{
         return res.status(400).json({
             status:400,
             success:false,
-            message:"Resource booking not found"
+            message: "Complaint not found"
         })
     }else{
         if (req.body.title) {
@@ -147,6 +149,10 @@ const updateComplaint = async(req,res)=>{
             }
             if (req.body.resolvedAt) {
                 complaintObj.resolvedAt = req.body.resolvedAt
+            }
+            // resolved complaint gets resolved date
+            if (req.body.complaintStatus === "resolved") {
+                complaintObj.resolvedAt = Date.now();
             }
     }
     await complaintObj.save();
@@ -201,6 +207,63 @@ const deleteComplaint = async(req,res)=>{
         })
     }
 }
-module.exports={
-    addComplaint,readAllComplaints,readComplaintById,updateComplaint,deleteComplaint
+
+//read complaints of one user (body: userId)
+const readComplaintByUser = async (req, res) => {
+    try {
+        const { userId } = req.body;
+        if (!userId) {
+            return res.status(400).json({
+                status: 400,
+                success: false,
+                message: "userId is mandatory"
+            })
+        }
+        const complaintObj = await complaintModel.find({ userId: userId, isDeleted: false });
+        return res.status(200).json({
+            status: 200,
+            success: true,
+            data: complaintObj,
+            message: "My complaints fetched successfully"
+        })
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            status: 500,
+            success: false,
+            message: error.message
+        })
+    }
 }
+
+
+//read complaints assigned to one teacher (body: facultyId) - teacher can only view
+const readComplaintByFaculty = async (req, res) => {
+    try {
+        const { facultyId } = req.body;
+        if (!facultyId) {
+            return res.status(400).json({
+                status: 400,
+                success: false,
+                message: "facultyId is mandatory"
+            })
+        }
+        const complaintObj = await complaintModel.find({ assignedTo: facultyId, isDeleted: false })
+            .populate("userId", "name");
+        return res.status(200).json({
+            status: 200,
+            success: true,
+            data: complaintObj,
+            message: "Assigned complaints fetched successfully"
+        })
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            status: 500,
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+module.exports = {addComplaint,readAllComplaints,readComplaintById,updateComplaint,deleteComplaint,readComplaintByUser,readComplaintByFaculty}

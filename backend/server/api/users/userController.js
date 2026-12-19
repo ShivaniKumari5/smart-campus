@@ -6,8 +6,8 @@ const jwt = require("jsonwebtoken");
 const cloudinary = require('../../config/cloudinary');
 // const mail = require('../../config/mail')
 
-const salt = Number(process.env.SALT);
-const KEY = process.env.JWT_KEY
+const salt = Number(process.env.SALT || 10);
+const KEY = process.env.JWT_KEY || "project1"
 
 //create
 const addUser = async (req, res) => {
@@ -16,10 +16,10 @@ const addUser = async (req, res) => {
         const schema = Joi.object({
             name: Joi.string().min(2).max(20).required(),
             email: Joi.string().email().required(),
-            password: Joi.string().min(8).required(),
+            password: Joi.string().min(8).required().messages({ "string.min": "Password must be at least 8 characters" }),
             role: Joi.string().required(),
             phone: Joi.number().required(),
-            address: Joi.string()
+            address: Joi.string().allow("")
 
         })
         const { error, value } = schema.validate(req.body);
@@ -29,6 +29,15 @@ const addUser = async (req, res) => {
                 status: 400,
                 success: false,
                 message: error.details
+            })
+        }
+        // same email can not be used twice
+        const oldUser = await userModel.findOne({ email: req.body.email, isDeleted: false });
+        if (oldUser) {
+            return res.status(400).json({
+                status: 400,
+                success: false,
+                message: "Email already exists"
             })
         }
         const userObj = new userModel();
@@ -47,6 +56,7 @@ const addUser = async (req, res) => {
         userObj.password = hash;
         userObj.role = req.body.role;
         userObj.phone = req.body.phone;
+        userObj.address = req.body.address || "";
 
         await userObj.save();
 
@@ -67,7 +77,7 @@ const addUser = async (req, res) => {
         res.status(500).json({
             status: 500,
             success: false,
-            message: "error.message"
+            message: error.message
         })
     }
 }
@@ -135,7 +145,7 @@ const readById = async (req, res) => {
             })
         }
 
-        const user = await userModel.findById(_id);
+        const user = await userModel.findById(_id).select("-password");
         return res.status(200).json({
             status: 200,
             success: true,
@@ -186,13 +196,21 @@ const updateUser = async (req, res) => {
             //     userObj.password = hash;
             // }
             if (req.body.password) {
-                console.log("Password branch entered, incoming:", req.body.password);
                 const hash = bcrypt.hashSync(req.body.password, salt);
-                console.log("Hash computed:", hash);
                 userObj.password = hash;
             }
             if (req.body.phone) {
                 userObj.phone = req.body.phone;
+            }
+            if (req.body.address) {
+                userObj.address = req.body.address;
+            }
+            // new profile image (optional)
+            if (req.file && req.file.buffer) {
+                let url = await cloudinary.uploadFileFun(req.file.buffer, Date.now());
+                if (url) {
+                    userObj.profileImageUrl = url;
+                }
             }
             if (req.body.status) {
                 userObj.status = req.body.status;
@@ -206,7 +224,7 @@ const updateUser = async (req, res) => {
         res.status(200).json({
             status: 200,
             success: true,
-            data: userObj,
+            data: { name: userObj.name, email: userObj.email, phone: userObj.phone, address: userObj.address, profileImageUrl: userObj.profileImageUrl },
             message: "User updated successfully"
         })
 
@@ -269,15 +287,16 @@ const registerUser = async (req, res) => {
         const schema = Joi.object({
             name: Joi.string().min(2).max(20).required(),
             email: Joi.string().email().required(),
-            password: Joi.string().min(8).required(),
-
+            password: Joi.string().min(8).required().messages({ "string.min": "Password must be at least 8 characters" }),
+            phone: Joi.number().required(),
+            address: Joi.string().required(),
         })
         const { error, value } = schema.validate(req.body);
         if (error) {
             return res.status(400).json({
                 status: 400,
                 success: false,
-                message: error.details
+                message: error.details[0].message
             })
         }
 
@@ -309,6 +328,8 @@ const registerUser = async (req, res) => {
             newUser.password = hash;
             newUser.name = name;
             newUser.role = "student";
+            newUser.phone = req.body.phone;
+            newUser.address = req.body.address;
 
             await newUser.save();
 
@@ -391,7 +412,7 @@ const loginUser = async (req, res) => {
             }
             // token generate
 
-            const token = jwt.sign(data, KEY, { expiresIn: 1000 });
+            const token = jwt.sign(data, KEY, { expiresIn: "1d" });
             return res.status(200).json({
                 status: 200,
                 success: true,

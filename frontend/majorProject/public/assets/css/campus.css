@@ -1,0 +1,174 @@
+/* ===== EduSphere Smart Campus: simple theme fixes (loaded after the template css) ===== */
+body { background: #f7f7fb; }
+footer { margin-top: 40px; }
+
+/* page title banner (header is fixed, so we leave space on top) */
+.page-heading {
+  background: linear-gradient(135deg, #7a6ad8, #a89cf0);
+  padding: 120px 0 40px;
+  text-align: center;
+  border-radius: 0 0 40px 40px;
+}
+.page-heading h2 { color: #fff; font-size: 34px; font-weight: 700; margin: 0; }
+.page-heading p { color: #f0edff; margin: 8px 0 0; }
+
+/* white card instead of the big purple box */
+.contact-us.section { margin-top: 0; padding: 40px 0 60px; }
+.contact-us:before { display: none; }
+.contact-us .contact-us-content {
+  background: #fff; color: #333; padding: 30px; border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(122, 106, 216, 0.15);
+}
+.contact-us .contact-us-content::before,
+.contact-us .contact-us-content::after { display: none; }
+.contact-us-content h3, .contact-us-content h4, .contact-us-content p,
+.contact-us-content .text-white { color: #333 !important; }
+
+/* tables */
+.contact-us-content .table { margin: 0; color: #333; }
+.contact-us-content .table th { background: #7a6ad8; color: #fff; border: none; white-space: nowrap; }
+.contact-us-content .table td { vertical-align: middle; color: #333 !important; }
+.contact-us-content .table tbody tr:nth-child(even) { background: #f7f6ff; }
+
+/* forms: same look for every page */
+.contact-us-content input, .contact-us-content select, .contact-us-content textarea,
+#contact-form input, #contact-form select, #contact-form textarea,
+.auth-card input {
+  width: 100%; height: 46px; border-radius: 10px; border: 1px solid #ddd;
+  background: #fff; color: #333; padding: 0 14px; font-size: 14px;
+  margin-bottom: 16px; outline: none; box-shadow: none;
+}
+.contact-us-content textarea, #contact-form textarea { height: 110px; padding: 12px 14px; }
+.contact-us-content input[type="file"], .auth-card input[type="file"] { padding-top: 10px; }
+.contact-us-content input:focus, .contact-us-content select:focus,
+#contact-form input:focus, .auth-card input:focus { border-color: #7a6ad8; }
+.contact-us-content input::placeholder, #contact-form input::placeholder,
+#contact-form textarea::placeholder, .auth-card input::placeholder { color: #999; }
+.contact-us-content table select, .contact-us-content table input { width: auto; margin: 0; height: 38px; }
+.contact-us-content button[type="submit"], #contact-form button {
+  height: 46px; padding: 0 28px; border: none; border-radius: 10px;
+  background: #7a6ad8; color: #fff; font-weight: 600;
+}
+.contact-us-content button[type="submit"]:hover, #contact-form button:hover { background: #5f4fc0; }
+
+/* dropdown menu in header */
+.main-nav .nav li.dropdown { position: relative; }
+.main-nav .nav li.dropdown .dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 190px; width: max-content;
+  height: auto; background: #fff; padding: 8px 0; margin: 0; list-style: none;
+  border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); z-index: 9999;
+}
+.main-nav .nav li.dropdown:hover .dropdown-menu { display: block; }
+.main-nav .nav li.dropdown .dropdown-menu li { display: block; width: 100%; height: auto; margin: 0; padding: 0; line-height: normal; }
+.main-nav .nav li.dropdown .dropdown-menu li a {
+  display: block; width: 100%; padding: 10px 15px; color: #333; font-size: 14px;
+  line-height: 22px; text-decoration: none; white-space: nowrap;
+}
+.main-nav .nav li.dropdown .dropdown-menu li a:hover { background: #f1efff; color: #7a6ad8; }
+.main-nav .nav li a { cursor: pointer; }
+.main-nav .nav li .logout-btn { border: none; background: #fff; color: #7a6ad8; padding: 8px 20px; border-radius: 20px; font-weight: 600; }
+
+/* mobile menu (React toggles .show-nav) */
+@media (max-width: 991px) {
+  .main-nav .nav { display: none !important; position: absolute; top: 80px; left: 0; right: 0; background: #7a6ad8; padding: 10px 20px; border-radius: 0 0 20px 20px; }
+  .main-nav .nav.show-nav { display: block !important; }
+  .main-nav .nav li { height: auto !important; line-height: 46px !important; }
+  .main-nav .nav li.dropdown .dropdown-menu { display: block; position: static; box-shadow: none; background: transparent; padding: 0 0 0 15px; }
+  .main-nav .nav li.dropdown .dropdown-menu li a { color: #fff; }
+  .main-nav .menu-trigger { display: block !important; }
+}
+
+/* home page */
+.hero { padding: 170px 0 90px; background: linear-gradient(135deg, #7a6ad8, #a89cf0); color: #fff; text-align: center; border-radius: 0 0 60px 60px; }
+.hero h1 { font-size: 46px; font-weight: 700; color: #fff; margin-bottom: 15px; }
+.hero p { font-size: 18px; color: #f0edff; max-width: 650px; margin: 0 auto 30px; }
+.hero .orange-button { margin: 5px; display: inline-block; }
+.feature-card { background: #fff; border-radius: 16px; padding: 30px 20px; text-align: center; box-shadow: 0 4px 20px rgba(122, 106, 216, 0.15); height: 100%; }
+.feature-card .icon { font-size: 40px; margin-bottom: 10px; }
+.feature-card h4 { color: #7a6ad8; margin-bottom: 8px; }
+.home-features { padding: 60px 0; }
+
+/* login / register */
+.auth-page { padding: 140px 0 60px; min-height: 100vh; background: #f1f0fe; }
+.auth-card { max-width: 440px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(122, 106, 216, 0.2); }
+.auth-card h2 { color: #7a6ad8; text-align: center; margin-bottom: 20px; }
+.auth-card button { width: 100%; height: 46px; border: none; border-radius: 10px; background: #7a6ad8; color: #fff; font-weight: 600; }
+.auth-card .small-link { text-align: center; margin-top: 15px; font-size: 14px; }
+
+/* orange button (links and buttons) */
+.orange-button {
+  display: inline-block; background: #f5a425; color: #fff !important; border: none;
+  padding: 10px 26px; border-radius: 25px; font-size: 14px; font-weight: 600; line-height: 24px;
+}
+.orange-button:hover { background: #e08f10; }
+.main-nav .nav li a.orange-button { height: auto; line-height: 24px; margin-top: 22px; padding: 8px 20px; }
+
+/* header spacing so all menu items + logout fit in one row */
+.background-header .main-nav .nav li { padding-left: 12px; padding-right: 12px; }
+.main-nav .nav li .logout-btn { height: 36px; line-height: 36px; padding: 0 20px; margin-top: 0; display: inline-block; }
+.contact-us-content label { display: block; font-size: 13px; color: #777; margin: 0 0 4px 4px; }
+@media (max-width: 991px) { .main-nav .nav li .logout-btn { margin-top: 5px; } }
+
+/* footer always at the bottom of the page */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+#root > footer { margin-top: auto; }
+
+/* mobile menu: purple panel, white text */
+@media (max-width: 991px) {
+  .main-nav .nav { position: absolute !important; top: 80px !important; left: 0 !important; right: 0 !important; width: 100% !important; height: auto !important; margin: 0 !important; background: #7a6ad8 !important; padding: 10px 20px 20px !important; }
+  .main-nav .nav li { width: 100% !important; border: none !important; text-align: center; padding: 0 !important; }
+  .main-nav .nav li a { color: #fff !important; height: auto !important; line-height: 44px !important; display: block; border: none !important; }
+  .main-nav .nav li a.orange-button { display: inline-block; margin-top: 5px; }
+  .main-nav .nav li.dropdown .dropdown-menu li a { color: #fff !important; line-height: 36px !important; font-size: 13px; }
+}
+@media (max-width: 991px) {
+  .main-nav .nav { top: 0 !important; }
+  .main-nav .nav li { background: transparent !important; border-radius: 0 !important; }
+  .main-nav .nav li:hover a, .main-nav .nav li a:hover { background: transparent !important; color: #fff !important; }
+}
+@media (max-width: 991px) {
+  .main-nav .nav li a { background: transparent !important; border-radius: 0 !important; }
+  .main-nav .nav li a.orange-button { background: #f5a425 !important; border-radius: 25px !important; line-height: 24px !important; padding: 8px 24px !important; }
+}
+
+/* event cards */
+.event-list { padding: 40px 15px 20px; }
+.event-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(122, 106, 216, 0.15); height: 100%; }
+.event-card img { width: 100%; height: 190px; object-fit: cover; }
+.event-card-body { padding: 20px; }
+.event-card-body h4 { color: #7a6ad8; margin-bottom: 8px; }
+.event-card-body p { color: #555; font-size: 14px; margin-bottom: 8px; }
+.event-card-body .event-meta { color: #888; font-size: 13px; }
+.event-card-body .btn[disabled] { cursor: not-allowed; opacity: 0.65; }
+
+/* logout button in line with the menu text */
+.main-nav .nav li:has(.logout-btn) { display: flex; align-items: center; }
+.main-nav .nav li .logout-btn { margin-top: 0; }
+@media (max-width: 991px) { .main-nav .nav li:has(.logout-btn) { display: block; } }
+@media (min-width: 992px) {
+  .main-nav .nav li:has(.logout-btn) { display: block; }
+  .main-nav .nav li .logout-btn { position: relative; top: -19px; }
+}
+@media (min-width: 992px) {
+  .main-nav .nav li a.orange-button { margin-top: 0; position: relative; top: 0; }
+}
+
+.contact-us-content h4 { margin-bottom: 15px; }
+
+.notice-type { display: inline-block; background: #f1efff; color: #7a6ad8; padding: 3px 12px; border-radius: 12px; font-size: 12px; text-transform: uppercase; margin-bottom: 8px; }
+
+/* admin and faculty menus have more items: keep them in one row */
+@media (min-width: 992px) {
+  .background-header .main-nav .nav li { padding-left: 7px; padding-right: 7px; }
+  .main-nav .nav li a { font-size: 14px; }
+}
+@media (min-width: 992px) {
+  .header-area .main-nav .nav li a { padding-left: 11px; padding-right: 11px; }
+  .header-area .main-nav .nav li a.orange-button { padding-left: 18px; padding-right: 18px; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .header-area .main-nav .nav li a { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+  .header-area .main-nav .nav li { padding-left: 1px; padding-right: 1px; }
+  .header-area .main-nav .logo h1 { font-size: 24px; margin-right: 10px; padding-right: 10px; }
+  .main-nav .nav li .logout-btn { padding: 0 14px; }
+}

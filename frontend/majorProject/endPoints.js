@@ -32,7 +32,7 @@ export const DELETENOTICE="/deleteNotice";
 
 export const ADDCOMPLAINT ="/addComplaint";
 export const READALLCOMPLAINT ="/readAllComplaint";
-export const READCOMPLAINTBYID ="/readAllComplaint";
+export const READCOMPLAINTBYID ="/readComplaintById";
 export const UPDATECOMPLAINT ="/updateComplaint";
 export const DELETECOMPLAINT ="/deleteComplaint";
 
@@ -57,3 +57,18 @@ export const ADDCOMPREGISTRATION ="/addReg";
 export const READALLCOMPREGISTRATION="/readAllReg";
 export const UPDATEREGISTRATION="/updateReg";
 export const DELETEREGISTRATION="/deleteReg";
+
+export const READCOMPBYID ="/readCompById";
+export const READCOMPBYFACULTY ="/readCompByFaculty";
+export const READREGBYID ="/readRegById";
+export const READREGBYCOMP ="/readRegByComp";
+export const READREGBYUSER ="/readRegByUser";
+export const CHANGEREGSTATUS ="/changeRegStatus";
+export const DECLARERESULT ="/declareResult";
+
+export const CHANGEBOOKINGSTATUS ="/changeBookingStatus";
+export const READBOOKINGBYUSER ="/readBookingByUser";
+
+export const READUSERBYID ="/readUserById";
+export const READCOMPLAINTBYUSER ="/readComplaintByUser";
+export const READCOMPLAINTBYFACULTY ="/readComplaintByFaculty";

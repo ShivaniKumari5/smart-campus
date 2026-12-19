@@ -9,7 +9,6 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon index.js"
-
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -21,6 +20,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.1",
     "multer": "^2.4.0",
-    "nodemailer": "^10.1.0"
+    "nodemailer": "^10.1.0",
+    "nodemon": "^3.1.14"
   }
 }

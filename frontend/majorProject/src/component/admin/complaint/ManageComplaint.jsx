@@ -45,8 +45,7 @@ function ManageComplaint() {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>Manage Complaint</h2>
                             </div>
                         </div>
                     </div>
@@ -56,12 +55,6 @@ function ManageComplaint() {
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Manage Comaplaint</h2>
-                            </div>
-                        </div>
 
                         <div className="col-lg-12">
                             <div className="contact-us-content">
@@ -70,7 +63,8 @@ function ManageComplaint() {
                                         <thead>
                                             <tr>
                                                 <th scope="col">Sr No.</th>
-                                                <th scope="col">Complaint Name</th>
+                                                <th scope="col">Student</th>
+                                                <th scope="col">Complaint</th>
                                                 <th scope="col">Category</th>
                                                 <th scope="col">Description </th>
                                                 <th scope="col">Assigned To</th>
@@ -119,10 +113,11 @@ function ManageComplaint() {
                                                 Data.map((el, index) => (
                                                     <tr key={el._id}>
                                                         <td>{index + 1}</td>
+                                                        <td>{el.userId?.name || "N/A"}</td>
                                                         <td>{el.title}</td>
                                                         <td>{el.category}</td>
                                                         <td>{el.description}</td>
-                                                        <td>{el.assignedTo}</td>
+                                                        <td>{el.assignedTo?.name || "Not assigned"}</td>
                                                         <td>{el.complaintStatus}</td>
                                                         <td>{el.adminRemarks}</td>
                                                         <td>{el.resolutionDetails}</td>
@@ -132,7 +127,7 @@ function ManageComplaint() {
 
                                                          <td>
                                                             <Link
-                                                                to={`/admin/updateComp/${el._id}`}
+                                                                to={`/admin/updateComplaint/${el._id}`}
                                                                 className="btn btn-primary"
                                                             >
                                                                 Update
@@ -142,7 +137,7 @@ function ManageComplaint() {
                                                 ))
                                             ) : (
                                                 <tr>
-                                                    <td colSpan="8" className="text-center">
+                                                    <td colSpan="11" className="text-center">
                                                         No complaint found.
                                                     </td>
                                                 </tr>

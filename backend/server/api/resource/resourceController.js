@@ -11,7 +11,7 @@ const addResource = async (req, res) => {
             description: Joi.string().required(),
             location: Joi.string().required(),
             capacity: Joi.number().required(),
-            availabilityStatus: Joi.string().required(),
+            availabilityStatus: Joi.string(),
         })
         const { error, value } = schema.validate(req.body);
         if (error) {
@@ -27,7 +27,7 @@ const addResource = async (req, res) => {
         resObj.type = req.body.type;
         resObj.description = req.body.description;
         resObj.location = req.body.location;
-        resObj.availabilityStatus = req.body.availabilityStatus;
+        resObj.availabilityStatus = req.body.availabilityStatus || "available";
         resObj.capacity = req.body.capacity;
         resObj.status = req.body.status;
 

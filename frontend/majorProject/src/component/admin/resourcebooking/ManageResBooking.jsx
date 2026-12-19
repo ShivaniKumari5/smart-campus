@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import { deleteBookingRes, readAllBookingRes } from "../../../services/BookingResServices";
+import { changeBookingStatus, readAllBookingRes } from "../../../services/BookingResServices";
+import { getUserId } from "../../../services/AuthServices";
 
 function ManageResBooking() {
     const [Data, setData] = useState([]);
@@ -9,94 +9,64 @@ function ManageResBooking() {
         fetchData();
     }, [])
 
-    // const fetchData = async () => {
-    //     try {
-    //         const resourceData = await readAllResource();
-    //         console.log("Resource Data:", resourceData.data.data);
-    //         setData(resourceData.data.data);
-    //     } catch (error) {
-    //         console.error("Error fetching resources:", error);
-    //     }
-
-    // }
-
-    const fetchData = async()=>{
-        try{
-            
-            const resBookData = await readAllBookingRes();
-            console.log(resBookData.data.data);
-            
-            setData(resBookData.data.data);
-
-        }catch(err){
+    const fetchData = async () => {
+        try {
+            const res = await readAllBookingRes();
+            setData(res.data.data);
+        } catch (err) {
             console.log(err);
-            
         }
     }
-    const resourceDel = async (_id) => {
 
-        console.log("Deleting resource ID:", _id);
-
-        const res = await deleteBookingRes(_id);
-
-        console.log("Delete response:", res);
-
-        if (res.data.success) {
-            toast.success("Resource deleted successfully");
-            fetchData();
-        } else {
-            toast.error("Resource not deleted");
+    // approve / reject / complete a request
+    const changeStatus = async (_id, status) => {
+        try {
+            const res = await changeBookingStatus(_id, status, getUserId());
+            if (res.data.success) {
+                toast.success(res.data.message);
+                fetchData();
+            } else {
+                toast.error(res.data.message);
+            }
+        } catch (err) {
+            toast.error(err.response?.data?.message || "Something went wrong");
         }
-}
+    }
+
     return (
         <>
-            {/* ADD THIS PAGE HEADING BLOCK */}
             <div className="page-heading">
                 <div className="container">
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>Resource Requests</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {/* END OF PAGE HEADING */}
+
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Manage Resource Booking</h2>
-                            </div>
-                        </div>
-
                         <div className="col-lg-12">
                             <div className="contact-us-content">
                                 <div className="table-responsive">
                                     <table className="table">
                                         <thead>
                                             <tr>
-                                                <th scope="col">Sr No.</th>
-                                                <th scope="col">Resource name</th>
-                                                <th scope="col">User name</th>
-                                                <th scope="col">Purpose</th>
-                                                <th scope="col">Booking date</th>
-                                                <th scope="col">Booking Status</th>
-                                                <th scope="col">Approved By</th>
-                                                <th scope="col">Start Time</th>
-                                                <th scope="col">End Time</th>
-                                                <th scope="col">Delete</th>
-                                                <th scope="col">Update</th>
+                                                <th>Sr No.</th>
+                                                <th>Resource</th>
+                                                <th>Requested By</th>
+                                                <th>Purpose</th>
+                                                <th>Date</th>
+                                                <th>Time</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
                                             </tr>
                                         </thead>
-                                       
-                                        
-            
-                                        <tbody className="text-white">
+                                        <tbody>
                                             {Data.length > 0 ? (
                                                 Data.map((el, index) => (
                                                     <tr key={el._id}>
@@ -104,49 +74,36 @@ function ManageResBooking() {
                                                         <td>{el.resourceId?.name || "N/A"}</td>
                                                         <td>{el.userId?.name || "N/A"}</td>
                                                         <td>{el.purpose}</td>
-                                                        <td>
-    {el.bookingDate
-        ? new Date(el.bookingDate).toLocaleDateString()
-        : ""}
-</td>
+                                                        <td>{el.bookingDate ? el.bookingDate.slice(0, 10) : ""}</td>
+                                                        <td>{el.startTime} - {el.endTime}</td>
                                                         <td>{el.bookingStatus}</td>
-                                                        <td>{el.approvedBy}</td>
-                                                        <td>{el.startTime}</td>
-                                                        <td>{el.endTime}</td>
-                                                        <td><button onClick={(id) => {
-                                                            resourceDel(el._id);
-                                                        }} className="btn btn-danger">Delete</button></td>
-
                                                         <td>
-                                                            <Link
-                                                                to={`/admin/updateResource/${el._id}`}
-                                                                className="btn btn-primary"
-                                                            >
-                                                                Update
-                                                            </Link>
+                                                            {el.bookingStatus === "pending" && (
+                                                                <>
+                                                                    <button onClick={() => changeStatus(el._id, "approved")} className="btn btn-success">Approve</button>{" "}
+                                                                    <button onClick={() => changeStatus(el._id, "rejected")} className="btn btn-danger">Reject</button>
+                                                                </>
+                                                            )}
+                                                            {el.bookingStatus === "approved" && (
+                                                                <button onClick={() => changeStatus(el._id, "completed")} className="btn btn-primary">Mark Completed</button>
+                                                            )}
                                                         </td>
                                                     </tr>
                                                 ))
                                             ) : (
                                                 <tr>
-                                                    <td colSpan="8" className="text-center">
-                                                        No resource booking found.
-                                                    </td>
+                                                    <td colSpan="8" className="text-center">No resource request found.</td>
                                                 </tr>
                                             )}
                                         </tbody>
-
                                     </table>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </>
     )
-
-
 }
 export default ManageResBooking;

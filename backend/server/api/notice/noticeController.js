@@ -64,7 +64,7 @@ if (!user) {
 //readAll
 const readAllNotice = async (req, res) => {
     try {
-        const noticeObj = await noticeModel.find({ isDeleted: false });
+        const noticeObj = await noticeModel.find({ isDeleted: false }).populate("createdBy", "name");
         return res.status(200).json({
             status: 200,
             success: true,

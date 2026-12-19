@@ -12,7 +12,7 @@ app.use("/images", express.static("server/public/images"));
 
 require("dotenv").config();
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 const indexroute = require('./server/routes/indexRoutes');
 app.use('/index', indexroute);
 

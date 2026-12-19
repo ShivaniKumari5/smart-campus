@@ -42,8 +42,7 @@ function ManageResource() {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>Manage Resource</h2>
                             </div>
                         </div>
                     </div>
@@ -53,12 +52,6 @@ function ManageResource() {
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Manage Resource</h2>
-                            </div>
-                        </div>
 
                         <div className="col-lg-12">
                             <div className="contact-us-content">

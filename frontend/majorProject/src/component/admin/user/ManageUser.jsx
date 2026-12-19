@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import { deleteUser, readAllUser } from "../../../services/userServices";
+import { deleteUser, readAllUser } from "../../../services/UserServices";
 
 function ManageUser() {
     const [Data, setData] = useState([]);
@@ -47,8 +47,7 @@ function ManageUser() {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>Manage User</h2>
                             </div>
                         </div>
                     </div>
@@ -58,12 +57,6 @@ function ManageUser() {
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Manage User</h2>
-                            </div>
-                        </div>
 
                         <div className="col-lg-12">
                             <div className="contact-us-content">
@@ -72,11 +65,13 @@ function ManageUser() {
                                         <thead>
                                             <tr>
                                                 <th scope="col">Sr No.</th>
+                                                <th scope="col">Image</th>
                                                 <th scope="col">User name</th>
                                                 <th scope="col">Email</th>
                                                 <th scope="col">Role</th>
                                                 <th scope="col">Phone number</th>
                                                 <th scope="col">Address</th>
+                                                <th scope="col">Action</th>
                                                 
                                             </tr>
                                         </thead>
@@ -88,6 +83,7 @@ function ManageUser() {
                                                 Data.map((el, index) => (
                                                     <tr key={el._id}>
                                                         <td>{index + 1}</td>
+                                                        <td>{el.profileImageUrl ? <img src={el.profileImageUrl} alt={el.name} style={{ width: "45px", height: "45px", borderRadius: "50%", objectFit: "cover" }} /> : "-"}</td>
                                                         <td>{el.name}</td>
                                                         <td>{el.email}</td>
                                                         <td>{el.role}</td>
