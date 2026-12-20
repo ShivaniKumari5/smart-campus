@@ -54,10 +54,18 @@ function ViewEvents() {
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
+                        <div className="col-lg-12 d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <div className="section-heading mb-0">
                                 {/* <h6>Contact Us</h6> */}
                                 <h2>View Event</h2>
+                            </div>
+                            <div className="d-flex gap-2">
+                                <Link to="/faculty/addEvent" className="btn btn-primary">
+                                    + Add Event
+                                </Link>
+                                <Link to="/faculty/resourceAllocation" className="btn btn-outline-primary">
+                                    Assign Resources
+                                </Link>
                             </div>
                         </div>
 
@@ -69,6 +77,7 @@ function ViewEvents() {
                                             <tr>
                                                 <th scope="col">Sr No.</th>
                                                 <th scope="col">Event Name</th>
+                                                <th scope="col">Competition</th>
                                                 <th scope="col">Description</th>
                                                 <th scope="col">Venue</th>
                                                 <th scope="col">Date</th>
@@ -110,9 +119,10 @@ function ViewEvents() {
                                                     <tr key={el._id}>
                                                         <td>{index + 1}</td>
                                                         <td>{el.title}</td>
+                                                        <td>{el.competitionId?.title || "General Event"}</td>
                                                         <td>{el.description}</td>
                                                         <td>{el.venue}</td>
-                                                        <td>{el.eventDate}</td>
+                                                        <td>{el.eventDate ? new Date(el.eventDate).toLocaleDateString() : ""}</td>
                                                         <td>{el.startTime}</td>
                                                         <td>{el.endTime}</td>
 

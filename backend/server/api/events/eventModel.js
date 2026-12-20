@@ -1,9 +1,11 @@
 const mongoose = require('mongoose');
+const objectId = mongoose.Schema.Types.ObjectId;
 const eventSchema = mongoose.Schema({
    
 title: {type:String,default:""},
 description: {type:String,default:""},
 eventType:{type:String,default:""},
+competitionId: {type: objectId, ref: "competition", default: null},
 venue: {type:String,default:""},
 eventDate: {type:Date,default:Date.now()},
 startTime: {type:String,default:Date.now()},

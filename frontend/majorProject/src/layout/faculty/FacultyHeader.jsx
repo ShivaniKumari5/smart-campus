@@ -1,29 +1,98 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { clearData } from "../../services/AuthServices";
+import { clearData, getIsLogin } from "../../services/AuthServices";
 import { toast } from "react-toastify";
 
-
 function FacultyHeader() {
+  const nav = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const isLogin = getIsLogin();
 
-  let nav = useNavigate()
   const logout = () => {
-
     clearData();
+    setMenuOpen(false);
+    setOpenDropdown(null);
     toast.success("Logout Successfully");
-    nav("/login")
-  }
-  // let isLogin = getIsLogin();
+    nav("/login");
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  };
+
+  const toggleDropdown = (key, e) => {
+    if (window.innerWidth <= 767) {
+      e.preventDefault();
+      setOpenDropdown((prev) => (prev === key ? null : key));
+    } else {
+      closeMenu();
+    }
+  };
+
+  const authBtnStyle = {
+    backgroundColor: "#fff",
+    color: "#7a6ad8",
+    border: "none",
+    borderRadius: "20px",
+    padding: "0 18px",
+    height: "36px",
+    lineHeight: "36px",
+    fontWeight: 600,
+    fontSize: "14px",
+    cursor: "pointer",
+    display: "inline-block",
+    textDecoration: "none",
+    marginTop: "2px",
+  };
+
+  const navGroups = [
+    {
+      key: "competition",
+      label: "Competition",
+      to: "/faculty/viewCompetition",
+      items: [{ label: "View Competition", to: "/faculty/viewCompetition" }],
+    },
+    {
+      key: "complaint",
+      label: "Complaint",
+      to: "/faculty/addComplaint",
+      items: [{ label: "Add Complaint", to: "/faculty/addComplaint" }],
+    },
+    {
+      key: "event",
+      label: "Event",
+      to: "/faculty/viewevent",
+      items: [
+        { label: "Add Event", to: "/faculty/addEvent" },
+        { label: "View Event", to: "/faculty/viewevent" },
+      ],
+    },
+    {
+      key: "resources",
+      label: "Resources",
+      to: "/faculty/resourceAllocation",
+      items: [
+        { label: "Manage Resources", to: "/faculty/manageResource" },
+        { label: "Assign & Track", to: "/faculty/resourceAllocation" },
+      ],
+    },
+    {
+      key: "notice",
+      label: "Notice",
+      to: "/faculty/addNotice",
+      items: [{ label: "Add Notice", to: "/faculty/addNotice" }],
+    },
+  ];
+
   return (
     <>
-
-
       <style>{`
-/* Dropdown Parent */
 .main-nav .nav li.dropdown {
   position: relative;
 }
 
-/* Dropdown Menu */
 .main-nav .nav li.dropdown .dropdown-menu {
   display: none;
   position: absolute;
@@ -41,12 +110,12 @@ function FacultyHeader() {
   z-index: 9999;
 }
 
-/* Show Dropdown on Hover */
-.main-nav .nav li.dropdown:hover .dropdown-menu {
-  display: block;
+@media (min-width: 768px) {
+  .main-nav .nav li.dropdown:hover .dropdown-menu {
+    display: block;
+  }
 }
 
-/* Dropdown List Items */
 .main-nav .nav li.dropdown .dropdown-menu li {
   display: block;
   width: 100%;
@@ -55,7 +124,6 @@ function FacultyHeader() {
   padding: 0;
 }
 
-/* Dropdown Links */
 .main-nav .nav li.dropdown .dropdown-menu li a {
   display: block;
   width: 100%;
@@ -67,134 +135,182 @@ function FacultyHeader() {
   white-space: nowrap;
 }
 
-/* Hover Effect */
 .main-nav .nav li.dropdown .dropdown-menu li a:hover {
   background-color: #f1efff;
   color: #7266d5;
 }
 
+.main-nav .nav li.auth-nav-item {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.mobile-chevron {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .header-area .main-nav .nav.mobile-nav-open {
+    display: block !important;
+    background: #fff !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15) !important;
+    padding: 6px 0 12px 0 !important;
+    overflow: hidden;
+  }
+  .header-area .main-nav .nav.mobile-nav-open > li {
+    height: auto !important;
+    line-height: normal !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-top: none !important;
+    border-bottom: 1px solid #f0eefc;
+    text-align: left !important;
+    background: #fff !important;
+  }
+  .header-area .main-nav .nav.mobile-nav-open > li:last-child {
+    border-bottom: none;
+  }
+  .header-area .main-nav .nav.mobile-nav-open > li > a {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+    color: #2b2b2b !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    border-radius: 0 !important;
+    text-align: left !important;
+  }
+  .mobile-chevron {
+    display: inline-block;
+    font-size: 12px;
+    color: #7a6ad8;
+  }
+  .header-area .main-nav .nav.mobile-nav-open li.dropdown .dropdown-menu {
+    position: static !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background-color: #f7f6fe !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  .header-area .main-nav .nav.mobile-nav-open li.dropdown.mobile-open .dropdown-menu {
+    display: block !important;
+  }
+  .header-area .main-nav .nav.mobile-nav-open li.dropdown .dropdown-menu li {
+    background: transparent !important;
+    height: auto !important;
+    line-height: normal !important;
+    border: none !important;
+  }
+  .header-area .main-nav .nav.mobile-nav-open li.dropdown .dropdown-menu li a {
+    padding: 9px 20px 9px 34px !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #4a4a4a !important;
+    line-height: 1.4 !important;
+    height: auto !important;
+    text-align: left !important;
+    border-radius: 0 !important;
+  }
+  .header-area .main-nav .nav.mobile-nav-open li.auth-nav-item {
+    padding: 12px 20px 4px 20px !important;
+    display: block !important;
+  }
+  .header-area .main-nav .nav.mobile-nav-open li.auth-nav-item button,
+  .header-area .main-nav .nav.mobile-nav-open li.auth-nav-item a {
+    width: 100% !important;
+    text-align: center !important;
+    background-color: #7a6ad8 !important;
+    color: #fff !important;
+    height: 42px !important;
+    line-height: 42px !important;
+    border-radius: 25px !important;
+    padding: 0 20px !important;
+  }
+}
 `}</style>
 
-      {/* ***** Header Area Start ***** */}
       <header className="header-area header-sticky background-header">
         <div className="container">
           <div className="row">
             <div className="col-12">
               <nav className="main-nav">
-                {/* ***** Logo Start ***** */}
-                <Link to="index.html" className="logo">
+                <Link to="/faculty" className="logo" onClick={closeMenu}>
                   <h1>EduSphere</h1>
                 </Link>
-                {/* ***** Logo End ***** */}
-                {/* ***** Serach Start ***** */}
 
-                {/* ***** Serach Start ***** */}
-                {/* ***** Menu Start ***** */}
-
-                <ul className="nav">
-                  {/* Complaint Dropdown */}
-                  <li className="scroll-to-section dropdown">
-                    <Link to="/complaints">Competition</Link>
-
-                    <ul className="dropdown-menu">
-
-                      <li>
-                        <Link to="/faculty/viewCompetition">View Competition</Link>
-                      </li>
-
-                    </ul>
-                  </li>
-                  <li className="scroll-to-section dropdown">
-                    <Link to="/complaints">Complaint</Link>
-
-                    <ul className="dropdown-menu">
-
-                      <li>
-                        <Link to="/faculty/addComplaint">Add Complaint</Link>
-                      </li>
-
-                    </ul>
+                <ul className={menuOpen ? "nav mobile-nav-open" : "nav"}>
+                  <li className="scroll-to-section">
+                    <Link to="/faculty" onClick={closeMenu}>
+                      Dashboard
+                    </Link>
                   </li>
 
-                  <li className="scroll-to-section dropdown">
-                    <Link to="/event">Event</Link>
+                  {navGroups.map((group) => (
+                    <li
+                      key={group.key}
+                      className={`scroll-to-section dropdown ${
+                        openDropdown === group.key ? "mobile-open" : ""
+                      }`}
+                    >
+                      <Link
+                        to={group.to}
+                        onClick={(e) => toggleDropdown(group.key, e)}
+                      >
+                        <span>{group.label}</span>
+                        <span className="mobile-chevron">
+                          {openDropdown === group.key ? "▲" : "▼"}
+                        </span>
+                      </Link>
+                      <ul className="dropdown-menu">
+                        {group.items.map((item) => (
+                          <li key={item.to}>
+                            <Link to={item.to} onClick={closeMenu}>
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
 
-                    <ul className="dropdown-menu">
-                      <li>
-                        <Link to="/faculty/viewevent">View Event</Link>
-                      </li>
-
-                    </ul>
+                  <li className="auth-nav-item">
+                    {isLogin ? (
+                      <button type="button" onClick={logout} style={authBtnStyle}>
+                        Logout
+                      </button>
+                    ) : (
+                      <Link to="/login" style={authBtnStyle} onClick={closeMenu}>
+                        Login
+                      </Link>
+                    )}
                   </li>
-
-
-                  {/* Event Dropdown */}
-                  {/* <li className="scroll-to-section dropdown">
-    <Link to="/events">Event</Link>
-
-    <ul className="dropdown-menu">
-      <li>
-        <Link to="/admin/addEvent">Add Event</Link>
-      </li>
-      <li>
-        <Link to="/admin/manageEvent">Manage Event</Link>
-      </li>
-      <li>
-        <Link  to="/admin/manageEvent">Update Event</Link>
-      </li>
-    </ul>
-  </li> */}
-
-                  {/* Notice Dropdown */}
-                  <li className="scroll-to-section dropdown">
-                    <Link to="/notices">Notice</Link>
-
-                    <ul className="dropdown-menu">
-                      <li>
-                        <Link to="/faculty/addNotice">Add Notice</Link>
-                      </li>
-
-                    </ul>
-                  </li>
-
-
-
-
-
-
-                  {/* user Dropdown */}
-                  {/* <li className="scroll-to-section dropdown">
-                    <Link to="/resources">User</Link>
-
-                    <ul className="dropdown-menu">
-
-                      <li>
-                        <Link to="/admin/manageUser">Manage Resources</Link>
-                      </li>
-
-                    </ul>
-
-
-
-
-                  </li> */}
-                  <li><button onClick={logout} className="main-button ">Logout</button></li>
-
                 </ul>
 
-
-                <Link className="menu-trigger">
+                <button
+                  type="button"
+                  className={menuOpen ? "menu-trigger active" : "menu-trigger"}
+                  onClick={() => setMenuOpen(!menuOpen)}
+                  aria-label="Toggle navigation"
+                  style={{ background: "transparent", border: "none" }}
+                >
                   <span>Menu</span>
-                </Link>
-                {/* ***** Menu End ***** */}
+                </button>
               </nav>
             </div>
           </div>
         </div>
       </header>
     </>
-
-
-  )
+  );
 }
+
 export default FacultyHeader;

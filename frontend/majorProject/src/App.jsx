@@ -31,6 +31,10 @@ import ManageCompetition from "./component/admin/competition/ManageCompetition";
 import ViewEvents from "./component/faculty/events/ViewEvents";
 import ViewCompetition from "./component/faculty/competition/ViewCompetition";
 import AddComplaint from "./component/faculty/complaint/AddComplaint";
+import FacultyAddEvent from "./component/faculty/events/AddEvent";
+import ManageFacultyResources from "./component/faculty/resource/ManageFacultyResources";
+import ResourceAllocation from "./component/faculty/resource/ResourceAllocation";
+import Certificate from "./component/user/Certificate";
 
 function App() {
   return (
@@ -46,6 +50,7 @@ function App() {
             <Route path="/contact" element={<Contact />}></Route>
             <Route path="/login" element={<Login />}></Route>
             <Route path="/register" element={<Register />}></Route>
+            <Route path="/certificate" element={<Certificate />}></Route>
 
           </Route>
 
@@ -72,8 +77,11 @@ function App() {
 
           <Route path="/faculty" element={<FacultyLayout />}>
             <Route index element={<FacultyDashboard />}></Route>
+            <Route path="/faculty/addEvent" element={<FacultyAddEvent />}></Route>
             <Route path="/faculty/viewevent" element={<ViewEvents />}></Route>
             <Route path="/faculty/viewCompetition" element={<ViewCompetition />}></Route>
+            <Route path="/faculty/manageResource" element={<ManageFacultyResources />}></Route>
+            <Route path="/faculty/resourceAllocation" element={<ResourceAllocation />}></Route>
             <Route path="/faculty/addComplaint" element={<AddComplaint />}></Route>
             <Route path="/faculty/addNotice" element={<AddNotice />}></Route>
 

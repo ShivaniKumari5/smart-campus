@@ -109,25 +109,37 @@ function AddComplaint() {
                                             <fieldset>
                                                 <select
                                                     name="category"
+                                                    className="form-select"
                                                     value={category}
                                                     required
                                                     onChange={(e) =>
                                                         setCategory(e.target.value)
                                                     }
+                                                    style={{
+                                                        width: "100%",
+                                                        height: "50px",
+                                                        borderRadius: "25px",
+                                                        backgroundColor: "rgba(250, 250, 250, 0.1)",
+                                                        border: "none",
+                                                        padding: "0 20px",
+                                                        fontSize: "14px",
+                                                        color: "#fff",
+                                                        marginBottom: "30px",
+                                                    }}
                                                 >
-                                                    <option value="">
+                                                    <option value="" style={{ color: "#333" }}>
                                                         Select Complaint Category
                                                     </option>
-                                                    <option value="facility">
+                                                    <option value="facility" style={{ color: "#333" }}>
                                                         Facility
                                                     </option>
-                                                    <option value="academic">
+                                                    <option value="academic" style={{ color: "#333" }}>
                                                         Academic
                                                     </option>
-                                                    <option value="infrastructure">
+                                                    <option value="infrastructure" style={{ color: "#333" }}>
                                                         Infrastructure
                                                     </option>
-                                                    <option value="other">
+                                                    <option value="other" style={{ color: "#333" }}>
                                                         Other
                                                     </option>
                                                 </select>

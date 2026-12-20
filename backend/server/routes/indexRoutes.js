@@ -55,6 +55,7 @@ router.post('/addresources',resource.addResource);
 router.get('/readAllRes',resource.readAllRes);
 router.post('/readResById',resource.readResById);
 router.post('/updateRes',resource.updateRes);
+router.post('/deleteRes',resource.deleteRes);
 router.post('/',resource.deleteRes);
 
 router.post('/addResBooking',resBooking.addResBooking);
@@ -62,6 +63,8 @@ router.get('/readAllResBooking',resBooking.readAllResourcesBooking);
 router.post('/readResBookingById',resBooking.readResBookingById);
 router.post('/updateResBooking',resBooking.updateResBooking);
 router.post('/deleteResBooking',resBooking.deleteResBooking);
+router.post('/assignResource',resBooking.assignResourceToEvent);
+router.post('/markResourceReturn',resBooking.markResourceReturn);
 
 router.post('/addComplaint',complaint.addComplaint);
 router.get('/readAllComplaint',complaint.readAllComplaints);

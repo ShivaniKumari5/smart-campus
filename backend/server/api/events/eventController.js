@@ -12,14 +12,15 @@ const KEY = process.env.JWT_KEY
 // create
 const addEvent = async(req,res)=>{
     try{
-        const {title,description,venue,eventDate,startTime,endTime} = req.body;
+        const {title,description,venue,eventDate,startTime,endTime,competitionId} = req.body;
         const schema=Joi.object({
-            title:Joi.string().min(3).max(20).required(),
+            title:Joi.string().min(3).max(100).required(),
             description:Joi.string().required(),
             venue:Joi.string().required(),
             eventDate:Joi.date().required(),
             startTime:Joi.string().pattern(/^([01]\d|2[0-3]):[0-5]\d$/).required(),
             endTime:Joi.string().pattern(/^([01]\d|2[0-3]):[0-5]\d$/).required(),
+            competitionId:Joi.string().hex().length(24).allow("", null).optional(),
         })
         const {error,value}=schema.validate(req.body);
         if(error){
@@ -27,7 +28,7 @@ const addEvent = async(req,res)=>{
             return res.status(400).json({
                 status: 400,
                 success: false,
-                message: error.details
+                message: error.details[0]?.message || error.message
             })
         }
         const eventObj= new eventModel();
@@ -37,6 +38,7 @@ const addEvent = async(req,res)=>{
         eventObj.eventDate= req.body.eventDate;
         eventObj.startTime= req.body.startTime;
         eventObj.endTime= req.body.endTime;
+        eventObj.competitionId= req.body.competitionId || null;
 
         await eventObj.save();
 
@@ -60,7 +62,7 @@ const addEvent = async(req,res)=>{
 // read All
 const fecthAllEvent = async(req,res)=>{
     try{
-        const allEvents = await eventModel.find({isDeleted: false});
+        const allEvents = await eventModel.find({isDeleted: false}).populate("competitionId", "title");
         return res.status(200).json({
             status:200,
             success:true,
@@ -169,6 +171,9 @@ const updateEvent = async(req,res)=>{
             }
             if (req.body.endTime) {
                 eventObj.endTime = req.body.endTime;
+            }
+            if (req.body.competitionId !== undefined) {
+                eventObj.competitionId = req.body.competitionId || null;
             }
              if (req.body.status) {
                 eventObj.status = req.body.status;

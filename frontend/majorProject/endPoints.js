@@ -47,6 +47,8 @@ export const READALLBOOKINGRES ="/readAllResBooking";
 export const READBOOKINGRESBYID ="/readResBookingById";
 export const UPDATEBOOKINGRES ="/updateResBooking";
 export const DELETEBOOKINGRES ="/deleteResBooking";
+export const ASSIGNRESOURCE ="/assignResource";
+export const MARKRESOURCERETURN ="/markResourceReturn";
 
 export const ADDCOMPETITION ="/addComp";
 export const READALLCOMPETITION ="/readAllComp";
@@ -57,3 +59,22 @@ export const ADDCOMPREGISTRATION ="/addReg";
 export const READALLCOMPREGISTRATION="/readAllReg";
 export const UPDATEREGISTRATION="/updateReg";
 export const DELETEREGISTRATION="/deleteReg";
+
+
+
+
+
+export const READCOMPBYID ="/readCompById";
+export const READCOMPBYFACULTY ="/readCompByFaculty";
+export const READREGBYID ="/readRegById";
+export const READREGBYCOMP ="/readRegByComp";
+export const READREGBYUSER ="/readRegByUser";
+export const CHANGEREGSTATUS ="/changeRegStatus";
+export const DECLARERESULT ="/declareResult";
+
+export const CHANGEBOOKINGSTATUS ="/changeBookingStatus";
+export const READBOOKINGBYUSER ="/readBookingByUser";
+
+export const READUSERBYID ="/readUserById";
+export const READCOMPLAINTBYUSER ="/readComplaintByUser";
+export const READCOMPLAINTBYFACULTY ="/readComplaintByFaculty";

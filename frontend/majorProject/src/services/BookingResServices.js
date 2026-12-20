@@ -1,5 +1,5 @@
 import axios from "axios";
-import { ADDBOOKINGRES, BASEURL, DELETEBOOKINGRES, READALLBOOKINGRES, UPDATEBOOKINGRES } from "../../endPoints";
+import { ADDBOOKINGRES, ASSIGNRESOURCE, BASEURL, DELETEBOOKINGRES, MARKRESOURCERETURN, READALLBOOKINGRES, UPDATEBOOKINGRES } from "../../endPoints";
 
 export function addBookingRes(data){
     return axios.post(BASEURL+ADDBOOKINGRES,data);
@@ -12,4 +12,10 @@ export function updateBookingRes(data){
 }
 export function deleteBookingRes(_id){
     return axios.post(BASEURL+DELETEBOOKINGRES,{_id:_id});
+}
+export function assignResourceToEvent(data){
+    return axios.post(BASEURL+ASSIGNRESOURCE,data);
+}
+export function markResourceReturn(data){
+    return axios.post(BASEURL+MARKRESOURCERETURN,data);
 }
