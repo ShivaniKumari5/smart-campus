@@ -20,9 +20,13 @@ const uploadFileFun =  async (buffer,filename)=>{
             (error, result) => {
 
                 if (error) {
-                    console.log(error);
+                    console.log("CLOUDINARY UPLOAD ERROR:", error);
+        console.log("ERROR MESSAGE:", error.message);
+        console.log("ERROR HTTP CODE:", error.http_code);
+        reject(error);
+                    // console.log(error);
                     
-                    reject(error);
+                    // reject(error);
                 } else {
                     console.log(result);
                     
