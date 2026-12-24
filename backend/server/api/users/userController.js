@@ -347,14 +347,15 @@ const registerUser = async (req, res) => {
         }
 
     } catch (error) {
-        console.log(error);
+console.error("REGISTER ERROR:", error);
+    console.error("ERROR MESSAGE:", error.message);
+    console.error("ERROR STACK:", error.stack);
 
-        res.status(500).json({
-            status: 500,
-            success: false,
-            message: error.details
-        })
-
+    return res.status(500).json({
+        status: 500,
+        success: false,
+        message: error.message || "Registration failed"
+    });
     }
 }
 // login
