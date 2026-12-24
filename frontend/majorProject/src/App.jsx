@@ -47,7 +47,7 @@ import EventDetail from "./component/user/EventDetail";
 import Profile from "./component/user/Profile";
 import Complaint from "./component/user/Complaint";
 import Notices from "./component/user/Notices";
-// >>>>>>> eccdcd52ed481c11af1b017722fbf0a2b4d1ca81
+
 
 function App() {
   return (
@@ -59,7 +59,7 @@ function App() {
             <Route path="/event" element={<Events />}></Route>
             <Route path="/login" element={<Login />}></Route>
             <Route path="/register" element={<Register />}></Route>
-            {/* <Route path="/certificate" element={<Certificate />}></Route> */}
+            {/*<Route path="/certificate" element={<Certificate />}></Route> */}
 
             <Route path="/services" element={<Services />}></Route>
             <Route path="/event/:_id" element={<EventDetail />}></Route>
