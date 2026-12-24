@@ -291,7 +291,10 @@ const registerUser = async (req, res) => {
             phone: Joi.number().required(),
             address: Joi.string().required(),
         })
-        const { error, value } = schema.validate(req.body);
+        // const { error, value } = schema.validate(req.body);
+        const { error, value } = schema.validate(req.body, {
+    allowUnknown: true
+});
         if (error) {
             return res.status(400).json({
                 status: 400,
