@@ -15,7 +15,7 @@ const uploadFileFun =  async (buffer,filename)=>{
             {
                 public_id: filename,
                 resource_type: "auto",
-                upload_preset: "smart-campus-upload"
+
             },
 
             (error, result) => {
