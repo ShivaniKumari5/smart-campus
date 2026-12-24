@@ -57,8 +57,17 @@ function RequestResource() {
                 toast.error(res.data.message);
             }
         } catch (err) {
-            toast.error(err.response?.data?.message || "Something went wrong");
-        } finally {
+    console.log("FULL ERROR:", err);
+    console.log("ERROR MESSAGE:", err.message);
+    console.log("ERROR RESPONSE:", err.response);
+    console.log("ERROR REQUEST:", err.request);
+
+    toast.error(
+        err.response?.data?.message ||
+        err.message ||
+        "Something went wrong"
+    );
+} finally {
             setIsSubmitting(false);
         }
     }
