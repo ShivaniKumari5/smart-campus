@@ -14,7 +14,7 @@ const uploadFileFun =  async (buffer,filename)=>{
         cloudinary.uploader.upload_stream(
             {
                 public_id: filename,
-                resource_type: "auto",
+                resource_type: "image",
 
             },
 
