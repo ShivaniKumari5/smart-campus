@@ -61,7 +61,7 @@ function App() {
             <Route path="/register" element={<Register />}></Route>
             {/* <Route path="/certificate" element={<Certificate />}></Route> */}
 
-            <Route path="/service" element={<Services />}></Route>
+            <Route path="/services" element={<Services />}></Route>
             <Route path="/event/:_id" element={<EventDetail />}></Route>
             <Route path="/profile" element={<Profile />}></Route>
             <Route path="/complaint" element={<Complaint />}></Route>
