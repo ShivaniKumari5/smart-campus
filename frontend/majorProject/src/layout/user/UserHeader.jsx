@@ -351,6 +351,14 @@ function UserHeader() {
                                             Home
                                         </Link>
                                     </li>
+                                    <li className="scroll-to-section">
+                                        <Link
+                                            to="/services"
+                                            onClick={closeMenu}
+                                        >
+                                            Services
+                                        </Link>
+                                    </li>
 
 
                                     <li className="scroll-to-section">
