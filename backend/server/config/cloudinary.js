@@ -18,23 +18,37 @@ const uploadFileFun =  async (buffer,filename)=>{
 
             },
 
-            (error, result) => {
+        //     (error, result) => {
 
-                if (error) {
-                    console.log("CLOUDINARY UPLOAD ERROR:", error);
-        console.log("ERROR MESSAGE:", error.message);
-        console.log("ERROR HTTP CODE:", error.http_code);
-        reject(error);
-                    // console.log(error);
+        //         if (error) {
+        //             console.log("CLOUDINARY UPLOAD ERROR:", error);
+        // console.log("ERROR MESSAGE:", error.message);
+        // console.log("ERROR HTTP CODE:", error.http_code);
+        // reject(error);
+        //             // console.log(error);
                     
-                    // reject(error);
-                } else {
-                    console.log(result);
+        //             // reject(error);
+        //         } else {
+        //             console.log(result);
                     
-                    resolve(result.secure_url);
-                }
+        //             resolve(result.secure_url);
+        //         }
 
-            }
+        //     }
+        (error, result) => {
+  if (error) {
+    console.log("ERROR NAME:", error.name);
+    console.log("ERROR MESSAGE:", error.message);
+    console.log("HTTP CODE:", error.http_code);
+    console.log("ERROR RESPONSE:", error.response);
+    console.log("ERROR BODY:", error.response?.body);
+    console.log("ERROR DETAILS:", error.error);
+    return reject(error);
+  }
+
+  console.log("UPLOAD SUCCESS:", result.secure_url);
+  resolve(result.secure_url);
+}
 
         ).end(buffer);
 
