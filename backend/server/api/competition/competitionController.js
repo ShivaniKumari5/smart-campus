@@ -7,12 +7,13 @@ const addCompetition = async (req, res) => {
         const { eventId, title, description, venue, competitionDate, registrationLastDate, createdBy } = req.body;
         const schema = Joi.object({
             eventId: Joi.string().hex().length(24).required(),
-            title: Joi.string().min(5).max(10).required(),
-            description: Joi.string().min(10).max(25).required(),
+            title: Joi.string().min(3).max(50).required(),
+            description: Joi.string().min(5).max(200).required(),
             venue: Joi.string().required(),
             competitionDate: Joi.date().required(),
             registrationLastDate: Joi.date().required(),
             createdBy: Joi.string().required(),
+            facultyId: Joi.string().hex().length(24).allow(""),
         })
         const { error, value } = schema.validate(req.body);
         if (error) {
@@ -31,6 +32,9 @@ const addCompetition = async (req, res) => {
         compObj.competitionDate = req.body.competitionDate;
         compObj.registrationLastDate = req.body.registrationLastDate;
         compObj.createdBy = req.body.createdBy;
+        if (req.body.facultyId) {
+            compObj.facultyId = req.body.facultyId;
+        }
 
         await compObj.save();
         return res.status(200).json({
@@ -54,7 +58,8 @@ const addCompetition = async (req, res) => {
 const readAllCompetition = async (req, res) => {
     try {
         const compObj = await competitionModel.find({ isDeleted: false })
-         .populate("eventId","title");
+         .populate("eventId","title")
+         .populate("facultyId","name");
         return res.status(200).json({
             status: 200,
             success: true,
@@ -142,6 +147,9 @@ const updateComp = async(req,res)=>{
             if (req.body.createdBy) {
                 compObj.createdBy = req.body.createdBy
             }
+            if (req.body.facultyId) {
+                compObj.facultyId = req.body.facultyId
+            }
     }
     await compObj.save();
     return res.status(200).json({
@@ -197,4 +205,32 @@ const deleteComp = async(req,res)=>{
         })
     }
 }
-module.exports ={addCompetition,readAllCompetition,readCompById,updateComp,deleteComp}
+//read competitions of one teacher (body: facultyId)
+const readCompByFaculty = async (req, res) => {
+    try {
+        const { facultyId } = req.body;
+        if (!facultyId) {
+            return res.status(400).json({
+                status: 400,
+                success: false,
+                message: "facultyId is mandatory"
+            })
+        }
+        const compObj = await competitionModel.find({ facultyId: facultyId, isDeleted: false })
+            .populate("eventId", "title");
+        return res.status(200).json({
+            status: 200,
+            success: true,
+            data: compObj,
+            message: "Faculty competitions fetched successfully"
+        })
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            status: 500,
+            success: false,
+            message: error.message
+        })
+    }
+}
+module.exports ={addCompetition,readAllCompetition,readCompById,updateComp,deleteComp,readCompByFaculty}

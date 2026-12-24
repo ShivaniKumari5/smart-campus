@@ -1,144 +1,65 @@
 import { useState } from "react"
-import { register } from "../../services/userServices";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { register } from "../../services/UserServices";
 
 function Register() {
-    const nav = useNavigate();
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("")
-    const [image, setImage] = useState("");
+  const nav = useNavigate();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [image, setImage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleChange = async (e) => {
-        e.preventDefault();
-
-        let formData = new FormData();
-        formData.append('name', name);
-        formData.append('email', email);
-        formData.append('password', password);
-        formData.append('profileImage', image);
-
-        register(formData).then((result) => {
-            console.log(result.data);
-            if (result.data.success) {
-                toast.success(result.data.message);
-                nav("/login");
-            }
-            else {
-                toast.error(result.data.message);
-            }
-        }).catch((error) => {
-            console.log(error);
-        })
+  const handleChange = async (e) => {
+    e.preventDefault();
+    if (password.length < 8) {
+      toast.error("Password must be at least 8 characters");
+      return;
     }
+    let formData = new FormData();
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("password", password);
+    formData.append("phone", phone);
+    formData.append("address", address);
+    formData.append("profileImage", image);
 
-    return (
-        <>
-            {/* ADD THIS PAGE HEADING BLOCK */}
-            <div className="page-heading">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-lg-12">
-                            <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {/* END OF PAGE HEADING */}
+    setIsSubmitting(true);
+    register(formData).then((result) => {
+      if (result.data.success) {
+        toast.success(result.data.message);
+        nav("/login");
+      } else {
+        toast.error(result.data.message);
+      }
+    }).catch((err) => {
+      toast.error(err.response?.data?.message || "Registration failed");
+    }).finally(() => {
+      setIsSubmitting(false);
+    })
+  }
 
-            <div className="contact-us section" id="contact">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Register</h2>
-                            </div>
-                        </div>
-
-                        <div className="col-lg-12">
-                            <div className="contact-us-content">
-                                <form id="contact-form" action="" method="post" onSubmit={handleChange}>
-                                    <div className="row">
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <input
-                                                    type="text"
-                                                    name="name"
-                                                    id="name"
-
-                                                    placeholder="Your Name..."
-                                                    required=""
-                                                    onChange={(e) => setName(e.target.value)}
-                                                />
-                                            </fieldset>
-                                        </div>
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <input
-                                                    type="text"
-                                                    name="email"
-                                                    id="email"
-                                                    pattern="[^ @]*@[^ @]*"
-                                                    placeholder="Your E-mail..."
-                                                    required=""
-                                                    onChange={(e) => setEmail(e.target.value)}
-                                                />
-                                            </fieldset>
-                                        </div>
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <input
-                                                    type="password"
-                                                    name="password"
-                                                    id="password"
-                                                    placeholder="Your Password..."
-                                                    // autoComplete="on"
-                                                    required=""
-                                                    onChange={(eve) => setPassword(eve.target.value)}
-                                                />
-                                            </fieldset>
-                                        </div>
-
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <input
-                                                    type="file"
-                                                    name="profileImage"
-                                                    placeholder="Profile"
-                                                    required=""
-                                                    onChange={(e) => setImage(e.target.files[0])}
-                                                />
-
-                                            </fieldset>
-                                        </div>
-
-                                        <div className="col-lg-12">
-                                            <fieldset>
-                                                <button
-                                                    type="submit"
-                                                    id="form-submit"
-                                                    className="orange-button"
-                                                >
-                                                    Register
-                                                </button>
-                                            </fieldset>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-        </>
-    )
-
+  return (
+    <div className="auth-page">
+      <div className="auth-card">
+        <h2>Register</h2>
+        <form onSubmit={handleChange}>
+          <input type="text" value={name} placeholder="Full name" required onChange={(e) => setName(e.target.value)} />
+          <input type="email" value={email} placeholder="Email" required onChange={(e) => setEmail(e.target.value)} />
+          <input type="password" value={password} placeholder="Password (minimum 8 characters)" minLength={8} required onChange={(e) => setPassword(e.target.value)} />
+          <input type="number" value={phone} placeholder="Phone number" required onChange={(e) => setPhone(e.target.value)} />
+          <input type="text" value={address} placeholder="Address" required onChange={(e) => setAddress(e.target.value)} />
+          <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} />
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Submitting..." : "Register"}
+          </button>
+        </form>
+        <p className="small-link">Already registered? <Link to="/login">Login</Link></p>
+      </div>
+    </div>
+  )
 }
-export default Register
+export default Register;

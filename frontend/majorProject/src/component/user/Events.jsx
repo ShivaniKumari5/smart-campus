@@ -1,32 +1,31 @@
-import { useEffect, useState } from "react";
+
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
 import { readAllEvent } from "../../services/EventServices";
+import { readAllCompetition } from "../../services/CompetitionServices";
+
+// Get event ID whether populated object or plain ID
+const getEventId = (c) => c.eventId?._id || c.eventId;
+
+const images = ["event-01.jpg", "event-02.jpg", "event-03.jpg"];
 
 function Events() {
     const [events, setEvents] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    const eventImages = [
-        "/assets/images/event-01.jpg",
-        "/assets/images/event-02.jpg",
-        "/assets/images/event-03.jpg",
-    ];
+    const [comps, setComps] = useState([]);
 
     useEffect(() => {
-        fetchEvents();
+        fetchData();
     }, []);
 
-    const fetchEvents = async () => {
-        setLoading(true);
+    const fetchData = async () => {
         try {
-            const res = await readAllEvent();
-            setEvents(res.data?.data || []);
-        } catch (err) {
-            console.error("Error fetching events:", err);
-            toast.error("Unable to load events");
-        } finally {
-            setLoading(false);
+            const ev = await readAllEvent();
+            setEvents(ev.data.data);
+
+            const c = await readAllCompetition();
+            setComps(c.data.data);
+        } catch (error) {
+            console.log(error);
         }
     };
 
@@ -38,89 +37,71 @@ function Events() {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Campus Events</h2>
-                                <p>Explore upcoming events and competitions</p>
+                                <h2>Our Services</h2>
+                                <p>Explore what we offer</p>
+
+                                <h2>Events</h2>
+                                <p>Click an event to see its competitions</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="section events" id="events">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-lg-12 text-center">
-                            <div className="section-heading">
-                                <h6>Schedule</h6>
-                                <h2>Upcoming Events</h2>
+            {/* EVENT LIST */}
+            <div className="container event-list">
+                <div className="row">
+                    {events.map((ev, index) => (
+                        <div
+                            className="col-lg-4 col-md-6 mb-4"
+                            key={ev._id}
+                        >
+                            <div className="event-card">
+                                <img
+                                    src={
+                                        "/assets/images/" +
+                                        images[index % images.length]
+                                    }
+                                    alt={ev.title}
+                                />
+
+                                <div className="event-card-body">
+                                    <h4>{ev.title}</h4>
+
+                                    <p className="event-meta">
+                                        📅{" "}
+                                        {ev.eventDate
+                                            ? ev.eventDate.slice(0, 10)
+                                            : ""}
+                                        &nbsp; 📍 {ev.venue}
+                                    </p>
+
+                                    <p>{ev.description}</p>
+
+                                    <p className="event-meta">
+                                        {comps.filter(
+                                            (c) =>
+                                                getEventId(c) === ev._id
+                                        ).length}{" "}
+                                        competitions
+                                    </p>
+
+                                    <Link
+                                        to={`/event/${ev._id}`}
+                                        className="orange-button"
+                                    >
+                                        View Competitions
+                                    </Link>
+                                </div>
                             </div>
                         </div>
+                    ))}
 
-                        {loading ? (
-                            <div className="col-12 text-center py-5">
-                                <h5>Loading events...</h5>
-                            </div>
-                        ) : events.length > 0 ? (
-                            events.map((el, index) => (
-                                <div className="col-lg-12 col-md-6" key={el._id}>
-                                    <div className="item">
-                                        <div className="row">
-                                            <div className="col-lg-3">
-                                                <div className="image">
-                                                    <img
-                                                        src={eventImages[index % eventImages.length]}
-                                                        alt={el.title}
-                                                    />
-                                                </div>
-                                            </div>
-                                            <div className="col-lg-9">
-                                                <ul>
-                                                    <li>
-                                                        <span className="category">
-                                                            {el.competitionId?.title || "Campus Event"}
-                                                        </span>
-                                                        <h4>{el.title}</h4>
-                                                        {el.description && (
-                                                            <p className="text-muted mb-0 mt-1" style={{ fontSize: "13px" }}>
-                                                                {el.description}
-                                                            </p>
-                                                        )}
-                                                    </li>
-                                                    <li>
-                                                        <span>Date:</span>
-                                                        <h6>
-                                                            {el.eventDate
-                                                                ? new Date(el.eventDate).toLocaleDateString()
-                                                                : "TBA"}
-                                                        </h6>
-                                                    </li>
-                                                    <li>
-                                                        <span>Time:</span>
-                                                        <h6>
-                                                            {el.startTime && el.endTime
-                                                                ? `${el.startTime} - ${el.endTime}`
-                                                                : "TBA"}
-                                                        </h6>
-                                                    </li>
-                                                    <li>
-                                                        <span>Venue:</span>
-                                                        <h6>{el.venue || "TBA"}</h6>
-                                                    </li>
-                                                </ul>
-                                                <Link to="/register" title="Register to participate">
-                                                    <i className="fa fa-angle-right" />
-                                                </Link>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))
-                        ) : (
-                            <div className="col-12 text-center py-5">
-                                <h5>No upcoming events found.</h5>
-                            </div>
-                        )}
-                    </div>
+                    {events.length === 0 && (
+                        <p className="text-center">
+                            No event added yet.
+                        </p>
+                    )}
                 </div>
             </div>
         </>

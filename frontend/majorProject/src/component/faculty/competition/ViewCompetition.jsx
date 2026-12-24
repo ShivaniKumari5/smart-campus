@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { toast } from "react-toastify";
-import { readAllCompetition } from "../../../services/CompetitionServices";
+import { readCompByFaculty } from "../../../services/CompetitionServices";
+import { getUserId } from "../../../services/AuthServices";
 
 function ViewCompetition() {
     const [Data, setData] = useState([]);
@@ -9,64 +9,47 @@ function ViewCompetition() {
         fetchData();
     }, [])
 
+    // only the competitions assigned to this teacher
     const fetchData = async () => {
         try {
-            const compData = await readAllCompetition();
-            console.log("Competition Data:", compData.data.data);
-            setData(compData.data.data);
+            const res = await readCompByFaculty(getUserId());
+            setData(res.data.data);
         } catch (error) {
-            console.log("Error fetching Competition:", error);
+            console.log("Error fetching competitions:", error);
         }
-
     }
-
-
 
     return (
         <>
-            {/* ADD THIS PAGE HEADING BLOCK */}
             <div className="page-heading">
                 <div className="container">
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>My Competitions</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {/* END OF PAGE HEADING */}
+
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Manage Competition</h2>
-                            </div>
-                        </div>
-
                         <div className="col-lg-12">
                             <div className="contact-us-content">
                                 <div className="table-responsive">
                                     <table className="table">
                                         <thead>
                                             <tr>
-                                                <th scope="col">Sr No.</th>
-                                                <th scope="col">Event Id</th>
-                                                <th scope="col">Title</th>
-
-                                                <th scope="col">Description</th>
-                                                <th scope="col">venue </th>
-                                                <th scope="col">Competition Date</th>
-
-
+                                                <th>Sr No.</th>
+                                                <th>Event</th>
+                                                <th>Competition</th>
+                                                <th>Venue</th>
+                                                <th>Date</th>
+                                                <th>Manage</th>
                                             </tr>
                                         </thead>
-
-
                                         <tbody className="text-white">
                                             {Data.length > 0 ? (
                                                 Data.map((el, index) => (
@@ -74,35 +57,27 @@ function ViewCompetition() {
                                                         <td>{index + 1}</td>
                                                         <td>{el.eventId?.title || "N/A"}</td>
                                                         <td>{el.title}</td>
-                                                        <td>{el.description}</td>
                                                         <td>{el.venue}</td>
-                                                        <td>{el.competitionDate}</td>
-
-
-
-
+                                                        <td>{el.competitionDate ? el.competitionDate.slice(0, 10) : ""}</td>
+                                                        <td>
+                                                            <Link to={`/faculty/registrations/${el._id}`} className="btn btn-primary">Students &amp; Result</Link>
+                                                        </td>
                                                     </tr>
                                                 ))
                                             ) : (
                                                 <tr>
-                                                    <td colSpan="8" className="text-center">
-                                                        No competition found.
-                                                    </td>
+                                                    <td colSpan="6" className="text-center">No competition assigned to you.</td>
                                                 </tr>
                                             )}
                                         </tbody>
-
                                     </table>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </>
     )
-
-
 }
 export default ViewCompetition;

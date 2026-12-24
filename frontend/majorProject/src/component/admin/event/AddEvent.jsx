@@ -1,15 +1,18 @@
 import { useState } from "react"
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 import { addEvent } from "../../../services/EventServices";
 
 
 function AddEvent() {
-    const [title, setTitle] = useState();
-    const [description, setDescription] = useState();
-    const [venue, setVenue] = useState();
-    const [eventDate, setEventDate] = useState();
-    const [startTime, setStartTime] = useState();
-    const [endTime, setEndTime] = useState();
+    const navigate = useNavigate();
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [venue, setVenue] = useState("");
+    const [eventDate, setEventDate] = useState("");
+    const [startTime, setStartTime] = useState("");
+    const [endTime, setEndTime] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
 
     const handleChange = async (e) => {
@@ -24,20 +27,20 @@ function AddEvent() {
 
         }
 
-       await addEvent(data).then((res)=>{
-        console.log(data);
-        if(res.data.success){
+        setIsSubmitting(true);
+        try {
+            const res = await addEvent(data);
+            if (res.data.success) {
                 toast.success(res.data.message);
-              }
-              else{
+                navigate("/admin/manageEvent");
+            } else {
                 toast.error(res.data.message);
-              }
-        
-       }).catch((err)=>{
-        console.log(err);
-        
-       })
-
+            }
+        } catch (err) {
+            toast.error(err.response?.data?.message || "Something went wrong");
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -49,8 +52,7 @@ function AddEvent() {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>Add Event</h2>
                             </div>
                         </div>
                     </div>
@@ -61,12 +63,6 @@ function AddEvent() {
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Add Event</h2>
-                            </div>
-                        </div>
 
                         <div className="col-lg-6">
                             <div className="contact-us-content">
@@ -166,8 +162,9 @@ function AddEvent() {
                                                     type="submit"
                                                     id="form-submit"
                                                     className="orange-button"
+                                                    disabled={isSubmitting}
                                                 >
-                                                    Add
+                                                    {isSubmitting ? "Submitting..." : "Add"}
                                                 </button>
                                             </fieldset>
                                         </div>

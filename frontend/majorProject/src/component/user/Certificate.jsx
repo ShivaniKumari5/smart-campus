@@ -82,4 +82,8 @@ function Certificate() {
         </>
     )
 }
+// <<<<<<< HEAD
 export default Certificate;
+// =======
+// export default Certificate;
+// >>>>>>> eccdcd52ed481c11af1b017722fbf0a2b4d1ca81

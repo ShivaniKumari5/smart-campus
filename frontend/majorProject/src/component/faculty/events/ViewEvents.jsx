@@ -43,8 +43,7 @@ function ViewEvents() {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>View Event</h2>
                             </div>
                         </div>
                     </div>
@@ -54,6 +53,7 @@ function ViewEvents() {
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
+
                         <div className="col-lg-12 d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                             <div className="section-heading mb-0">
                                 {/* <h6>Contact Us</h6> */}
@@ -68,6 +68,7 @@ function ViewEvents() {
                                 </Link>
                             </div>
                         </div>
+
 
                         <div className="col-lg-12">
                             <div className="contact-us-content">

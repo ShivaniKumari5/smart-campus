@@ -12,6 +12,8 @@ const competitionSchema = mongoose.Schema({
     competitionDate: { type: Date, default: Date.now() },
     registrationLastDate: { type: Date, default: "" },
     createdBy: { type: String, default: "" },
+    // teacher assigned by admin
+    facultyId: { type: objectId, ref: "users", default: null },
     status: { type: Boolean, default: true },
     createdAt: { type: Date, default: Date.now() },
     updatedAt: { type: Date, default: Date.now() },

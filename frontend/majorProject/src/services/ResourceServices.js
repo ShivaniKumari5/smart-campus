@@ -1,11 +1,11 @@
 import axios from "axios";
-import { ADDRESOURCE, BASEURL, DELETERESOURCE, getToken, READALLRESOURCE, UPDATERESOURCE } from "../../endPoints";
+import { ADDRESOURCE, BASEURL, DELETERESOURCE, getToken, READALLRESOURCE, READRESOURCEBYID, UPDATERESOURCE } from "../../endPoints";
 
 export function addResource(data){
-    return axios.post(BASEURL+ADDRESOURCE,data)
+    return axios.post(BASEURL+ADDRESOURCE,data,getToken())
 }
 export function updateResource(data){
-    return axios.post(BASEURL+UPDATERESOURCE,data)
+    return axios.post(BASEURL+UPDATERESOURCE,data,getToken())
 }
 
 export function readAllResource(){
@@ -13,4 +13,7 @@ export function readAllResource(){
 }
 export function deleteResource(_id){
     return axios.post(BASEURL+DELETERESOURCE,{_id:_id}, getToken())
+}
+export function readResourceById(_id){
+    return axios.post(BASEURL+READRESOURCEBYID,{_id:_id},getToken());
 }

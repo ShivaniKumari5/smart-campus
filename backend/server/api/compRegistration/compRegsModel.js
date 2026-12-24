@@ -10,7 +10,7 @@ const compRegistrationSchema = mongoose.Schema({
     registrationDate:{type: Date, default: ""},
     result:{type: String, default: "pending"},
     position:{type:String,default:""},
-    status: { type: String, default: "registered" },
+    status: { type: String, default: "pending" },
     createdAt: { type: Date, default: Date.now() },
     updatedAt: { type: Date, default: Date.now() },
     isDeleted:{type:Boolean,default:"false"},

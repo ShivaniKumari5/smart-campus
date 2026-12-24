@@ -1,221 +1,104 @@
 import { Link } from "react-router-dom";
 
-function Services(){
-    return(
-        
-        <>
-
-         {/* ADD THIS PAGE HEADING BLOCK */}
-          <div className="page-heading">
-            <div className="container">
-              <div className="row">
-                <div className="col-lg-12">
-                  <div className="header-text">
-                    <h2>Our Services</h2>
-                    <p>Explore what we offer</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* END OF PAGE HEADING */}
-
-
-
-  <div className="services section" id="services">
-    <div className="container">
-      <div className="row">
-        <div className="col-lg-4 col-md-6">
-          <div className="service-item">
-            <div className="icon">
-              <img src="assets/images/service-01.png" alt="online degrees" />
-            </div>
-            <div className="main-content">
-              <h4>Our Resources</h4>
-              <p>
-                Access study materials, lecture notes, assignments and digital learning 
-                resources in one place.
-              </p>
-              <div className="main-button">
-                <Link to="#">Read More</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="col-lg-4 col-md-6">
-          <div className="service-item">
-            <div className="icon">
-              <img src="assets/images/service-02.png" alt="short courses" />
-            </div>
-            <div className="main-content">
-              <h4>Our Notices</h4>
-              <p>
-                 Get the lastest college announcements, examination schedules and important 
-                 updates.
-              </p>
-              <div className="main-button">
-                <Link to="#">Read More</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="col-lg-4 col-md-6">
-          <div className="service-item">
-            <div className="icon">
-              <img src="assets/images/service-03.png" alt="web experts" />
-            </div>
-            <div className="main-content">
-              <h4>Our Events</h4>
-              <p>
-                Explore college events, workshops and competitions and register online.
-              </p>
-              <div className="main-button">
-                <Link to="#">Read More</Link>
-              </div>
-            </div>
+function Services() {
+  return (
+    <>
+      <div className="page-heading">
+        <div className="container">
+          <div className="header-text">
+            <h2>Event Services</h2>
+            <p>Everything our smart campus offers for events</p>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div className="section about-us">
-    <div className="container">
-      <div className="row">
-        <div className="col-lg-6 offset-lg-1">
-          <div className="accordion" id="accordionExample">
-            <div className="accordion-item">
-              <h2 className="accordion-header" id="headingOne">
-                <button
-                  className="accordion-button"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#collapseOne"
-                  aria-expanded="true"
-                  aria-controls="collapseOne"
-                >
-                  Where shall we begin?
-                </button>
-              </h2>
-              <div
-                id="collapseOne"
-                className="accordion-collapse collapse show"
-                aria-labelledby="headingOne"
-                data-bs-parent="#accordionExample"
-              >
-                <div className="accordion-body">
-                  Dolor <strong>almesit amet</strong>, consectetur adipiscing
-                  elit, sed doesn't eiusmod tempor incididunt ut labore
-                  consectetur <code>adipiscing</code> elit, sed do eiusmod
-                  tempor incididunt ut labore et dolore magna aliqua. Quis ipsum
-                  suspendisse ultrices gravida.
-                </div>
-              </div>
+
+      <div className="services section" id="services">
+        <div className="container">
+          <div className="row">
+        <div className="col-lg-4 col-md-6 mb-4">
+          <div className="service-item">
+            <div className="icon">
+              <img src="/assets/images/service-03.png" alt="events" />
             </div>
-            <div className="accordion-item">
-              <h2 className="accordion-header" id="headingTwo">
-                <button
-                  className="accordion-button collapsed"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#collapseTwo"
-                  aria-expanded="false"
-                  aria-controls="collapseTwo"
-                >
-                  How do we work together?
-                </button>
-              </h2>
-              <div
-                id="collapseTwo"
-                className="accordion-collapse collapse"
-                aria-labelledby="headingTwo"
-                data-bs-parent="#accordionExample"
-              >
-                <div className="accordion-body">
-                  Dolor <strong>almesit amet</strong>, consectetur adipiscing
-                  elit, sed doesn't eiusmod tempor incididunt ut labore
-                  consectetur <code>adipiscing</code> elit, sed do eiusmod
-                  tempor incididunt ut labore et dolore magna aliqua. Quis ipsum
-                  suspendisse ultrices gravida.
-                </div>
-              </div>
-            </div>
-            <div className="accordion-item">
-              <h2 className="accordion-header" id="headingThree">
-                <button
-                  className="accordion-button collapsed"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#collapseThree"
-                  aria-expanded="false"
-                  aria-controls="collapseThree"
-                >
-                  Why SCHOLAR is the best?
-                </button>
-              </h2>
-              <div
-                id="collapseThree"
-                className="accordion-collapse collapse"
-                aria-labelledby="headingThree"
-                data-bs-parent="#accordionExample"
-              >
-                <div className="accordion-body">
-                  There are more than one hundred responsive HTML templates to
-                  choose from <strong>Template</strong>Mo website. You can
-                  browse by different tags or categories.
-                </div>
-              </div>
-            </div>
-            <div className="accordion-item">
-              <h2 className="accordion-header" id="headingFour">
-                <button
-                  className="accordion-button collapsed"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#collapseFour"
-                  aria-expanded="false"
-                  aria-controls="collapseFour"
-                >
-                  Do we get the best support?
-                </button>
-              </h2>
-              <div
-                id="collapseFour"
-                className="accordion-collapse collapse"
-                aria-labelledby="headingFour"
-                data-bs-parent="#accordionExample"
-              >
-                <div className="accordion-body">
-                  You can also search on Google with specific keywords such as{" "}
-                  <code>
-                    templatemo business templates, templatemo gallery templates,
-                    admin dashboard templatemo, 3-column templatemo, etc.
-                  </code>
-                </div>
+            <div className="main-content">
+              <h4>Events &amp; Competitions</h4>
+              <p>Admin creates events like Christmas Fest and adds competitions such as painting and singing. A teacher is assigned to each competition.</p>
+              <div className="main-button">
+                <Link to="/event">View Events</Link>
               </div>
             </div>
           </div>
         </div>
-        <div className="col-lg-5 align-self-center">
-          <div className="section-heading">
-            <h6>About Us</h6>
-            <h2>What make us the best academy online?</h2>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-              ipsum suspendisse ultrices gravid risus commodo.
-            </p>
-            <div className="main-button">
-              <Link to="#">Discover More</Link>
+        <div className="col-lg-4 col-md-6 mb-4">
+          <div className="service-item">
+            <div className="icon">
+              <img src="/assets/images/service-01.png" alt="registration" />
             </div>
+            <div className="main-content">
+              <h4>Registration &amp; Results</h4>
+              <p>Students register for a competition. The assigned teacher approves the request, manages the competition and declares the 1st, 2nd and 3rd winners.</p>
+              <div className="main-button">
+                <Link to="/myregistrations">My Registrations</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="col-lg-4 col-md-6 mb-4">
+          <div className="service-item">
+            <div className="icon">
+              <img src="/assets/images/service-02.png" alt="certificates" />
+            </div>
+            <div className="main-content">
+              <h4>Resources &amp; Certificates</h4>
+              <p>Teachers request rooms and equipment for their competition. Winners and participants get a certificate that can be printed as PDF.</p>
+              <div className="main-button">
+                <Link to="/login">Login</Link>
+              </div>
+            </div>
+          </div>
+        </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</>
 
-        
-    )
-
+      <div className="home-features">
+        <div className="container">
+          <div className="section-heading text-center mb-4">
+            <h2>How it works</h2>
+          </div>
+          <div className="row">
+        <div className="col-lg-3 col-md-6 mb-4">
+          <div className="feature-card">
+            <div className="icon">1</div>
+            <h4>Admin adds event</h4>
+            <p>Creates the event, its competitions and assigns a teacher.</p>
+          </div>
+        </div>
+        <div className="col-lg-3 col-md-6 mb-4">
+          <div className="feature-card">
+            <div className="icon">2</div>
+            <h4>Student registers</h4>
+            <p>Picks a competition from the event and registers.</p>
+          </div>
+        </div>
+        <div className="col-lg-3 col-md-6 mb-4">
+          <div className="feature-card">
+            <div className="icon">3</div>
+            <h4>Teacher manages</h4>
+            <p>Approves students, requests resources and declares the result.</p>
+          </div>
+        </div>
+        <div className="col-lg-3 col-md-6 mb-4">
+          <div className="feature-card">
+            <div className="icon">4</div>
+            <h4>Get certificate</h4>
+            <p>Winners and participants download their certificate.</p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }
 export default Services;

@@ -6,8 +6,8 @@ const jwt= require("jsonwebtoken");
 const Joi = require('joi');
 const { readAllUser } = require('../users/userController');
 
-const salt = Number(process.env.SALT);
-const KEY = process.env.JWT_KEY
+const salt = Number(process.env.SALT || 10);
+const KEY = process.env.JWT_KEY || "project1"
 
 // create
 const addEvent = async(req,res)=>{

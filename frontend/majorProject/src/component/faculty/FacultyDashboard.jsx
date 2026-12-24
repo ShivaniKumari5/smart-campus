@@ -1,229 +1,251 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
-import { readAllEvent } from "../../services/EventServices";
-import { readAllCompetition } from "../../services/CompetitionServices";
-import { readAllResource } from "../../services/ResourceServices";
-import { readAllBookingRes } from "../../services/BookingResServices";
-import { readAllNotice } from "../../services/NoticeServices";
-import { readAllComplaint } from "../../services/ComplaintServices";
+
+import { readCompByFaculty } from "../../services/CompetitionServices";
+import { readRegByComp } from "../../services/CompRegistration";
+import { readBookingByUser } from "../../services/BookingResServices";
+import { getUserId } from "../../services/AuthServices";
 
 function FacultyDashboard() {
     const [loading, setLoading] = useState(true);
-    const [events, setEvents] = useState([]);
-    const [competitions, setCompetitions] = useState([]);
-    const [resources, setResources] = useState([]);
-    const [allocations, setAllocations] = useState([]);
-    const [notices, setNotices] = useState([]);
-    const [complaints, setComplaints] = useState([]);
+
+    const [count, setCount] = useState({
+        comps: 0,
+        students: 0,
+        pending: 0,
+        results: 0,
+        requests: 0,
+        approved: 0,
+    });
 
     const facultyName = localStorage.getItem("name") || "Faculty";
 
     useEffect(() => {
-        fetchDashboardData();
+        fetchData();
     }, []);
 
-    const fetchDashboardData = async () => {
+    const fetchData = async () => {
         setLoading(true);
-        try {
-            const [evRes, compRes, resRes, bookRes, noticeRes, compntRes] =
-                await Promise.all([
-                    readAllEvent(),
-                    readAllCompetition(),
-                    readAllResource(),
-                    readAllBookingRes(),
-                    readAllNotice(),
-                    readAllComplaint(),
-                ]);
 
-            setEvents(evRes.data?.data || []);
-            setCompetitions(compRes.data?.data || []);
-            setResources(resRes.data?.data || []);
-            setAllocations(bookRes.data?.data || []);
-            setNotices(noticeRes.data?.data || []);
-            setComplaints(compntRes.data?.data || []);
-        } catch (err) {
-            console.error("Dashboard load error:", err);
-            toast.error("Unable to load dashboard data");
+        try {
+            const userId = getUserId();
+
+            // Fetch competitions created by this faculty
+            const compRes = await readCompByFaculty(userId);
+            const competitions = compRes?.data?.data || [];
+
+            let students = 0;
+            let pending = 0;
+            let results = 0;
+
+            // Fetch registrations for each competition
+            const registrationResponses = await Promise.all(
+                competitions.map((comp) => readRegByComp(comp._id))
+            );
+
+            registrationResponses.forEach((res) => {
+                const registrations = res?.data?.data || [];
+
+                students += registrations.length;
+
+                pending += registrations.filter(
+                    (student) => student.status === "pending"
+                ).length;
+
+                results += registrations.filter(
+                    (student) => student.position
+                ).length;
+            });
+
+            // Fetch faculty resource booking requests
+            const bookingRes = await readBookingByUser(userId);
+            const bookings = bookingRes?.data?.data || [];
+
+            setCount({
+                comps: competitions.length,
+                students,
+                pending,
+                results,
+                requests: bookings.length,
+                approved: bookings.filter(
+                    (booking) => booking.bookingStatus === "approved"
+                ).length,
+            });
+        } catch (error) {
+            console.error("Dashboard loading error:", error);
         } finally {
             setLoading(false);
         }
     };
 
-    const totalResourceUnits = resources.reduce(
-        (sum, r) => sum + (r.totalQuantity > 0 ? r.totalQuantity : r.capacity || 0),
-        0
-    );
-    const availableResourceUnits = resources.reduce(
-        (sum, r) =>
-            sum +
-            (r.totalQuantity > 0 ? r.availableQuantity ?? 0 : r.capacity || 0),
-        0
-    );
-    const pendingReturns = allocations.filter(
-        (a) => (a.returnStatus || "assigned") === "assigned"
-    );
-
-    const statCards = [
+    const cards = [
         {
-            title: "Total Events",
-            value: events.length,
-            subtitle: "Across competitions",
-            icon: "fa fa-calendar",
+            title: "My Competitions",
+            value: count.comps,
+            icon: "🏆",
+            to: "/faculty/viewCompetition",
             color: "#7a6ad8",
-            links: [
-                { to: "/faculty/addEvent", label: "+ Add Event", primary: true },
-                { to: "/faculty/viewevent", label: "View All", primary: false },
-            ],
         },
         {
-            title: "Competitions",
-            value: competitions.length,
-            subtitle: "Active competitions",
-            icon: "fa fa-trophy",
+            title: "Registered Students",
+            value: count.students,
+            icon: "🎓",
+            to: "/faculty/viewCompetition",
+            color: "#0d9488",
+        },
+        {
+            title: "Pending Approvals",
+            value: count.pending,
+            icon: "⏳",
+            to: "/faculty/viewCompetition",
             color: "#f59e0b",
-            links: [
-                { to: "/faculty/viewCompetition", label: "View Competitions", primary: false },
-            ],
         },
         {
-            title: "Campus Resources",
-            value: resources.length,
-            subtitle: `${availableResourceUnits} / ${totalResourceUnits} units available`,
-            icon: "fa fa-cubes",
-            color: "#10b981",
-            links: [
-                { to: "/faculty/manageResource", label: "Manage Inventory", primary: true },
-            ],
+            title: "Results Declared",
+            value: count.results,
+            icon: "🥇",
+            to: "/faculty/viewCompetition",
+            color: "#2563eb",
         },
         {
-            title: "Pending Returns",
-            value: pendingReturns.length,
-            subtitle: `${allocations.length} total assignments`,
-            icon: "fa fa-undo",
-            color: "#ef4444",
-            links: [
-                { to: "/faculty/resourceAllocation", label: "Assign & Track", primary: true },
-            ],
-        },
-        {
-            title: "Notices",
-            value: notices.length,
-            subtitle: "Published announcements",
-            icon: "fa fa-bullhorn",
-            color: "#06b6d4",
-            links: [
-                { to: "/faculty/addNotice", label: "+ Add Notice", primary: false },
-            ],
-        },
-        {
-            title: "Complaints",
-            value: complaints.length,
-            subtitle: "Submitted reports",
-            icon: "fa fa-comments",
+            title: "Resource Requests",
+            value: count.requests,
+            icon: "📦",
+            to: "/faculty/myRequests",
             color: "#f97316",
-            links: [
-                { to: "/faculty/addComplaint", label: "Raise Complaint", primary: false },
-            ],
+        },
+        {
+            title: "Approved Resources",
+            value: count.approved,
+            icon: "✅",
+            to: "/faculty/myRequests",
+            color: "#10b981",
         },
     ];
 
     return (
         <>
+            {/* Dashboard Header */}
             <div className="page-heading">
                 <div className="container">
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
                                 <h2>Welcome, {facultyName}</h2>
-                                <p>Faculty Dashboard — Events, Competitions & Resource Management</p>
+                                <p>
+                                    Manage your competitions, students and
+                                    resource requests.
+                                </p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="contact-us section">
+            {/* Dashboard Content */}
+            <div className="home-features">
                 <div className="container">
+
                     <div className="section-heading mb-4">
                         <h2>Dashboard Overview</h2>
-                        <p>Live summary of your events, resources, and pending returns.</p>
+                        <p>
+                            Here's a summary of your competitions and
+                            resource management activities.
+                        </p>
                     </div>
 
                     {loading ? (
                         <div className="text-center py-5">
-                            <h4>Loading dashboard data...</h4>
+                            <div
+                                className="spinner-border"
+                                style={{ color: "#7a6ad8" }}
+                                role="status"
+                            >
+                                <span className="visually-hidden">
+                                    Loading...
+                                </span>
+                            </div>
+                            <h5 className="mt-3">
+                                Loading dashboard data...
+                            </h5>
                         </div>
                     ) : (
                         <>
                             <div className="row g-4 mb-5">
-                                {statCards.map((card) => (
-                                    <div className="col-lg-4 col-md-6" key={card.title}>
-                                        <div
-                                            className="p-4 h-100 d-flex flex-column justify-content-between"
+                                {cards.map((card) => (
+                                    <div
+                                        className="col-lg-4 col-md-6 mb-3"
+                                        key={card.title}
+                                    >
+                                        <Link
+                                            to={card.to}
                                             style={{
-                                                background: "#fff",
-                                                borderRadius: "16px",
-                                                boxShadow: "0 4px 18px rgba(0,0,0,0.07)",
-                                                border: "1px solid #f0eefc",
+                                                textDecoration: "none",
+                                                color: "inherit",
                                             }}
                                         >
-                                            <div className="d-flex justify-content-between align-items-start">
-                                                <div>
-                                                    <h6 className="text-muted mb-2">{card.title}</h6>
-                                                    <h2 className="fw-bold mb-1" style={{ color: "#1e1e1e" }}>
-                                                        {card.value}
-                                                    </h2>
-                                                    <small className="text-secondary">{card.subtitle}</small>
-                                                </div>
-                                                <div
-                                                    className="d-flex align-items-center justify-content-center"
-                                                    style={{
-                                                        width: "48px",
-                                                        height: "48px",
-                                                        borderRadius: "12px",
-                                                        backgroundColor: `${card.color}18`,
-                                                        color: card.color,
-                                                        fontSize: "20px",
-                                                    }}
-                                                >
-                                                    <i className={card.icon}></i>
-                                                </div>
-                                            </div>
+                                            <div
+                                                className="p-4 h-100"
+                                                style={{
+                                                    background: "#fff",
+                                                    borderRadius: "16px",
+                                                    boxShadow:
+                                                        "0 4px 18px rgba(0,0,0,0.07)",
+                                                    border: "1px solid #f0eefc",
+                                                    transition:
+                                                        "transform 0.2s",
+                                                }}
+                                            >
+                                                <div className="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <h6 className="text-muted mb-2">
+                                                            {card.title}
+                                                        </h6>
 
-                                            <div className="d-flex gap-2 mt-4 flex-wrap">
-                                                {card.links.map((lnk) => (
-                                                    <Link
-                                                        key={lnk.to}
-                                                        to={lnk.to}
-                                                        className={`btn btn-sm ${
-                                                            lnk.primary ? "btn-primary" : "btn-outline-primary"
-                                                        }`}
-                                                        style={
-                                                            lnk.primary
-                                                                ? {
-                                                                      backgroundColor: "#7a6ad8",
-                                                                      borderColor: "#7a6ad8",
-                                                                      borderRadius: "20px",
-                                                                      padding: "6px 14px",
-                                                                  }
-                                                                : {
-                                                                      color: "#7a6ad8",
-                                                                      borderColor: "#7a6ad8",
-                                                                      borderRadius: "20px",
-                                                                      padding: "6px 14px",
-                                                                  }
-                                                        }
+                                                        <h2
+                                                            className="fw-bold mb-0"
+                                                            style={{
+                                                                color: "#1e1e1e",
+                                                            }}
+                                                        >
+                                                            {card.value}
+                                                        </h2>
+                                                    </div>
+
+                                                    <div
+                                                        className="d-flex align-items-center justify-content-center"
+                                                        style={{
+                                                            width: "55px",
+                                                            height: "55px",
+                                                            borderRadius: "14px",
+                                                            backgroundColor:
+                                                                `${card.color}18`,
+                                                            fontSize: "25px",
+                                                        }}
                                                     >
-                                                        {lnk.label}
-                                                    </Link>
-                                                ))}
+                                                        {card.icon}
+                                                    </div>
+                                                </div>
+
+                                                <div className="mt-4">
+                                                    <span
+                                                        style={{
+                                                            color: card.color,
+                                                            fontWeight: "600",
+                                                            fontSize: "13px",
+                                                        }}
+                                                    >
+                                                        View Details →
+                                                    </span>
+                                                </div>
                                             </div>
-                                        </div>
+                                        </Link>
                                     </div>
                                 ))}
                             </div>
 
+                            {/* Quick Actions */}
                             <div className="row g-4">
                                 <div className="col-lg-6">
                                     <div
@@ -231,50 +253,31 @@ function FacultyDashboard() {
                                         style={{
                                             background: "#fff",
                                             borderRadius: "16px",
-                                            boxShadow: "0 4px 18px rgba(0,0,0,0.07)",
+                                            boxShadow:
+                                                "0 4px 18px rgba(0,0,0,0.07)",
                                             border: "1px solid #f0eefc",
                                         }}
                                     >
-                                        <div className="d-flex justify-content-between align-items-center mb-3">
-                                            <h5 className="mb-0 fw-bold">Recent Events</h5>
-                                            <Link to="/faculty/viewevent" className="btn btn-sm btn-link" style={{ color: "#7a6ad8" }}>
-                                                View All
-                                            </Link>
-                                        </div>
-                                        <div className="table-responsive">
-                                            <table className="table table-hover align-middle mb-0">
-                                                <thead className="table-light">
-                                                    <tr>
-                                                        <th>Event</th>
-                                                        <th>Competition</th>
-                                                        <th>Venue</th>
-                                                        <th>Date</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {events.length > 0 ? (
-                                                        events.slice(0, 5).map((ev) => (
-                                                            <tr key={ev._id}>
-                                                                <td className="fw-semibold">{ev.title}</td>
-                                                                <td>{ev.competitionId?.title || "General"}</td>
-                                                                <td>{ev.venue}</td>
-                                                                <td>
-                                                                    {ev.eventDate
-                                                                        ? new Date(ev.eventDate).toLocaleDateString()
-                                                                        : "-"}
-                                                                </td>
-                                                            </tr>
-                                                        ))
-                                                    ) : (
-                                                        <tr>
-                                                            <td colSpan="4" className="text-center text-muted py-3">
-                                                                No events found.
-                                                            </td>
-                                                        </tr>
-                                                    )}
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                        <h5 className="fw-bold mb-3">
+                                            Competition Management
+                                        </h5>
+
+                                        <p className="text-muted">
+                                            Manage your competitions and
+                                            monitor student registrations.
+                                        </p>
+
+                                        <Link
+                                            to="/faculty/viewCompetition"
+                                            className="btn btn-primary"
+                                            style={{
+                                                backgroundColor: "#7a6ad8",
+                                                borderColor: "#7a6ad8",
+                                                borderRadius: "20px",
+                                            }}
+                                        >
+                                            View Competitions
+                                        </Link>
                                     </div>
                                 </div>
 
@@ -284,63 +287,31 @@ function FacultyDashboard() {
                                         style={{
                                             background: "#fff",
                                             borderRadius: "16px",
-                                            boxShadow: "0 4px 18px rgba(0,0,0,0.07)",
+                                            boxShadow:
+                                                "0 4px 18px rgba(0,0,0,0.07)",
                                             border: "1px solid #f0eefc",
                                         }}
                                     >
-                                        <div className="d-flex justify-content-between align-items-center mb-3">
-                                            <h5 className="mb-0 fw-bold">Pending Resource Returns</h5>
-                                            <Link to="/faculty/resourceAllocation" className="btn btn-sm btn-link" style={{ color: "#7a6ad8" }}>
-                                                Manage
-                                            </Link>
-                                        </div>
-                                        <div className="table-responsive">
-                                            <table className="table table-hover align-middle mb-0">
-                                                <thead className="table-light">
-                                                    <tr>
-                                                        <th>Event</th>
-                                                        <th>Resource</th>
-                                                        <th>Qty</th>
-                                                        <th>Action</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {pendingReturns.length > 0 ? (
-                                                        pendingReturns.slice(0, 5).map((item) => (
-                                                            <tr key={item._id}>
-                                                                <td className="fw-semibold">
-                                                                    {item.eventId?.title || item.purpose || "N/A"}
-                                                                </td>
-                                                                <td>{item.resourceId?.name || "N/A"}</td>
-                                                                <td>
-                                                                    <span className="badge bg-warning text-dark">
-                                                                        {item.quantity || 1}
-                                                                    </span>
-                                                                </td>
-                                                                <td>
-                                                                    <Link
-                                                                        to="/faculty/resourceAllocation"
-                                                                        className="btn btn-sm btn-outline-primary"
-                                                                        style={{
-                                                                            color: "#7a6ad8",
-                                                                            borderColor: "#7a6ad8",
-                                                                        }}
-                                                                    >
-                                                                        Update
-                                                                    </Link>
-                                                                </td>
-                                                            </tr>
-                                                        ))
-                                                    ) : (
-                                                        <tr>
-                                                            <td colSpan="4" className="text-center text-muted py-3">
-                                                                No pending resource returns.
-                                                            </td>
-                                                        </tr>
-                                                    )}
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                        <h5 className="fw-bold mb-3">
+                                            Resource Management
+                                        </h5>
+
+                                        <p className="text-muted">
+                                            Check your resource booking
+                                            requests and approved resources.
+                                        </p>
+
+                                        <Link
+                                            to="/faculty/myRequests"
+                                            className="btn btn-primary"
+                                            style={{
+                                                backgroundColor: "#7a6ad8",
+                                                borderColor: "#7a6ad8",
+                                                borderRadius: "20px",
+                                            }}
+                                        >
+                                            View My Requests
+                                        </Link>
                                     </div>
                                 </div>
                             </div>

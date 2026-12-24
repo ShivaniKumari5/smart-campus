@@ -7,7 +7,8 @@ const complaintSchema = mongoose.Schema({
     title:{type: String, default: ""},
     category: {type:String,default:"facility/academic/infrastructure/other"},
     description: {type:String,default:""},
-    assignedTo:{type:String,default:""},
+    // teacher who can see this complaint (set by admin)
+    assignedTo:{type: objectId, ref: "users", default: null},
     complaintStatus: { type: String, default: "submitted" },
     adminRemarks:{type:String,default:""},
     resolutionDetails:{type:String,default:""},

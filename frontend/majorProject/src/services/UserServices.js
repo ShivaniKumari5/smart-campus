@@ -1,5 +1,5 @@
 import axios from "axios";
-import { ADDUSER, BASEURL, DELETEUSER, getToken, LOGIN, READALLUSER, REGISTER } from "../../endPoints";
+import { ADDUSER, BASEURL, DELETEUSER, getToken, LOGIN, READALLUSER, READUSERBYID, REGISTER, UPDATEUSER } from "../../endPoints";
 
 export function login(data){
     return axios.post(BASEURL+LOGIN,data);
@@ -15,4 +15,10 @@ export function readAllUser(){
 }
 export function deleteUser(_id){
     return axios.post(BASEURL+DELETEUSER,{_id:_id},getToken());
+}
+export function readUserById(_id){
+    return axios.post(BASEURL+READUSERBYID,{_id:_id},getToken());
+}
+export function updateUser(data){
+    return axios.post(BASEURL+UPDATEUSER,data,getToken());
 }

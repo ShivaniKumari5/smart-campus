@@ -1,6 +1,6 @@
 export const LOGIN = "/login";
 export const REGISTER = "/registerUser";
-export const BASEURL ="http://localhost:3000/index";
+export const BASEURL ="https://smart-campus-rhc6.onrender.com/index";
 
 export const getToken=()=>{
     const token=localStorage.getItem("token");
@@ -32,7 +32,7 @@ export const DELETENOTICE="/deleteNotice";
 
 export const ADDCOMPLAINT ="/addComplaint";
 export const READALLCOMPLAINT ="/readAllComplaint";
-export const READCOMPLAINTBYID ="/readAllComplaint";
+export const READCOMPLAINTBYID ="/readComplaintById";
 export const UPDATECOMPLAINT ="/updateComplaint";
 export const DELETECOMPLAINT ="/deleteComplaint";
 
@@ -60,10 +60,13 @@ export const READALLCOMPREGISTRATION="/readAllReg";
 export const UPDATEREGISTRATION="/updateReg";
 export const DELETEREGISTRATION="/deleteReg";
 
+// <<<<<<< HEAD
 
 
 
 
+// =======
+// >>>>>>> eccdcd52ed481c11af1b017722fbf0a2b4d1ca81
 export const READCOMPBYID ="/readCompById";
 export const READCOMPBYFACULTY ="/readCompByFaculty";
 export const READREGBYID ="/readRegById";
@@ -77,4 +80,8 @@ export const READBOOKINGBYUSER ="/readBookingByUser";
 
 export const READUSERBYID ="/readUserById";
 export const READCOMPLAINTBYUSER ="/readComplaintByUser";
+//<<<<<<< HEAD
+//export const READCOMPLAINTBYFACULTY ="/readComplaintByFaculty";
+//=======
 export const READCOMPLAINTBYFACULTY ="/readComplaintByFaculty";
+//>>>>>>> eccdcd52ed481c11af1b017722fbf0a2b4d1ca81

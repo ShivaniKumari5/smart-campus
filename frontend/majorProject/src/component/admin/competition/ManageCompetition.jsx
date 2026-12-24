@@ -45,8 +45,7 @@ function ManageCompetition() {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="header-text">
-                                <h2>Our Services</h2>
-                                <p>Explore what we offer</p>
+                                <h2>Manage Competition</h2>
                             </div>
                         </div>
                     </div>
@@ -56,12 +55,6 @@ function ManageCompetition() {
             <div className="contact-us section" id="contact">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-12  align-self-center">
-                            <div className="section-heading">
-                                {/* <h6>Contact Us</h6> */}
-                                <h2>Manage Competition</h2>
-                            </div>
-                        </div>
 
                         <div className="col-lg-12">
                             <div className="contact-us-content">
@@ -70,12 +63,13 @@ function ManageCompetition() {
                                         <thead>
                                             <tr>
                                                 <th scope="col">Sr No.</th>
-                                                <th scope="col">Event Id</th>
+                                                <th scope="col">Event</th>
                                                 <th scope="col">Title</th>
 
                                                 <th scope="col">Description</th>
                                                 <th scope="col">venue </th>
                                                 <th scope="col">Competition Date</th>
+                                                <th scope="col">Teacher</th>
                                                                                             
                                                 <th scope="col">Delete</th>
                                                 <th scope="col">Edit</th>
@@ -92,25 +86,21 @@ function ManageCompetition() {
                                                         <td>{el.title}</td>
                                                         <td>{el.description}</td>
                                                         <td>{el.venue}</td>
-                                                        <td>{el.competitionDate}</td>
+                                                        <td>{el.competitionDate ? el.competitionDate.slice(0, 10) : ""}</td>
+                                                        <td>{el.facultyId?.name || "Not assigned"}</td>
                                                         
                                                         <td><button onClick={(id) => {
                                                             competitionDel(el._id);
                                                         }} className="btn btn-danger">Delete</button></td>
 
-                                                         {/* <td>
-                                                            <Link
-                                                                to={`/admin/updateComp/${el._id}`}
-                                                                className="btn btn-primary"
-                                                            >
-                                                                Update
-                                                            </Link>
-                                                        </td> */}
+                                                         <td>
+                                                            <Link to={`/admin/updateCompetition/${el._id}`} className="btn btn-primary">Edit</Link>
+                                                        </td>
                                                     </tr>
                                                 ))
                                             ) : (
                                                 <tr>
-                                                    <td colSpan="8" className="text-center">
+                                                    <td colSpan="9" className="text-center">
                                                         No competition found.
                                                     </td>
                                                 </tr>
