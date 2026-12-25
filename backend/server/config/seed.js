@@ -34,13 +34,15 @@ const createFirstUser=async()=>{
 
             const hash=bcrypt.hashSync(data.password,saltRounds);
             userObj.password=hash;
-            userObj.save().then((info)=>{
-                console.log("admin created successfully");
+            // userObj.save().then((info)=>{
+            //     console.log("admin created successfully");
                 
-            }).catch((error)=>{
-                console.log('Seeder First user Error: ',error);
+            // }).catch((error)=>{
+            //     console.log('Seeder First user Error: ',error);
                 
-            })
+            // })
+            await userObj.save();
+console.log("Admin created successfully");
         }
 
     }catch(error){

@@ -65,10 +65,34 @@ app.use("/", (req, res) => {
 })
 
 
-const mongo = require('./server/config/db');
-require('./server/config/seed').createFirstUser();
-// const PORT=3000
+// const mongo = require('./server/config/db');
+// require('./server/config/seed').createFirstUser();
+// // const PORT=3000
 
-app.listen(PORT, (req, res) => {
-    console.log("server is running at ", PORT);
-})
+
+
+// app.listen(PORT, (req, res) => {
+//     console.log("server is running at ", PORT);
+// })
+
+
+const connectDB = require("./server/config/db");
+const { createFirstUser } = require("./server/config/seed");
+
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        await createFirstUser();
+
+        app.listen(PORT, () => {
+            console.log("Server is running at port:", PORT);
+        });
+
+    } catch (error) {
+        console.error("Server startup failed:", error);
+        process.exit(1);
+    }
+};
+
+startServer();
