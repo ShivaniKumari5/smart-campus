@@ -341,6 +341,15 @@ function AdminHeader() {
                                             </ul>
                                         </li>
                                     ))}
+                                    {/* AI Assistant */}
+<li className="scroll-to-section">
+    <Link
+        to="/faculty/chatbot"
+        onClick={closeMenu}
+    >
+        🤖 AI Assistant
+    </Link>
+</li>
 
                                     <li className="auth-nav-item">
                                         {isLogin ? (
