@@ -1,6 +1,15 @@
 export const LOGIN = "/login";
 export const REGISTER = "/registerUser";
-export const BASEURL ="https://smart-campus-rhc6.onrender.com/index";
+//export const BASEURL ="https://smart-campus-rhc6.onrender.com/index";
+
+// export const BASEURL = "https://smart-campus-rhc6.onrender.com/index";
+
+
+export const BASEURL = "https://smart-campus-rhc6.onrender.com/index";
+
+export const AI_BASEURL = "https://smart-campus-rhc6.onrender.com";
+export const AI_CHAT = "/api/ai/ask";
+
 
 export const getToken=()=>{
     const token=localStorage.getItem("token");

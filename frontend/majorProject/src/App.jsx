@@ -47,6 +47,7 @@ import EventDetail from "./component/user/EventDetail";
 import Profile from "./component/user/Profile";
 import Complaint from "./component/user/Complaint";
 import Notices from "./component/user/Notices";
+import Chatbot from "./component/Chatbot";
 
 
 function App() {
@@ -56,6 +57,7 @@ function App() {
         <Routes>
           <Route path="/" element={<UserLayout />}>
             <Route index element={<Home />}></Route>
+            <Route path="/chatbot" element={<Chatbot />} />
             <Route path="/event" element={<Events />}></Route>
             <Route path="/login" element={<Login />}></Route>
             <Route path="/register" element={<Register />}></Route>
@@ -74,6 +76,7 @@ function App() {
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />}></Route>
+            <Route path="/admin/chatbot" element={<Chatbot />} />
             <Route path="/admin/addEvent" element={<AddEvent />}></Route>
             <Route path="/admin/updateEvent/:_id" element={<UpdateEvent />}></Route>
             <Route path="/admin/manageEvent" element={<ManageEvent />}></Route>
@@ -99,6 +102,7 @@ function App() {
           <Route path="/faculty" element={<FacultyLayout />}>
             <Route index element={<FacultyDashboard />}></Route>
             <Route path="/faculty/addEvent" element={<FacultyAddEvent />}></Route>
+            <Route path="/faculty/chatbot" element={<Chatbot />} />
             <Route path="/faculty/viewevent" element={<ViewEvents />}></Route>
             <Route path="/faculty/viewCompetition" element={<ViewCompetition />}></Route>
 

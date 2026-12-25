@@ -15,6 +15,9 @@ require("dotenv").config();
 const PORT = process.env.PORT || 3000;
 
 
+
+
+
 // cloud test
 app.get("/test-cloudinary", async (req, res) => {
   try {
@@ -45,6 +48,16 @@ app.get("/test-cloudinary", async (req, res) => {
 const indexroute = require('./server/routes/indexRoutes');
 app.use('/index', indexroute);
 
+
+const aiRoutes = require("./server/routes/aiRoutes");
+app.use("/api/ai", aiRoutes);
+
+app.get("/api/ai/test", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "AI route is working!"
+    });
+});
 
 
 app.use("/", (req, res) => {

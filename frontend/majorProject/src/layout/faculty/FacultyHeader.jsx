@@ -754,6 +754,17 @@ function FacultyHeader() {
                                         </li>
                                     ))}
 
+{/* AI Assistant */}
+<li className="scroll-to-section">
+    <Link
+        to="/faculty/chatbot"
+        onClick={closeMenu}
+    >
+        🤖 AI Assistant
+    </Link>
+</li>
+
+
                                     {/* Login / Logout */}
                                     <li className="auth-nav-item">
                                         {isLogin ? (
