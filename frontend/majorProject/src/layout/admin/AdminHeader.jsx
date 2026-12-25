@@ -344,7 +344,7 @@ function AdminHeader() {
                                     {/* AI Assistant */}
 <li className="scroll-to-section">
     <Link
-        to="/faculty/chatbot"
+        to="/admin/chatbot"
         onClick={closeMenu}
     >
         🤖 AI Assistant

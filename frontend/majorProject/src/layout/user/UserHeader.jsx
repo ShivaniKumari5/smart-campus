@@ -415,7 +415,7 @@ function UserHeader() {
 {/* AI Assistant */}
 <li className="scroll-to-section">
     <Link
-        to="/faculty/chatbot"
+        to="/chatbot"
         onClick={closeMenu}
     >
         🤖 AI Assistant
