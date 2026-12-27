@@ -1,5 +1,6 @@
 # 🎓 Campus Management System
 🌐 **Live Demo:** [EduSphere – Campus Management System](https://smart-campus-lake.vercel.app/)
+
 📂 **GitHub Repository:** [Smart Campus](https://github.com/ShivaniKumari5/smart-campus)
 
 A web-based **Campus Management System** designed to digitalize and simplify campus activities through a centralized platform. The system helps manage users, events, competitions, resource bookings, complaints, notices, and certificates efficiently.
