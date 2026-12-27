@@ -1,4 +1,4 @@
-// 
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -306,11 +306,10 @@ function AdminHeader() {
                                     {navGroups.map((group) => (
                                         <li
                                             key={group.key}
-                                            className={`scroll-to-section dropdown ${
-                                                openDropdown === group.key
+                                            className={`scroll-to-section dropdown ${openDropdown === group.key
                                                     ? "mobile-open"
                                                     : ""
-                                            }`}
+                                                }`}
                                         >
                                             <Link
                                                 to={group.to}
@@ -342,14 +341,14 @@ function AdminHeader() {
                                         </li>
                                     ))}
                                     {/* AI Assistant */}
-<li className="scroll-to-section">
-    <Link
-        to="/admin/chatbot"
-        onClick={closeMenu}
-    >
-        🤖 AI Assistant
-    </Link>
-</li>
+                                    <li className="scroll-to-section">
+                                        <Link
+                                            to="/admin/chatbot"
+                                            onClick={closeMenu}
+                                        >
+                                            🤖 AI Assistant
+                                        </Link>
+                                    </li>
 
                                     <li className="auth-nav-item">
                                         {isLogin ? (
