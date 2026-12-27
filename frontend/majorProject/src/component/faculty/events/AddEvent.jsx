@@ -103,9 +103,9 @@ function AddEvent() {
                                                 style={{
                                                     borderRadius: "25px",
                                                     padding: "12px 20px",
-                                                    backgroundColor: "rgba(255,255,255,0.15)",
-                                                    color: "#fff",
-                                                    border: "none",
+                                                    backgroundColor: "#f8f7ff",
+                                                    color: "#2b2b2b",
+                                                    border: "1.5px solid #c7bff0",
                                                 }}
                                             >
                                                 <option value="" style={{ color: "#333" }}>

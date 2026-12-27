@@ -3,8 +3,7 @@ function AdminFooter() {
         <footer>
             <div className="container">
                 <div className="col-lg-12">
-                    <p>Copyright © 2026 EduSphere Smart Campus. All rights reserved.
-                        &nbsp;&nbsp;&nbsp; Design By: Shivani Kumari, Simran, Sneha</p>
+                    <p>© 2026 EduSphere | Designed &amp; Developed by Team EduSphere</p>
                 </div>
             </div>
         </footer>

@@ -131,31 +131,34 @@ Screenshots of the application will be added here.
 
 ### Dashboard
 <!-- Add dashboard screenshot -->
-<!-- ![Dashboard](screenshots/dashboard.png) -->
+![EduSphere Dashboard](screenshots/dashboard.png)
 
 ### Login Page
-<!-- ![Login Page](screenshots/login.png) -->
+[Login Page](screenshots/login.png) 
 
 ### Event Management
-<!-- ![Event Management](screenshots/events.png) -->
+[Event Management](screenshots/events.png)
 
 ### Competition Management
-<!-- ![Competition Management](screenshots/competitions.png) -->
+[Competition Management](screenshots/competitions.png) 
 
 ### Resource Booking
-<!-- ![Resource Booking](screenshots/resource-booking.png) -->
+[Resource Booking](screenshots/resource-booking.png) 
 
 ### Complaint Management
-<!-- ![Complaint Management](screenshots/complaints.png) -->
+[Complaint Management](screenshots/complaints.png) 
 
 ### AI Chatbot
-<!-- ![Chatbot](screenshots/chatbot.png) -->
+[Chatbot](screenshots/chatbot.png) 
 
 ### Notice Management
-<!-- ![Notice Management](screenshots/notices.png) -->
+[Notice Management](screenshots/notices.png) 
 
 ### Certificate Management
-<!-- ![Certificates](screenshots/certificates.png) -->
+[Certificates](screenshots/certificates.png) 
+
+### Profile
+[profile](screenshots/profile.png) 
 
 ---
 

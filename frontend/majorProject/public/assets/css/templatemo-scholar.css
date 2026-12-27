@@ -1566,6 +1566,35 @@ Contact Style
   color: #fff;
 }
 
+.contact-us-content select,
+#contact-form select {
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  background-color: #f8f7ff;
+  border: 1.5px solid #c7bff0;
+  outline: none;
+  font-weight: 400;
+  padding: 0px 20px;
+  font-size: 14px;
+  color: #2b2b2b;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 3;
+}
+
+.contact-us-content select:focus,
+#contact-form select:focus {
+  border-color: #7a6ad8;
+  box-shadow: 0 0 0 3px rgba(122, 106, 216, 0.18);
+}
+
+.contact-us-content select option,
+#contact-form select option {
+  color: #333;
+  background-color: #fff;
+}
+
 #contact-form textarea {
   width: 100%;
   height: 120px;

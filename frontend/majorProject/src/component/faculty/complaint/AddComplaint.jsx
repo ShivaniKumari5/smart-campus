@@ -119,11 +119,11 @@ function AddComplaint() {
                                                         width: "100%",
                                                         height: "50px",
                                                         borderRadius: "25px",
-                                                        backgroundColor: "rgba(250, 250, 250, 0.1)",
-                                                        border: "none",
+                                                        backgroundColor: "#f8f7ff",
+                                                        border: "1.5px solid #c7bff0",
                                                         padding: "0 20px",
                                                         fontSize: "14px",
-                                                        color: "#fff",
+                                                        color: "#2b2b2b",
                                                         marginBottom: "30px",
                                                     }}
                                                 >

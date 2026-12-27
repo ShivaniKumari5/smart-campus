@@ -129,9 +129,9 @@ function ResourceAllocation() {
         height: "48px",
         borderRadius: "25px",
         padding: "0 20px",
-        backgroundColor: "rgba(255, 255, 255, 0.18)",
-        color: "#fff",
-        border: "1px solid rgba(255, 255, 255, 0.28)",
+        backgroundColor: "#f8f7ff",
+        color: "#2b2b2b",
+        border: "1.5px solid #c7bff0",
         outline: "none",
         fontSize: "14px",
         marginBottom: "0",
@@ -141,7 +141,12 @@ function ResourceAllocation() {
         <>
             <style>{`
                 .res-alloc-form input::placeholder {
-                    color: rgba(255, 255, 255, 0.78) !important;
+                    color: #6c6885 !important;
+                }
+                .res-alloc-form select:focus,
+                .res-alloc-form input:focus {
+                    border-color: #7a6ad8 !important;
+                    box-shadow: 0 0 0 3px rgba(122, 106, 216, 0.18) !important;
                 }
                 .res-alloc-form select option {
                     color: #333;
@@ -256,8 +261,8 @@ function ResourceAllocation() {
                                                 style={{
                                                     height: "48px",
                                                     borderRadius: "25px",
-                                                    backgroundColor: "#fff",
-                                                    color: "#7a6ad8",
+                                                    backgroundColor: "#7a6ad8",
+                                                    color: "#fff",
                                                     fontWeight: 600,
                                                     border: "none",
                                                 }}

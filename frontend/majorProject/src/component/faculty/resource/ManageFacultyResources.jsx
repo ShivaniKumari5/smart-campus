@@ -120,9 +120,9 @@ function ManageFacultyResources() {
                                                 style={{
                                                     borderRadius: "25px",
                                                     padding: "12px 20px",
-                                                    backgroundColor: "rgba(255,255,255,0.15)",
-                                                    color: "#fff",
-                                                    border: "none",
+                                                    backgroundColor: "#f8f7ff",
+                                                    color: "#2b2b2b",
+                                                    border: "1.5px solid #c7bff0",
                                                 }}
                                             >
                                                 <option value="Equipment" style={{ color: "#333" }}>Equipment</option>
@@ -156,9 +156,9 @@ function ManageFacultyResources() {
                                                         height: "50px",
                                                         borderRadius: "25px",
                                                         padding: "0 20px",
-                                                        backgroundColor: "rgba(250, 250, 250, 0.1)",
-                                                        color: "#fff",
-                                                        border: "none",
+                                                        backgroundColor: "#f8f7ff",
+                                                        color: "#2b2b2b",
+                                                        border: "1.5px solid #c7bff0",
                                                         marginBottom: "30px",
                                                     }}
                                                     onChange={(e) => setTotalQuantity(e.target.value)}
