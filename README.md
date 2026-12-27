@@ -188,20 +188,30 @@ Create a `.env` file inside the backend directory.
 
 Add the required environment variables:
 
-```env
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-CLIENT_URL=your_frontend_url
-CLOUDINARY_CLOUD_NAME=your_cloudinary_name
-CLOUDINARY_API_KEY=your_cloudinary_api_key
-CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-OPENAI_API_KEY=your_openai_api_key
-```
+# Server Configuration
+PORT=3000
 
-Configure any additional variables required by your implementation.
+# Database Configuration
+DATABASE_URL=your_mongodb_connection_string
 
-**Important:** Never upload your actual `.env` file or expose secret API keys on GitHub.
+# JWT Authentication
+JWT_KEY=your_jwt_secret_key
+SALT=your_bcrypt_salt_value
+
+# Cloudinary Configuration
+CLOUD_NAME=your_cloudinary_cloud_name
+CLOUD_API_KEY=your_cloudinary_api_key
+CLOUD_API_SECRET=your_cloudinary_api_secret
+
+# Email Configuration
+EMAIL=your_email_address
+EMAIL_PASSWORD=your_email_app_password
+
+# Groq AI Configuration
+GROQ_API_KEY=your_groq_api_key
+
+**Note:** Replace all placeholder values with your actual credentials.
+Never upload your `.env` file or expose API keys, passwords, or database credentials on GitHub.
 
 ### 5. Start the Backend Server
 
