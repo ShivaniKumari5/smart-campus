@@ -89,8 +89,4 @@ export const READBOOKINGBYUSER ="/readBookingByUser";
 
 export const READUSERBYID ="/readUserById";
 export const READCOMPLAINTBYUSER ="/readComplaintByUser";
-//<<<<<<< HEAD
-//export const READCOMPLAINTBYFACULTY ="/readComplaintByFaculty";
-//=======
 export const READCOMPLAINTBYFACULTY ="/readComplaintByFaculty";
-//>>>>>>> eccdcd52ed481c11af1b017722fbf0a2b4d1ca81

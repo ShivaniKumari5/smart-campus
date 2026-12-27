@@ -48,6 +48,7 @@ import Profile from "./component/user/Profile";
 import Complaint from "./component/user/Complaint";
 import Notices from "./component/user/Notices";
 import Chatbot from "./component/Chatbot";
+import FloatingChatbot from "./component/FloatingChatbot";
 
 
 function App() {
@@ -123,6 +124,7 @@ function App() {
 
 
         </Routes>
+        <FloatingChatbot />
         <ToastContainer />
       </BrowserRouter>
     </>
